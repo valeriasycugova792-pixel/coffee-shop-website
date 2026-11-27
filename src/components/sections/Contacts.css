@@ -1,0 +1,181 @@
+.contacts {
+  background: var(--bg);
+}
+
+.contacts__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(24px, 5vw, 64px);
+  align-items: stretch;
+}
+
+.contacts__text .h2 {
+  margin-bottom: 12px;
+}
+
+.contacts__text .h2::after {
+  margin-bottom: 8px;
+}
+
+.contacts__lead {
+  color: var(--mut);
+}
+
+/* три инфо-карточки */
+.info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 28px 0;
+}
+
+.info > .rv {
+  display: flex;
+}
+
+.info__card {
+  flex: 1;
+  padding: 18px 16px;
+  border: 1px solid rgba(182, 154, 121, 0.18);
+  border-radius: 8px;
+  background: var(--card);
+  font-size: 13px;
+  transition: transform 0.4s var(--ease), border-color 0.4s;
+}
+
+.info__card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(182, 154, 121, 0.5);
+}
+
+.info__card svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  color: var(--gold);
+}
+
+.info__label {
+  display: block;
+  margin: 10px 0 4px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+
+.info__value {
+  color: #e4dfd6;
+}
+
+.info__value a {
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+
+.info__value a:hover {
+  color: var(--gold);
+}
+
+/* компактный вид карточки: иконка слева, подпись и значение справа */
+@media (min-width: 1001px) and (max-width: 1200px), (max-width: 560px) {
+  .info {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .info__card {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    column-gap: 14px;
+    align-items: center;
+    padding: 14px 16px;
+  }
+
+  .info__card svg {
+    grid-row: 1 / 3;
+  }
+
+  .info__label {
+    margin: 0;
+  }
+}
+
+/* карта-схема */
+.map-wrap {
+  display: flex;
+}
+
+.map {
+  position: relative;
+  flex: 1;
+  display: block;
+  min-height: 340px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #d9d6cf;
+}
+
+.map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.map__pin {
+  position: absolute;
+  left: 52%;
+  top: 46%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--cof);
+  transform: rotate(-45deg);
+  animation: mapPulse 2.4s ease-out infinite;
+}
+
+@keyframes mapPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(121, 83, 61, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 26px rgba(121, 83, 61, 0);
+  }
+}
+
+.map__label {
+  position: absolute;
+  left: calc(52% + 22px);
+  top: calc(46% - 6px);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(9, 9, 9, 0.8);
+  color: var(--tx);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transition: background 0.3s;
+}
+
+.map:hover .map__label {
+  background: var(--cof);
+}
+
+/* планшет и телефон: текст сверху, карта снизу */
+@media (max-width: 1000px) {
+  .contacts__grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .map {
+    min-height: clamp(240px, 48vw, 380px);
+  }
+}
+
+@media (max-width: 560px) {
+  .contacts__btn {
+    width: 100%;
+  }
+}

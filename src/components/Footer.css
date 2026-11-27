@@ -1,0 +1,83 @@
+.footer {
+  padding: 56px 0 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg);
+  text-align: center;
+}
+
+.footer__title {
+  font-size: 24px;
+}
+
+.footer__text {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--mut2);
+}
+
+.soc {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 26px 0;
+}
+
+.soc a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(182, 154, 121, 0.4);
+  border-radius: 50%;
+  transition: background 0.3s, transform 0.3s var(--ease);
+}
+
+.soc a:hover {
+  background: var(--cof);
+  transform: translateY(-2px);
+}
+
+.soc svg {
+  width: 18px;
+  height: 18px;
+}
+
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin-top: 44px;
+  font-size: 12px;
+  color: var(--mut2);
+}
+
+.footer__logo {
+  font-size: 20px;
+  color: var(--tx);
+}
+
+.footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+}
+
+.footer__nav a {
+  padding: 4px 0;
+  transition: color 0.3s;
+}
+
+.footer__nav a:hover {
+  color: var(--gold);
+}
+
+/* на планшете и телефоне нижняя строка — столбиком по центру */
+@media (max-width: 900px) {
+  .footer__bottom {
+    flex-direction: column;
+    gap: 18px;
+  }
+}

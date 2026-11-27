@@ -1,0 +1,201 @@
+/* ---------- заголовок блока меню ---------- */
+.menu-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: var(--hg);
+}
+
+.menu-head .lnk {
+  margin-top: 14px;
+}
+
+/* ---------- вкладки-«таблетки» ---------- */
+.tabs-wrap {
+  margin-bottom: 28px;
+}
+
+.tabs {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  padding: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+/* мягкое затухание у края — видно, что вкладки листаются */
+.tabs-wrap.fade-end .tabs {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent);
+}
+
+.tabs-wrap.fade-start .tabs {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px);
+  mask-image: linear-gradient(90deg, transparent, #000 56px);
+}
+
+.tabs-wrap.fade-start.fade-end .tabs {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+}
+
+.tab {
+  flex: none;
+  min-height: 44px;
+  padding: 11px 22px;
+  border: 1px solid rgba(36, 35, 33, 0.22);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink2);
+  font: 500 14px/1.2 var(--sans);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.4s var(--ease), color 0.4s, border-color 0.4s;
+}
+
+.tab:hover {
+  border-color: var(--cof);
+  color: var(--cof);
+}
+
+.tab.is-active {
+  border-color: var(--cof);
+  background: var(--cof);
+  color: var(--tx);
+}
+
+/* ---------- карточка категории ---------- */
+.menu-panel {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  overflow: hidden;
+  border: 1px solid rgba(36, 35, 33, 0.08);
+  border-radius: 22px;
+  background: var(--paper);
+  box-shadow: 0 22px 44px -34px rgba(36, 35, 33, 0.4);
+  animation: menuPanelIn 0.7s var(--ease) both;
+}
+
+@keyframes menuPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.menu-panel .menu-list {
+  align-self: center;
+  padding: clamp(10px, 1.6vw, 18px) clamp(22px, 3vw, 44px);
+}
+
+/* фото категории — отдельной карточкой в родных пропорциях 4:3:
+   кадр не обрезается, предмет на фото всегда целиком и по центру */
+.menu-panel__media {
+  align-self: center;
+  padding: clamp(14px, 1.6vw, 20px);
+}
+
+.menu-panel__media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 50% 50%;
+  border-radius: 16px;
+}
+
+/* ---------- строки меню ---------- */
+.menu-list {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px dotted rgba(36, 35, 33, 0.2);
+}
+
+.menu-item:last-child {
+  border-bottom: 0;
+}
+
+.menu-item__name {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--dk);
+}
+
+.menu-item__desc {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--ink2);
+}
+
+.menu-item__price {
+  min-width: 4.5em;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--cof);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ---------- телефон / маленький планшет ---------- */
+@media (max-width: 760px) {
+  /* вкладки доходят до края экрана — следующая «выглядывает» */
+  .tabs-wrap--bleed {
+    margin-right: calc(-1 * var(--pad));
+  }
+
+  .tabs-wrap--bleed .tabs {
+    padding-right: var(--pad);
+  }
+
+  .menu-panel {
+    grid-template-columns: 1fr;
+  }
+
+  /* фото над списком */
+  .menu-panel__media {
+    order: -1;
+    padding: 12px 12px 0;
+  }
+
+  .menu-panel__media img {
+    border-radius: 14px;
+  }
+
+  .menu-panel .menu-list {
+    padding: 6px 20px 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .tab {
+    padding: 11px 18px;
+  }
+
+  .menu-item__name {
+    font-size: 16px;
+  }
+}

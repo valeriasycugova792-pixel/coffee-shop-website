@@ -1,0 +1,79 @@
+.about {
+  background: var(--bg);
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+
+/* фото заполняет всю левую колонку — от того же края, что и остальные блоки */
+.about__media {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.85);
+}
+
+.about__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  transition: transform 1.2s var(--ease);
+}
+
+.about__media:hover img {
+  transform: scale(1.025);
+}
+
+.about__text {
+  max-width: 560px;
+}
+
+.about__text .eyebrow {
+  margin-bottom: 24px;
+}
+
+.about__text .h2 {
+  margin-bottom: 28px;
+}
+
+.about__text p {
+  margin-bottom: 16px;
+  color: #e6e1d8;
+}
+
+.about__sign {
+  margin: 32px 0 20px;
+}
+
+.about__text .lnk {
+  margin-top: 16px;
+}
+
+.about__sign + .lnk {
+  margin-top: 0;
+}
+
+/* планшет и телефон: фото сверху, текст снизу */
+@media (max-width: 900px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    max-width: 620px;
+  }
+
+  .about__media {
+    aspect-ratio: 5 / 4;
+  }
+}
+
+@media (max-width: 560px) {
+  .about__media {
+    aspect-ratio: 4 / 5;
+  }
+}

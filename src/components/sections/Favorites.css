@@ -1,0 +1,134 @@
+.fav-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.fav-head .sub {
+  max-width: 300px;
+}
+
+/* десктоп: 3 равные колонки, фото и текст на одном уровне */
+.fav-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 3vw, 44px);
+  align-items: start;
+}
+
+.fav {
+  display: block;
+  color: inherit;
+}
+
+.fav__media {
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 20px;
+}
+
+.fav__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.4s var(--ease);
+}
+
+.fav:hover .fav__media img {
+  transform: scale(1.05);
+}
+
+.fav__body {
+  padding-top: 22px;
+}
+
+.fav__num {
+  display: block;
+  margin-bottom: 12px;
+  font: italic 500 22px/1 var(--serif);
+  font-variant-numeric: lining-nums;
+  color: var(--cof);
+}
+
+.fav__title {
+  font-size: clamp(26px, 2.6vw, 34px);
+}
+
+.fav__text {
+  max-width: 30ch;
+  margin: 8px 0 14px;
+  font-size: 14.5px;
+  color: var(--ink2);
+}
+
+.fav__price {
+  display: inline-block;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(121, 83, 61, 0.4);
+  font-weight: 600;
+  color: var(--cof);
+}
+
+/* планшет: 3 колонки стали бы слишком узкими (~200px) —
+   перестраиваем в горизонтальные карточки «фото + текст», фото чередуется слева/справа */
+@media (max-width: 900px) {
+  .fav-grid {
+    grid-template-columns: 1fr;
+    gap: clamp(32px, 6vw, 48px);
+  }
+
+  .fav,
+  .fav:nth-child(n) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 40px);
+    align-items: center;
+    margin-top: 0;
+  }
+
+  .fav:nth-child(even) .fav__media {
+    order: 2;
+  }
+
+  .fav__body {
+    padding-top: 0;
+  }
+
+  .fav__title {
+    font-size: clamp(28px, 4.4vw, 34px);
+  }
+}
+
+/* телефон: карточки столбиком, фото чуть ниже по высоте,
+   чтобы три карточки не превращались в очень длинную ленту */
+@media (max-width: 560px) {
+  .fav,
+  .fav:nth-child(n) {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .fav:nth-child(even) .fav__media {
+    order: 0;
+  }
+
+  .fav__media {
+    aspect-ratio: 5 / 4;
+    border-radius: 18px;
+  }
+
+  .fav__body {
+    padding-top: 18px;
+  }
+
+  .fav__title {
+    font-size: 28px;
+  }
+
+  .fav__text {
+    max-width: none;
+  }
+}
