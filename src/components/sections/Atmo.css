@@ -39,14 +39,18 @@
   padding-bottom: var(--section);
 }
 
+/* надпись над цитатой: светлое золото + мягкая тень, чтобы не сливалась с фото */
 .atmo__eyebrow {
-  color: var(--c-caramel);
+  font-weight: 700;
+  color: #f2cf9c;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85), 0 0 16px rgba(0, 0, 0, 0.75);
 }
 
 .atmo__quote {
   max-width: 15ch;
   font: 500 var(--fs-h2) / var(--lh-tight) var(--font-serif);
   letter-spacing: -0.01em;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.45);
   text-wrap: balance;
 }
 
@@ -64,8 +68,9 @@
     object-position: 56% 30%;
   }
 
+  /* на телефоне текст лежит на середине фото — затемнение начинается раньше и плотнее */
   .atmo::before {
-    background: linear-gradient(rgba(27, 21, 18, 0.05) 30%, rgba(27, 21, 18, 0.85));
+    background: linear-gradient(rgba(27, 21, 18, 0.05) 20%, rgba(27, 21, 18, 0.6) 55%, rgba(27, 21, 18, 0.92));
   }
 
   .atmo .wrap {
