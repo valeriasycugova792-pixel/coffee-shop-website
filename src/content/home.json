@@ -24,8 +24,9 @@
     "quoteStart": "Небольшая",
     "quoteAccent": "пауза",
     "quoteEnd": "среди большого города",
-    "image": "/images/family-mera.jpg",
-    "imageAlt": "Гости за столиком в кофейне MERÀ"
+    "image": "/images/pause-original.png",
+    "imagePosition": "50% 46%",
+    "imageAlt": "Гости за столиком у окна в кофейне MERÀ"
   },
   "menu": {
     "title": "Меню",

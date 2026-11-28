@@ -36,7 +36,7 @@
       "id": "drinks",
       "name": "Другие напитки",
       "description": "Без кофеина, но с настроением",
-      "image": "/images/iced.jpg",
+      "image": "/images/iced-wide.jpg",
       "imageAlt": "Холодные напитки",
       "items": [
         { "name": "Какао", "description": "Нежный и согревающий", "price": 1500 },

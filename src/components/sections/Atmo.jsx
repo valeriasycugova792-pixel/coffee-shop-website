@@ -7,7 +7,14 @@ export default function Atmo({ data, id }) {
   return (
     <section className="atmo" id={id} aria-label={data.imageAlt}>
       <div className="atmo__bg" aria-hidden="true">
-        <img src={data.image} alt="" loading="lazy" decoding="async" />
+        {/* imagePosition — какую часть фото держать в кадре (по умолчанию из CSS) */}
+        <img
+          src={data.image}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          style={data.imagePosition ? { objectPosition: data.imagePosition } : undefined}
+        />
       </div>
       <div className="wrap">
         <Reveal>

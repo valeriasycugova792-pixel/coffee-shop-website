@@ -10,7 +10,9 @@
   color: inherit;
 }
 
+/* скругление как у карточки меню */
 .fav__photo {
+  border-radius: 22px;
   aspect-ratio: 4 / 5;
   margin-bottom: var(--space-5);
 }

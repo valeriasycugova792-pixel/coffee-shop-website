@@ -28,11 +28,6 @@ export default function Hero() {
           </Link>
         </div>
       </div>
-
-      <Link className="scrollhint" to="/#about" aria-label="Прокрутить вниз">
-        <span>Scroll</span>
-        <i />
-      </Link>
     </section>
   );
 }
