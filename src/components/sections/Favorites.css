@@ -17,13 +17,10 @@
   margin-bottom: var(--space-5);
 }
 
+/* название всегда тёмное, как остальные заголовки — без смены цвета при наведении */
 .fav__title {
   margin-bottom: var(--space-2);
-  transition: color var(--t-fast) var(--ease);
-}
-
-.fav:hover .fav__title {
-  color: var(--c-accent);
+  color: var(--c-ink);
 }
 
 .fav__text {

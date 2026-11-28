@@ -377,7 +377,7 @@ h3 {
   --c-oat: #e9e0d2;
   --c-espresso: #1b1512;
   --c-ink: #2b211b;
-  --c-ink-soft: #5c5047;
+  --c-ink-soft: #3f3630; /* второстепенный текст — тёмный, хорошо читается */
   --c-cream: #f4ede3;
   --c-cream-soft: #cbbfb1;
   --c-accent: #7a4e33;

@@ -1,4 +1,6 @@
+/* сверху — расстояние от галереи до плашки кешбэка (светлым фоном секции) */
 .reviews {
+  padding-top: clamp(40px, 5vw, 80px);
   padding-bottom: var(--sec);
 }
 
