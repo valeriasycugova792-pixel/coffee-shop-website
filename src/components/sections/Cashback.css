@@ -1,107 +1,63 @@
 .cashback {
-  position: relative;
-  overflow: hidden;
+  padding-block: var(--space-9);
+  border-block: 1px solid var(--c-line);
+}
+
+.cashback__grid {
   display: grid;
-  grid-template-columns: 0.9fr 1.3fr;
-  gap: clamp(20px, 4vw, 64px);
+  grid-template-columns: 6fr 5fr;
+  gap: var(--space-7) clamp(40px, 6vw, 112px);
   align-items: center;
-  min-height: clamp(440px, 42vw, 580px);
-  padding: clamp(36px, 6vw, 88px);
-  border: 1px solid rgba(36, 35, 33, 0.06);
-  border-radius: 28px;
-  background:
-    radial-gradient(ellipse 50% 60% at 0% 0%, rgba(255, 255, 255, 0.7), transparent 65%),
-    linear-gradient(135deg, #f1ece1, #ddd5c4);
-  box-shadow: 0 40px 80px -50px rgba(36, 35, 33, 0.45);
 }
 
-.cashback .eyebrow {
-  margin-bottom: 8px;
+/* картинка с прозрачным фоном лежит прямо на полосе, мягкая тень от предметов */
+.cashback__visual img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 20px 22px rgba(43, 33, 27, 0.18));
 }
 
-.cashback .h2 {
-  letter-spacing: 0.06em;
-  margin-bottom: 8px;
+/* крупная цифра и слово CASHBACK — в одну строку */
+.cashback__row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-bottom: var(--space-5);
 }
 
 .cashback__big {
-  margin: 0 0 10px;
-  font-family: var(--serif);
-  font-size: clamp(96px, 14vw, 172px);
+  font: 500 clamp(88px, 60px + 6vw, 168px) / 0.9 var(--font-serif);
   font-variant-numeric: lining-nums tabular-nums;
-  line-height: 0.95;
-  color: var(--olive);
+  letter-spacing: -0.02em;
+  color: var(--c-olive);
 }
 
-.cashback p {
-  max-width: 390px;
-  margin-bottom: 30px;
-  color: var(--ink2);
+.cashback__title {
+  font: 600 var(--fs-label) / 1.4 var(--font-sans);
+  letter-spacing: 0.32em;
+  color: var(--c-ink-soft);
 }
 
-/* картинка «парит», за ней проявляется оливковое свечение */
-.cashback__visual {
-  position: relative;
+.cashback .lead {
+  margin-bottom: var(--space-6);
 }
 
-.cashback__visual::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: 0;
-  width: 125%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(140, 157, 114, 0.6), rgba(140, 157, 114, 0.22) 45%, transparent 70%);
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.5);
-  transition: transform 1.8s var(--ease), opacity 1.2s;
-  pointer-events: none;
-}
-
-.cashback.is-visible .cashback__visual::before {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-}
-
-.cashback__visual img {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 18px 18px rgba(36, 35, 33, 0.22));
-  animation: cashbackFloat 6s ease-in-out infinite;
-}
-
-@keyframes cashbackFloat {
-  50% {
-    transform: translateY(-12px);
-  }
-}
-
-/* планшет и телефон: текст сверху, картинка снизу */
-@media (max-width: 1000px) {
-  .cashback {
+@media (max-width: 900px) {
+  .cashback__grid {
     grid-template-columns: 1fr;
-    min-height: 0;
   }
 
+  /* на планшете и телефоне сначала текст и цифра, картинка под ними */
   .cashback__visual {
-    width: 100%;
-    max-width: 640px;
-    margin: 20px auto 0;
+    order: 2;
+    max-width: 560px;
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 600px) {
   .cashback {
-    padding: 32px 22px 28px;
-    border-radius: 22px;
-  }
-
-  .cashback__big {
-    font-size: clamp(88px, 28vw, 120px);
+    padding-block: var(--space-8);
   }
 
   .cashback .btn {

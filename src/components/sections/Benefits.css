@@ -1,111 +1,71 @@
-.benefits {
-  background:
-    radial-gradient(ellipse 50% 40% at 50% 0%, rgba(182, 154, 121, 0.1), transparent 70%),
-    var(--bg2);
-  text-align: center;
-}
-
-.benefits .h2 {
-  margin-bottom: 0;
-}
-
+/* заголовок слева (уже), список справа (шире) */
 .benefits__grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(16px, 2vw, 28px);
-  margin: var(--hg) 0 52px;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--space-7) clamp(40px, 7vw, 128px);
+  align-items: start;
 }
 
-.benefits__grid > .rv {
-  display: flex;
+/* заголовок «прилипает» при прокрутке длинного списка на десктопе */
+.benefits__aside {
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-6));
 }
 
+.benefits__btn {
+  margin-top: var(--space-7);
+}
+
+.benefits__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--c-line-dark);
+}
+
+/* пункт: номер в отдельной колонке, заголовок и текст рядом */
 .benefit {
-  flex: 1;
-  padding: clamp(26px, 3vw, 40px) clamp(20px, 2.4vw, 32px);
-  border: 1px solid rgba(182, 154, 121, 0.18);
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.02);
-  transition: transform 0.5s var(--ease), border-color 0.5s, background 0.5s;
-}
-
-.benefit:hover {
-  transform: translateY(-8px);
-  border-color: rgba(182, 154, 121, 0.5);
-  background: rgba(255, 255, 255, 0.045);
-}
-
-.benefit__icon {
   display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  margin: 0 auto 20px;
-  border: 1px solid var(--acc);
-  border-radius: 50%;
-  color: var(--gold);
-  transition: transform 0.6s var(--ease), background 0.4s;
+  grid-template-columns: 64px 1fr;
+  column-gap: var(--space-5);
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--c-line-dark);
 }
 
-.benefit__icon svg {
-  width: 22px;
-  height: 22px;
+.benefit__num {
+  grid-row: 1 / 3;
+  padding-top: 6px;
+  font: 600 13px / 1 var(--font-sans);
+  letter-spacing: 0.12em;
+  color: var(--c-caramel);
 }
 
-.benefit:hover .benefit__icon {
-  transform: scale(1.08);
-  background: rgba(154, 108, 76, 0.25);
-}
-
-.benefit h3 {
-  margin-bottom: 10px;
+.benefit .h3 {
+  margin-bottom: var(--space-2);
 }
 
 .benefit p {
-  color: var(--mut);
+  max-width: 48ch;
 }
 
-/* до ~860px три карточки ещё читаются (≥240px каждая).
-   Ниже — одна колонка, но компактно: иконка слева, текст справа.
-   Все три причины видны сразу, без горизонтальной прокрутки. */
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .benefits__grid {
     grid-template-columns: 1fr;
-    max-width: 600px;
-    margin-inline: auto;
   }
 
-  .benefit {
-    display: grid;
-    grid-template-columns: 52px 1fr;
-    column-gap: 20px;
-    align-items: start;
-    text-align: left;
+  .benefits__aside {
+    position: static;
   }
 
-  .benefit__icon {
-    grid-row: 1 / 3;
-    margin: 0;
-  }
-
-  .benefit h3 {
-    margin: 10px 0 6px;
+  .benefits__btn {
+    margin-top: var(--space-6);
   }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 600px) {
   .benefit {
     grid-template-columns: 44px 1fr;
-    column-gap: 16px;
-    padding: 22px 18px;
-  }
-
-  .benefit__icon {
-    width: 44px;
-    height: 44px;
-  }
-
-  .benefit h3 {
-    margin-top: 6px;
+    column-gap: var(--space-3);
+    padding: var(--space-5) 0;
   }
 }

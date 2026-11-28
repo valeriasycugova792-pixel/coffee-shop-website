@@ -3,50 +3,48 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  padding: calc(16px + env(safe-area-inset-top, 0px)) var(--pad) 16px;
-  transition: background 0.4s var(--ease);
+  padding: calc(var(--space-4) + env(safe-area-inset-top, 0px)) var(--gutter) var(--space-4);
+  color: var(--c-cream);
+  transition: background-color var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease);
 }
 
+/* после прокрутки — тёмная полупрозрачная подложка и тонкая линия снизу */
 .header.is-scrolled {
-  background: rgba(9, 9, 9, 0.85);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: rgba(27, 21, 18, 0.88);
+  box-shadow: 0 1px 0 var(--c-line-dark);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 .header__bar {
-  max-width: var(--maxw);
+  max-width: var(--w-max);
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 32px;
+  gap: var(--space-6);
 }
 
 .logo {
   justify-self: start;
-  font-family: var(--serif);
-  font-size: 26px;
-  line-height: 1;
-  letter-spacing: 0.2em;
+  font: 500 26px / 1 var(--font-serif);
+  letter-spacing: 0.22em;
 }
 
 .nav {
   display: flex;
   align-items: center;
-  /* 52px на 1440, плавно сжимается к 1100 */
-  gap: clamp(22px, 5vw - 20px, 52px);
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
+  gap: clamp(22px, 2.6vw, 44px);
+  font: 500 var(--fs-ui) / 1 var(--font-sans);
+  letter-spacing: 0.04em;
 }
 
 .nav__link {
   position: relative;
-  padding: 8px 0;
-  line-height: 1;
-  opacity: 0.95;
+  padding: var(--space-2) 0;
+  color: var(--c-cream-soft);
   white-space: nowrap;
-  transition: color 0.3s, opacity 0.3s;
+  transition: color var(--t-fast) var(--ease);
 }
 
 .nav__link::after {
@@ -56,16 +54,15 @@
   right: 0;
   bottom: 0;
   height: 1px;
-  background: var(--gold);
+  background: var(--c-caramel);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.4s var(--ease);
+  transition: transform var(--t-base) var(--ease);
 }
 
 .nav__link:hover,
 .nav__link.is-active {
-  opacity: 1;
-  color: var(--gold);
+  color: var(--c-cream);
 }
 
 .nav__link:hover::after,
@@ -77,28 +74,20 @@
   justify-self: end;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--space-3);
 }
 
-/* кнопка «Найти нас» — стеклянная, как в макете */
+/* «Найти нас» — та же кнопка-контур, что на первом экране */
 .header__cta {
-  padding: 12px 26px;
-  border: 1px solid rgba(245, 242, 236, 0.4);
-  background: rgba(9, 9, 9, 0.55);
-  color: var(--tx);
-  font-size: 14px;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-
-.header__cta::after {
-  display: none;
+  min-height: 42px;
+  padding: 0 var(--space-5);
+  border-color: rgba(244, 237, 227, 0.4);
+  color: var(--c-cream);
 }
 
 .header__cta:hover {
-  background: rgba(9, 9, 9, 0.8);
-  border-color: var(--gold);
-  color: var(--gold);
+  border-color: var(--c-cream);
+  background: rgba(244, 237, 227, 0.08);
 }
 
 /* ---------- бургер ---------- */
@@ -107,7 +96,7 @@
   position: relative;
   width: 44px;
   height: 44px;
-  margin-right: -6px;
+  margin-right: -10px;
   border: 0;
   background: none;
   cursor: pointer;
@@ -115,19 +104,19 @@
 
 .burger i {
   position: absolute;
-  left: 10px;
-  right: 10px;
+  left: 11px;
+  right: 11px;
   height: 1.5px;
-  background: var(--tx);
-  transition: transform 0.3s var(--ease), top 0.3s var(--ease);
+  background: var(--c-cream);
+  transition: transform var(--t-base) var(--ease), top var(--t-base) var(--ease);
 }
 
 .burger i:nth-child(1) {
-  top: 17px;
+  top: 18px;
 }
 
 .burger i:nth-child(2) {
-  top: 27px;
+  top: 26px;
 }
 
 .burger.is-open i:nth-child(1) {
@@ -140,44 +129,44 @@
   transform: rotate(-45deg);
 }
 
-/* ---------- мобильное меню ---------- */
+/* ---------- мобильное меню: пункты слева, крупным шрифтом, по очереди ---------- */
 .mnav {
   position: fixed;
   inset: 0;
   z-index: 45;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: clamp(32px, 6vh, 56px);
-  padding: calc(var(--header-h) + 24px) var(--pad) calc(32px + env(safe-area-inset-bottom, 0px));
-  background: var(--bg);
+  justify-content: space-between;
+  padding: calc(var(--header-h) + var(--space-7)) var(--gutter) calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+  background: var(--c-espresso);
+  color: var(--c-cream);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.4s var(--ease), visibility 0s linear 0.4s;
+  transition: opacity var(--t-base) var(--ease), visibility 0s linear var(--t-base);
 }
 
 .mnav.is-open {
   opacity: 1;
   visibility: visible;
-  transition: opacity 0.4s var(--ease);
+  transition: opacity var(--t-base) var(--ease);
 }
 
 .mnav__links {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: clamp(10px, 2.4vh, 20px);
+  border-top: 1px solid var(--c-line-dark);
 }
 
 .mnav__link {
-  padding: 6px 12px;
-  font-family: var(--serif);
-  font-size: clamp(26px, 7vw, 34px);
-  line-height: 1.2;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--c-line-dark);
+  font: 500 clamp(28px, 8vw, 36px) / 1.1 var(--font-serif);
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease), color 0.3s;
+  transform: translateY(10px);
+  transition:
+    opacity var(--t-base) var(--ease),
+    transform var(--t-base) var(--ease),
+    color var(--t-fast) var(--ease);
 }
 
 .mnav.is-open .mnav__link {
@@ -186,21 +175,21 @@
 }
 
 .mnav__link:hover {
-  color: var(--gold);
+  color: var(--c-caramel);
 }
 
 .mnav__foot {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  color: var(--mut2);
+  gap: var(--space-4);
+  font-size: var(--fs-small);
+  color: var(--c-cream-soft);
 }
 
-/* шапка переходит на бургер раньше 1000px — чтобы 6 пунктов меню
-   не прижимались к логотипу и кнопке на ноутбуках ~1024px */
+.mnav__foot .btn {
+  width: 100%;
+}
+
 @media (max-width: 1080px) {
   .header__bar {
     display: flex;

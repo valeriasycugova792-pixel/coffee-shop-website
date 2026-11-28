@@ -1,61 +1,96 @@
 /* =========================================================
-   MERÀ — общие стили: цвета, шрифты, кнопки, анимации
+   MERÀ — дизайн-система
+   Все цвета, шрифты, размеры, отступы, скругления, тени и переходы
+   задаются здесь. Компоненты используют только эти переменные.
+
+   Breakpoints (в CSS их нельзя подставить переменной, поэтому
+   на всём сайте используются только эти три значения):
+     1080px — шапка переходит на бургер
+      900px — планшет: двухколоночные блоки становятся одной колонкой
+      600px — телефон
    ========================================================= */
 
 :root {
-  /* цвета */
-  --bg: #090909;
-  --bg2: #111;
-  --card: #191919;
-  --cream: #f2f0ea;
-  --light: #e8e5de;
-  --paper: #faf8f3;
-  --tx: #f5f2ec;
-  --dk: #242321;
-  --mut: #d3cdc3; /* второстепенный текст на тёмном фоне — светлее, чтобы читался */
-  --mut2: #cfc9bf;
-  --ink: #26221e; /* основной текст на светлом фоне */
-  --ink2: #3a352f; /* второстепенный текст на светлом фоне — тоже тёмный */
-  --ink3: #26221e;
-  --cof: #79533d;
-  --acc: #9a6c4c;
-  --gold: #b69a79;
-  --olive: #8c9d72;
-  --accent-soft: #e9cfa8;
+  /* ---------- цвета ---------- */
+  --c-milk: #f5f0e8; /* основной светлый фон */
+  --c-oat: #e9e0d2; /* дополнительный фон — чуть темнее, натуральный */
+  --c-espresso: #1b1512; /* тёмные секции */
+  --c-espresso-2: #241c17; /* тёмные секции, второй уровень (подвал) */
 
-  /* шрифты */
-  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --c-ink: #2b211b; /* основной текст на светлом — тёмный кофейный */
+  --c-ink-soft: #5c5047; /* второстепенный текст на светлом */
+  --c-cream: #f4ede3; /* основной текст на тёмном */
+  --c-cream-soft: #cbbfb1; /* второстепенный текст на тёмном */
 
-  /* единая шкала размеров текста (плавно от телефона 360px до экрана 1900px) */
-  --fs-body: 16px; /* основной (наборный) текст — на всех экранах */
-  --fs-small: 15px; /* подписи под названиями: описание позиции, «постоянный гость» */
-  --fs-label: 12px; /* надзаголовки КАПСОМ */
-  --fs-h1: clamp(36px, 29px + 2vw, 64px); /* первый экран */
-  --fs-display: clamp(32px, 26px + 1.7vw, 56px); /* крупные цитаты и заголовки страниц */
-  --fs-h2: clamp(30px, 26.5px + 0.97vw, 45px); /* заголовки блоков: 30 → 45 */
-  --fs-h3: clamp(22px, 20.6px + 0.39vw, 28px); /* заголовки карточек: 22 → 28 */
+  --c-accent: #7a4e33; /* глубокий кофейный — кнопки, ссылки, цены */
+  --c-accent-hover: #633d27;
+  --c-caramel: #c4976c; /* акцент на тёмном фоне */
+  --c-olive: #7f8f63; /* только бонусная программа (цвет с её картинки) */
 
-  /* мягкие многослойные тени — как от естественного света сверху */
-  --shadow-card: 0 1px 2px rgba(36, 35, 33, 0.05), 0 10px 24px -12px rgba(36, 35, 33, 0.14),
-    0 32px 60px -36px rgba(36, 35, 33, 0.3);
-  --shadow-card-hover: 0 2px 4px rgba(36, 35, 33, 0.06), 0 16px 32px -14px rgba(36, 35, 33, 0.2),
-    0 44px 80px -40px rgba(36, 35, 33, 0.38);
-  --shadow-photo: 0 2px 6px rgba(36, 35, 33, 0.1), 0 28px 56px -30px rgba(36, 35, 33, 0.5);
+  --c-line: rgba(43, 33, 27, 0.14); /* линии на светлом */
+  --c-line-strong: rgba(43, 33, 27, 0.28);
+  --c-line-dark: rgba(244, 237, 227, 0.14); /* линии на тёмном */
 
-  /* единые отступы в заголовках */
-  --gap-eyebrow: 16px; /* надзаголовок → заголовок */
-  --gap-title: 20px; /* заголовок → текст */
+  /* ---------- шрифты ---------- */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* ритм и сетка */
+  /* размеры текста — плавно от телефона (360px) до большого экрана (1900px) */
+  --fs-h1: clamp(46px, 33px + 3.4vw, 96px);
+  --fs-h2: clamp(36px, 29px + 1.9vw, 64px);
+  --fs-h3: clamp(25px, 22px + 0.6vw, 32px);
+  --fs-quote: clamp(26px, 22px + 1vw, 38px); /* цитаты и отзывы */
+  --fs-lead: clamp(17px, 16px + 0.3vw, 20px); /* вводный абзац */
+  --fs-body: 16px;
+  --fs-small: 14.5px;
+  --fs-label: 12px; /* надзаголовки и подписи КАПСОМ */
+  --fs-ui: 14px; /* навигация */
+  --fs-btn: 13px; /* кнопки */
+
+  --lh-tight: 1.04;
+  --lh-heading: 1.12;
+  --lh-body: 1.65;
+
+  --ls-label: 0.18em;
+  --ls-btn: 0.12em;
+
+  /* ---------- отступы (шкала 4/8) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  --gutter: clamp(18px, 4vw, 56px); /* поля по бокам */
+  --section: clamp(80px, 9vw, 144px); /* отступ секции сверху и снизу */
+  --head-gap: clamp(40px, 4.5vw, 72px); /* заголовок секции → контент */
+
+  /* ---------- ширина ---------- */
+  --w-max: 1360px; /* контент */
+  --w-text: 60ch; /* комфортная строка для чтения */
+
+  /* ---------- скругления: сдержанные ---------- */
+  --r-xs: 2px; /* кнопки, теги */
+  --r-sm: 4px; /* фотографии, карта */
+
+  /* ---------- тени: только у фотографий, как от дневного света ---------- */
+  --shadow-photo: 0 1px 2px rgba(43, 33, 27, 0.06), 0 24px 48px -32px rgba(43, 33, 27, 0.45);
+  --shadow-photo-dark: 0 30px 60px -36px rgba(0, 0, 0, 0.7);
+
+  /* ---------- переходы ---------- */
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --pad: clamp(16px, 3.5vw, 48px); /* боковые поля */
-  --sec: clamp(72px, 9vw, 128px); /* вертикальный отступ секций */
-  --hg: clamp(40px, 4vw, 52px); /* отступ от заголовка до контента */
-  --maxw: 1440px; /* контент шире — поля по бокам меньше (≈50px на ноутбуке) */
+  --t-fast: 0.25s;
+  --t-base: 0.45s;
+  --t-slow: 0.9s;
+
   --header-h: 76px;
 }
 
+/* ---------- база ---------- */
 *,
 *::before,
 *::after {
@@ -69,9 +104,10 @@ html {
 }
 
 body {
-  background: var(--bg);
-  color: var(--tx);
-  font: 400 var(--fs-body) / 1.7 var(--sans);
+  background: var(--c-milk);
+  color: var(--c-ink);
+  font: 400 var(--fs-body) / var(--lh-body) var(--font-sans);
+  font-variant-numeric: lining-nums; /* «01», а не «o1» в шрифте с засечками */
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -97,35 +133,8 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--c-caramel);
   outline-offset: 3px;
-}
-
-.wrap {
-  max-width: var(--maxw);
-  margin: 0 auto;
-  padding-inline: var(--pad);
-}
-
-.section {
-  padding-block: var(--sec);
-}
-
-/* светлые секции: мягкий блик света сверху слева и лёгкая тёплая тень в нижнем углу */
-.light {
-  background:
-    radial-gradient(ellipse 60% 45% at 12% 0%, rgba(255, 255, 255, 0.65), transparent 65%),
-    radial-gradient(ellipse 55% 45% at 100% 100%, rgba(121, 83, 61, 0.07), transparent 70%),
-    var(--cream);
-  color: var(--dk);
-}
-
-.light2 {
-  background:
-    radial-gradient(ellipse 60% 45% at 88% 0%, rgba(255, 255, 255, 0.55), transparent 65%),
-    radial-gradient(ellipse 55% 45% at 0% 100%, rgba(121, 83, 61, 0.08), transparent 70%),
-    var(--light);
-  color: var(--dk);
 }
 
 .sr-only {
@@ -137,195 +146,271 @@ button {
   white-space: nowrap;
 }
 
+/* ---------- сетка и секции ---------- */
+.wrap {
+  max-width: calc(var(--w-max) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+/* поверхности: свет падает сверху слева — как из окна кофейни */
+.surface-milk {
+  background:
+    radial-gradient(ellipse 70% 55% at 0% 0%, rgba(255, 251, 244, 0.85), transparent 62%),
+    var(--c-milk);
+  color: var(--c-ink);
+}
+
+.surface-oat {
+  background:
+    radial-gradient(ellipse 70% 55% at 0% 0%, rgba(255, 249, 240, 0.55), transparent 62%),
+    var(--c-oat);
+  color: var(--c-ink);
+}
+
+.surface-dark {
+  background:
+    radial-gradient(ellipse 60% 50% at 0% 0%, rgba(196, 151, 108, 0.1), transparent 65%),
+    var(--c-espresso);
+  color: var(--c-cream);
+}
+
 /* ---------- типографика ---------- */
 h1,
 h2,
 h3 {
-  font-family: var(--serif);
+  font-family: var(--font-serif);
   font-weight: 500;
-  line-height: 1.15;
+  line-height: var(--lh-heading);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
-/* заголовок блока: один размер и один отступ до текста на всём сайте */
+.h1 {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-tight);
+}
+
 .h2 {
-  margin-bottom: var(--gap-title);
   font-size: var(--fs-h2);
-  letter-spacing: -0.005em;
+  line-height: var(--lh-tight);
 }
 
-.h2--caps {
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-/* заголовок карточки: Капучино, Качество, Кофе… — везде одинаковый */
 .h3 {
   font-size: var(--fs-h3);
-  line-height: 1.2;
 }
 
-/* штрих под заголовком — «прорисовывается» при появлении */
-.h2--line::after {
-  content: '';
-  display: block;
-  width: 0;
-  height: 2px;
-  margin-top: 20px;
-  background: var(--acc);
-  transition: width 1s var(--ease) 0.3s;
+/* курсивный акцент в заголовках */
+.h1 em,
+.h2 em,
+.accent-italic {
+  font-style: italic;
+  color: var(--c-accent);
 }
 
-.is-visible .h2--line::after,
-.h2--line.is-visible::after {
-  width: 56px;
+.surface-dark .h1 em,
+.surface-dark .h2 em,
+.on-photo .h1 em,
+.on-photo .h2 em {
+  color: var(--c-caramel);
 }
 
-.h2--center {
-  text-align: center;
-}
-
-.h2--center::after {
-  margin-inline: auto;
-}
-
-/* надзаголовок КАПСОМ: на тёмном фоне — светлое золото, на светлом — тёмный кофейный */
 .eyebrow {
   display: block;
-  margin-bottom: var(--gap-eyebrow);
-  font-size: var(--fs-label);
-  font-weight: 600;
-  letter-spacing: 0.2em;
+  margin-bottom: var(--space-4);
+  font: 600 var(--fs-label) / 1.4 var(--font-sans);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
-  color: #d4b58e;
+  color: var(--c-accent);
 }
 
-.light .eyebrow,
-.light2 .eyebrow {
-  color: var(--cof);
+.surface-dark .eyebrow,
+.on-photo .eyebrow {
+  color: var(--c-caramel);
 }
 
-/* текст под заголовком блока */
-.sub {
-  font-size: var(--fs-body);
-  color: var(--ink2);
+.lead {
+  max-width: 46ch;
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: var(--c-ink);
 }
 
-.sign {
-  font-size: var(--fs-label);
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  color: var(--mut2);
+.text-soft {
+  color: var(--c-ink-soft);
 }
 
-.lnk {
-  display: inline-block;
-  padding-bottom: 7px;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  background: linear-gradient(var(--gold), var(--gold)) 0 100% / 100% 1px no-repeat;
-  transition: color 0.3s;
+.surface-dark .lead {
+  color: var(--c-cream);
 }
 
-.lnk:hover {
-  color: var(--gold);
+.surface-dark .text-soft {
+  color: var(--c-cream-soft);
 }
 
-.light .lnk,
-.light2 .lnk {
-  color: var(--cof);
-  background-image: linear-gradient(var(--cof), var(--cof));
+/* шапка секции: заголовок слева, пояснение/ссылка справа */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-5) var(--space-8);
+  margin-bottom: var(--head-gap);
 }
 
-.light .lnk:hover,
-.light2 .lnk:hover {
-  color: var(--acc);
+.section-head .text-soft {
+  max-width: 34ch;
 }
 
 /* ---------- кнопки ---------- */
 .btn {
-  position: relative;
-  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 13px 28px;
+  gap: var(--space-3);
+  min-height: 50px;
+  padding: 0 var(--space-6);
   border: 1px solid transparent;
-  border-radius: 999px;
-  font: 500 15px/1.2 var(--sans);
-  letter-spacing: 0.02em;
+  border-radius: var(--r-xs);
+  font: 600 var(--fs-btn) / 1 var(--font-sans);
+  letter-spacing: var(--ls-btn);
+  text-transform: uppercase;
   text-align: center;
   cursor: pointer;
-  transition: background 0.35s var(--ease), color 0.35s, border-color 0.35s, transform 0.35s var(--ease);
+  transition:
+    background-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease);
 }
 
-/* блик, пробегающий по кнопке при наведении */
-.btn::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -70%;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-  transform: skewX(-20deg);
-  transition: left 0.7s var(--ease);
+/* стрелка в кнопке чуть сдвигается при наведении */
+.btn__arrow {
+  transition: transform var(--t-base) var(--ease);
 }
 
-.btn:hover::after {
-  left: 130%;
+.btn:hover .btn__arrow {
+  transform: translateX(4px);
 }
 
 .btn--primary {
-  background: var(--cof);
-  color: var(--tx);
+  background: var(--c-accent);
+  color: var(--c-cream);
 }
 
 .btn--primary:hover {
-  background: var(--acc);
-  transform: translateY(-2px);
+  background: var(--c-accent-hover);
 }
 
-.btn--ghost {
-  border-color: rgba(245, 242, 236, 0.45);
-  color: var(--tx);
+.btn--outline {
+  border-color: var(--c-line-strong);
+  color: var(--c-ink);
 }
 
-.btn--ghost:hover {
-  background: rgba(245, 242, 236, 0.1);
-  transform: translateY(-2px);
+.btn--outline:hover {
+  border-color: var(--c-ink);
+}
+
+.surface-dark .btn--outline,
+.on-photo .btn--outline {
+  border-color: rgba(244, 237, 227, 0.45);
+  color: var(--c-cream);
+}
+
+.surface-dark .btn--outline:hover,
+.on-photo .btn--outline:hover {
+  border-color: var(--c-cream);
+  background: rgba(244, 237, 227, 0.08);
 }
 
 .btn--olive {
-  padding: 14px 30px;
-  background: var(--olive);
+  background: var(--c-olive);
   color: #fff;
-  font-size: 14px;
 }
 
 .btn--olive:hover {
-  background: #7b8c62;
-  transform: translateY(-2px);
+  background: #6d7c53;
+}
+
+/* текстовая ссылка со стрелкой: линия «дорисовывается» при наведении */
+.lnk {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  font: 600 var(--fs-btn) / 1 var(--font-sans);
+  letter-spacing: var(--ls-btn);
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+
+.lnk::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: transform var(--t-base) var(--ease);
+}
+
+.lnk:hover::after {
+  transform: scaleX(1);
+}
+
+.surface-dark .lnk {
+  color: var(--c-caramel);
+}
+
+/* фото: скругление и тень одинаковые на всём сайте, лёгкий «наезд» при наведении */
+.photo {
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  background: var(--c-oat);
+  box-shadow: var(--shadow-photo);
+}
+
+.surface-dark .photo {
+  box-shadow: var(--shadow-photo-dark);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.photo:hover img {
+  transform: scale(1.03);
 }
 
 /* ---------- появление при прокрутке ---------- */
 .rv {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  transform: translateY(18px);
+  transition:
+    opacity var(--t-slow) var(--ease),
+    transform var(--t-slow) var(--ease);
 }
 
 .rv--left {
-  transform: translateX(-36px);
+  transform: translateX(-24px);
 }
 
 .rv--right {
-  transform: translateX(36px);
+  transform: translateX(24px);
 }
 
 .rv--scale {
-  transform: scale(0.94) translateY(20px);
+  transform: scale(0.97);
 }
 
 .rv.is-visible {
@@ -340,11 +425,17 @@ h3 {
   left: 0;
   z-index: 60;
   width: 100%;
-  height: 3px;
-  background: linear-gradient(90deg, var(--cof), var(--gold));
+  height: 2px;
+  background: var(--c-caramel);
   transform: scaleX(0);
   transform-origin: left;
   pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .btn {
+    min-height: 52px;
+  }
 }
 
 /* для тех, кто отключил анимации в системе */
@@ -360,9 +451,5 @@ h3 {
   .rv {
     opacity: 1;
     transform: none;
-  }
-
-  .h2--line::after {
-    width: 56px;
   }
 }

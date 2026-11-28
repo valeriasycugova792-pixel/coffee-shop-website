@@ -3,31 +3,30 @@ import Reveal from '../Reveal.jsx';
 import { home, favorites, formatPrice } from '../../content/index.js';
 import './Favorites.css';
 
-// «Наши фавориты»: 3 карточки в ряд. Это ключевые позиции,
-// поэтому на телефоне они идут столбиком — все видны сразу, без свайпа.
+// «Наши фавориты»: 3 позиции в ряд. Ключевой контент — на телефоне столбиком, без свайпа.
 export default function Favorites() {
   const f = home.favorites;
   return (
-    <section className="light2 section" id="popular">
+    <section className="surface-oat section" id="popular">
       <div className="wrap">
-        <Reveal className="fav-head">
+        <Reveal className="section-head">
           <div>
             <span className="eyebrow">{f.eyebrow}</span>
-            <h2 className="h2 h2--caps">{f.title}</h2>
+            <h2 className="h2">{f.title}</h2>
           </div>
-          <p className="sub">{f.text}</p>
+          <p className="text-soft">{f.text}</p>
         </Reveal>
 
         <div className="fav-grid">
           {favorites.map((item, i) => (
-            <Reveal as={Link} to="/menu" className="fav" key={item.title} delay={i * 0.14}>
-              <div className="fav__media">
+            <Reveal as={Link} to="/menu" className="fav" key={item.title} delay={i * 0.12}>
+              <div className="photo fav__photo">
                 <img src={item.image} alt={item.imageAlt} loading="lazy" />
               </div>
-              <div className="fav__body">
+              <h3 className="h3 fav__title">{item.title}</h3>
+              <p className="text-soft fav__text">{item.text}</p>
+              <div className="fav__meta">
                 <span className="fav__num">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="h3 fav__title">{item.title}</h3>
-                <p className="fav__text">{item.text}</p>
                 <span className="fav__price">{formatPrice(item.price)}</span>
               </div>
             </Reveal>

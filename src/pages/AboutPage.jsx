@@ -28,25 +28,25 @@ export default function AboutPage() {
         crumb="О нас"
       />
 
-      <About data={{ ...story, sign: settings.tagline }} />
+      <About data={{ ...story, sign: settings.tagline }} reverse />
 
-      <section className="light section">
+      <section className="surface-oat section">
         <div className="wrap">
-          <Reveal>
-            <span className="eyebrow eyebrow--dark">{values.eyebrow}</span>
-            <h2 className="h2 h2--line">{values.title}</h2>
+          <Reveal className="section-head">
+            <div>
+              <span className="eyebrow">{values.eyebrow}</span>
+              <h2 className="h2">{values.title}</h2>
+            </div>
           </Reveal>
-          <div className="values">
+          <ol className="values">
             {values.items.map((v, i) => (
-              <Reveal key={v.title} delay={i * 0.14}>
-                <div className="value">
-                  <span className="value__num">{String(i + 1).padStart(2, '0')}</span>
-                  <h3 className="h3">{v.title}</h3>
-                  <p>{v.text}</p>
-                </div>
+              <Reveal as="li" key={v.title} className="value" delay={i * 0.12}>
+                <span className="value__num">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="h3">{v.title}</h3>
+                <p className="text-soft">{v.text}</p>
               </Reveal>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
@@ -54,16 +54,20 @@ export default function AboutPage() {
 
       <Gallery title={about.gallery.title} images={gallery} />
 
-      <section className="cta-band section">
+      <section className="surface-dark section cta-band">
         <Reveal className="wrap cta-band__inner">
-          <span className="eyebrow">{settings.address} · {settings.hours}</span>
-          <h2 className="h2 h2--line h2--center">{cta.title}</h2>
-          <p>{cta.text}</p>
+          <div>
+            <span className="eyebrow">
+              {settings.address} · {settings.hours}
+            </span>
+            <h2 className="h2">{cta.title}</h2>
+            <p className="text-soft cta-band__text">{cta.text}</p>
+          </div>
           <div className="cta-band__actions">
             <a className="btn btn--primary" href={settings.routeUrl} target="_blank" rel="noopener noreferrer">
-              {cta.primaryButton}
+              {cta.primaryButton} <span className="btn__arrow">→</span>
             </a>
-            <Link className="btn btn--ghost" to="/menu">
+            <Link className="btn btn--outline" to="/menu">
               {cta.secondaryButton}
             </Link>
           </div>

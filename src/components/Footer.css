@@ -1,24 +1,62 @@
 .footer {
-  padding: 56px 0 28px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background: var(--bg);
-  text-align: center;
+  padding: var(--space-9) 0 var(--space-6);
+  background: var(--c-espresso-2);
+  color: var(--c-cream);
+}
+
+/* три колонки разной ширины: бренд шире, ссылки и контакты уже */
+.footer__top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--space-7) var(--space-8);
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--c-line-dark);
+}
+
+.footer__logo {
+  display: inline-block;
+  margin-bottom: var(--space-6);
 }
 
 .footer__title {
-  font-size: var(--fs-h3);
+  max-width: 16ch;
+  font: 500 var(--fs-h3) / var(--lh-heading) var(--font-serif);
 }
 
 .footer__text {
-  margin-top: 10px;
-  color: var(--mut2);
+  max-width: 38ch;
+  margin-top: var(--space-3);
+  color: var(--c-cream-soft);
+}
+
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  color: var(--c-cream-soft);
+}
+
+.footer__col a {
+  transition: color var(--t-fast) var(--ease);
+}
+
+.footer__col a:hover {
+  color: var(--c-cream);
+}
+
+.footer__label {
+  margin-bottom: var(--space-2);
+  font: 600 var(--fs-label) / 1.4 var(--font-sans);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--c-caramel);
 }
 
 .soc {
   display: flex;
-  justify-content: center;
-  gap: 14px;
-  margin: 26px 0;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
 }
 
 .soc a {
@@ -26,14 +64,15 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid rgba(182, 154, 121, 0.4);
+  border: 1px solid var(--c-line-dark);
   border-radius: 50%;
-  transition: background 0.3s, transform 0.3s var(--ease);
+  color: var(--c-cream);
+  transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
 }
 
 .soc a:hover {
-  background: var(--cof);
-  transform: translateY(-2px);
+  border-color: var(--c-caramel);
+  background: rgba(196, 151, 108, 0.12);
 }
 
 .soc svg {
@@ -44,39 +83,35 @@
 .footer__bottom {
   display: flex;
   justify-content: space-between;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 14px 24px;
-  margin-top: 44px;
-  font-size: 14px;
-  color: var(--mut2);
+  gap: var(--space-3) var(--space-5);
+  padding-top: var(--space-5);
+  font-size: var(--fs-small);
+  color: var(--c-cream-soft);
 }
 
-.footer__logo {
-  font-size: 20px;
-  color: var(--tx);
+.footer__tagline {
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
 }
 
-.footer__nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 20px;
-}
-
-.footer__nav a {
-  padding: 4px 0;
-  transition: color 0.3s;
-}
-
-.footer__nav a:hover {
-  color: var(--gold);
-}
-
-/* на планшете и телефоне нижняя строка — столбиком по центру */
 @media (max-width: 900px) {
-  .footer__bottom {
-    flex-direction: column;
-    gap: 18px;
+  .footer__top {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer {
+    padding-top: var(--space-8);
+  }
+
+  .footer__top {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
   }
 }

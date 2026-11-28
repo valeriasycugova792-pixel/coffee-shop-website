@@ -53,7 +53,7 @@ export default function MenuPage() {
     <>
       <PageHero eyebrow={page.eyebrow} title={page.title} text={page.text} image={page.image} crumb="Меню" />
 
-      <div className="light menu-page">
+      <div className="surface-milk menu-page">
         <div className="menu-page__bar">
           <div className="wrap">
             <MenuTabs categories={categories} active={active} onChange={goTo} mode="nav" className="tabs-wrap--bleed" />
@@ -70,7 +70,7 @@ export default function MenuPage() {
               className={`category${i % 2 ? ' category--reverse' : ''}`}
               aria-labelledby={`cat-title-${cat.id}`}
             >
-              <Reveal variant={i % 2 ? 'right' : 'left'} className="category__media">
+              <Reveal variant={i % 2 ? 'right' : 'left'} className="photo category__photo">
                 <img src={cat.image} alt={cat.imageAlt} loading={i === 0 ? 'eager' : 'lazy'} />
               </Reveal>
 
@@ -81,19 +81,15 @@ export default function MenuPage() {
                 <h2 className="h2" id={`cat-title-${cat.id}`}>
                   {cat.name}
                 </h2>
-                {cat.description && <p className="category__desc">{cat.description}</p>}
-                <div className="category__card">
-                  <MenuList items={cat.items} />
-                </div>
+                {cat.description && <p className="text-soft category__desc">{cat.description}</p>}
+                <MenuList items={cat.items} />
               </Reveal>
             </section>
           ))}
-
-          <div className="menu-page__cashback">
-            <Cashback />
-          </div>
         </div>
       </div>
+
+      <Cashback />
     </>
   );
 }

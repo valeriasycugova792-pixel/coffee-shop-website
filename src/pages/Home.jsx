@@ -6,6 +6,7 @@ import Favorites from '../components/sections/Favorites.jsx';
 import Benefits from '../components/sections/Benefits.jsx';
 import Gallery from '../components/sections/Gallery.jsx';
 import Reviews from '../components/sections/Reviews.jsx';
+import Cashback from '../components/sections/Cashback.jsx';
 import Contacts from '../components/sections/Contacts.jsx';
 import { home, gallery, settings } from '../content/index.js';
 import { usePageMeta } from '../hooks/usePageMeta.js';
@@ -26,6 +27,7 @@ export default function Home() {
       <Favorites />
       <Benefits />
       <Gallery id="gallery" title={home.gallery.title} images={gallery} />
+      <Cashback />
       <Reviews />
       <Contacts />
     </>

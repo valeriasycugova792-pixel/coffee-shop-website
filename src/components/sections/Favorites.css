@@ -1,128 +1,105 @@
-.fav-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 16px 40px;
-  margin-bottom: var(--hg);
-}
-
-.fav-head .h2 {
-  margin-bottom: 0;
-}
-
-.fav-head .sub {
-  max-width: 360px;
-}
-
-/* десктоп: 3 равные колонки, фото и текст на одном уровне */
 .fav-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: clamp(20px, 3vw, 44px);
-  align-items: start;
+  gap: var(--space-7) clamp(24px, 3vw, 48px);
 }
 
 .fav {
-  display: block;
+  display: flex;
+  flex-direction: column;
   color: inherit;
 }
 
-.fav__media {
-  overflow: hidden;
+.fav__photo {
   aspect-ratio: 4 / 5;
-  border-radius: 20px;
-  box-shadow: var(--shadow-photo);
+  margin-bottom: var(--space-5);
 }
 
-.fav__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 1.4s var(--ease);
-}
-
-.fav:hover .fav__media img {
-  transform: scale(1.05);
-}
-
-.fav__body {
-  padding-top: 22px;
-}
-
-.fav__num {
-  display: block;
-  margin-bottom: 10px;
-  font: italic 500 18px/1 var(--serif);
-  font-variant-numeric: lining-nums;
-  color: var(--cof);
-}
-
-/* название позиции — Montserrat Medium, размер как у всех заголовков карточек */
 .fav__title {
-  margin-bottom: 10px;
-  font-family: 'Montserrat', var(--sans);
-  font-weight: 500;
-  font-size: clamp(20px, 18.8px + 0.33vw, 25px);
-  letter-spacing: -0.01em;
+  margin-bottom: var(--space-2);
+  transition: color var(--t-fast) var(--ease);
+}
+
+.fav:hover .fav__title {
+  color: var(--c-accent);
 }
 
 .fav__text {
   max-width: 34ch;
-  margin-bottom: 14px;
-  color: var(--ink2);
+  margin-bottom: var(--space-5);
+}
+
+/* номер и цена — нижняя строка через тонкую линию, на одном уровне во всех трёх */
+.fav__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--c-line);
+}
+
+.fav__num {
+  font: 600 13px / 1 var(--font-sans);
+  letter-spacing: 0.12em;
+  color: var(--c-ink-soft);
 }
 
 .fav__price {
-  display: inline-block;
-  padding-bottom: 3px;
-  border-bottom: 1px solid rgba(121, 83, 61, 0.4);
-  font-weight: 600;
-  color: var(--cof);
+  font: 600 16px / 1 var(--font-sans);
+  color: var(--c-accent);
 }
 
-/* планшет: 3 колонки стали бы слишком узкими —
-   перестраиваем в горизонтальные карточки «фото + текст», фото чередуется слева/справа */
+/* планшет: три колонки стали бы узкими — фото слева, текст справа */
 @media (max-width: 900px) {
   .fav-grid {
     grid-template-columns: 1fr;
-    gap: clamp(32px, 6vw, 48px);
+    gap: var(--space-7);
   }
 
   .fav {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(24px, 4vw, 40px);
-    align-items: center;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    /* текст по центру высоты фото: пустые строки сверху и снизу */
+    grid-template-rows: 1fr auto auto auto 1fr;
+    column-gap: var(--space-6);
   }
 
-  .fav:nth-child(even) .fav__media {
-    order: 2;
+  .fav__photo {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    margin-bottom: 0;
   }
 
-  .fav__body {
-    padding-top: 0;
+  .fav__title,
+  .fav__text,
+  .fav__meta {
+    grid-column: 2;
+  }
+
+  .fav__title {
+    grid-row: 2;
+  }
+
+  .fav__text {
+    grid-row: 3;
+  }
+
+  .fav__meta {
+    grid-row: 4;
+    margin-top: 0;
   }
 }
 
-/* телефон: карточки столбиком */
-@media (max-width: 560px) {
+/* телефон: столбиком, кадр чуть ниже, чтобы три позиции не растягивали страницу */
+@media (max-width: 600px) {
   .fav {
-    grid-template-columns: 1fr;
-    gap: 0;
+    display: flex;
   }
 
-  .fav:nth-child(even) .fav__media {
-    order: 0;
-  }
-
-  .fav__media {
+  .fav__photo {
     aspect-ratio: 5 / 4;
-    border-radius: 18px;
-  }
-
-  .fav__body {
-    padding-top: 18px;
+    margin-bottom: var(--space-4);
   }
 
   .fav__text {

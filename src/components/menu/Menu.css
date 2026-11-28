@@ -1,31 +1,13 @@
-/* ---------- заголовок блока меню ---------- */
-.menu-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  margin-bottom: var(--hg);
-}
-
-.menu-head .h2 {
-  margin-bottom: 0;
-}
-
-.menu-head .lnk {
-  margin-top: 10px;
-}
-
-/* ---------- вкладки-«таблетки» ---------- */
+/* ---------- вкладки категорий: текст + линия под выбранной ---------- */
 .tabs-wrap {
-  margin-bottom: 28px;
+  margin-bottom: var(--space-7);
+  border-bottom: 1px solid var(--c-line);
 }
 
 .tabs {
   position: relative;
   display: flex;
-  gap: 10px;
-  padding: 2px;
+  gap: var(--space-6);
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
@@ -38,189 +20,168 @@
 
 /* мягкое затухание у края — видно, что вкладки листаются */
 .tabs-wrap.fade-end .tabs {
-  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent);
-  mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent);
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
 }
 
 .tabs-wrap.fade-start .tabs {
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px);
-  mask-image: linear-gradient(90deg, transparent, #000 56px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px);
+  mask-image: linear-gradient(90deg, transparent, #000 48px);
 }
 
 .tabs-wrap.fade-start.fade-end .tabs {
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
 }
 
 .tab {
+  position: relative;
   flex: none;
-  min-height: 44px;
-  padding: 11px 22px;
-  border: 1px solid rgba(36, 35, 33, 0.22);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink2);
-  font: 500 15px/1.2 var(--sans);
-  letter-spacing: 0.03em;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-ink-soft);
+  font: 500 15px / 1 var(--font-sans);
+  letter-spacing: 0.02em;
   white-space: nowrap;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.4s var(--ease), color 0.4s, border-color 0.4s;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--c-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--t-base) var(--ease);
 }
 
 .tab:hover {
-  border-color: var(--cof);
-  color: var(--cof);
+  color: var(--c-ink);
 }
 
 .tab.is-active {
-  border-color: var(--cof);
-  background: var(--cof);
-  color: var(--tx);
+  color: var(--c-ink);
 }
 
-/* ---------- карточка категории ---------- */
-/* каждая карточка — ровно по высоте своего списка:
-   отступ снизу после последней позиции такой же, как сверху до первой */
-.menu-panels {
-  --panel-pad: clamp(24px, 3vw, 40px);
+.tab.is-active::after {
+  transform: scaleX(1);
 }
 
+/* ---------- выбранная категория: список слева, фото справа на всю высоту списка ---------- */
 .menu-panel {
   display: none;
-  grid-template-columns: 1.2fr 0.8fr;
-  overflow: hidden;
-  border: 1px solid rgba(36, 35, 33, 0.08);
-  border-radius: 22px;
-  background: var(--paper);
-  box-shadow: var(--shadow-card);
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(32px, 5vw, 96px);
 }
 
 .menu-panel.is-active {
   display: grid;
-  animation: menuPanelIn 0.7s var(--ease) both;
+  animation: menuPanelIn var(--t-base) var(--ease) both;
 }
 
 @keyframes menuPanelIn {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(8px);
   }
 }
 
-/* содержимое начинается сверху; отступ сверху, слева и снизу одинаковый */
-.menu-panel__body {
-  align-self: start;
-  padding: var(--panel-pad);
-}
-
-/* название категории и описание — шапка карточки */
 .menu-panel__head {
-  margin-bottom: 18px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid rgba(36, 35, 33, 0.14);
+  margin-bottom: var(--space-4);
 }
 
 .menu-panel__head p {
   max-width: 46ch;
-  margin-top: 8px;
-  color: var(--ink2);
+  margin-top: var(--space-2);
 }
 
-.menu-panel .menu-item:first-child {
-  padding-top: 6px;
-}
-
-.menu-panel .menu-item:last-child {
-  padding-bottom: 0;
-}
-
-/* фото на всю высоту плашки, до краёв */
-.menu-panel__media {
+/* фото тянется на всю высоту списка, но не ниже пропорции 4:3 */
+.menu-panel__photo {
   position: relative;
+  min-height: 300px;
 }
 
-.menu-panel__media img {
+.menu-panel__photo img {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 50%;
 }
 
 /* ---------- строки меню ---------- */
 .menu-list {
-  width: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--c-line);
 }
 
 .menu-item {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 12px;
-  padding: 15px 0;
-  border-bottom: 1px dotted rgba(36, 35, 33, 0.2);
-}
-
-.menu-item:last-child {
-  border-bottom: 0;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--c-line);
 }
 
 .menu-item__name {
   display: block;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--dk);
+  font: 600 17px / 1.35 var(--font-sans);
+  color: var(--c-ink);
 }
 
 .menu-item__desc {
   display: block;
   margin-top: 2px;
   font-size: var(--fs-small);
-  line-height: 1.4;
-  color: var(--ink2);
+  line-height: 1.45;
+  color: var(--c-ink-soft);
 }
 
 .menu-item__price {
-  min-width: 4.5em;
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--cof);
+  font: 600 16px / 1.35 var(--font-sans);
+  color: var(--c-accent);
   text-align: right;
   white-space: nowrap;
 }
 
-/* ---------- телефон / маленький планшет ---------- */
-@media (max-width: 760px) {
-  /* вкладки доходят до края экрана — следующая «выглядывает» */
-  .tabs-wrap--bleed {
-    margin-right: calc(-1 * var(--pad));
-  }
-
-  .tabs-wrap--bleed .tabs {
-    padding-right: var(--pad);
-  }
-
-  /* телефон: одна колонка, высота — по содержимому */
+/* ---------- планшет и телефон ---------- */
+@media (max-width: 900px) {
   .menu-panel {
     grid-template-columns: 1fr;
-    min-height: 0;
+    gap: var(--space-6);
   }
 
-  /* фото над списком, во всю ширину карточки, кадр 4:3 */
-  .menu-panel__media {
+  /* фото над списком, горизонтальный кадр */
+  .menu-panel__photo {
     order: -1;
-    aspect-ratio: 4 / 3;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
   }
 }
 
-@media (max-width: 380px) {
-  .tab {
-    padding: 11px 18px;
+@media (max-width: 600px) {
+  /* вкладки доходят до края экрана — видно, что их можно листать */
+  .tabs-wrap--bleed {
+    margin-right: calc(-1 * var(--gutter));
+  }
+
+  .tabs-wrap--bleed .tabs {
+    padding-right: var(--gutter);
+  }
+
+  .tabs {
+    gap: var(--space-5);
+  }
+
+  .menu-panel__photo {
+    aspect-ratio: 4 / 3;
   }
 }

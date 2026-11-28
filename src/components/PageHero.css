@@ -1,11 +1,13 @@
+/* первый экран внутренних страниц — та же логика, что у главного: фото, текст слева внизу */
 .page-hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   display: flex;
   align-items: flex-end;
-  min-height: clamp(440px, 62vh, 620px);
-  padding: calc(var(--header-h) + 56px) 0 clamp(48px, 6vw, 84px);
+  min-height: clamp(460px, 64vh, 640px);
+  padding: calc(var(--header-h) + var(--space-8)) 0 var(--space-8);
+  color: var(--c-cream);
 }
 
 .page-hero__bg {
@@ -19,17 +21,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(1.05);
-  animation: pageHeroZoom 24s ease-in-out infinite alternate;
-}
-
-@keyframes pageHeroZoom {
-  from {
-    transform: scale(1.04);
-  }
-  to {
-    transform: scale(1.12);
-  }
 }
 
 .page-hero::before {
@@ -38,61 +29,55 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgba(9, 9, 9, 0.8), rgba(9, 9, 9, 0.25) 70%),
-    linear-gradient(rgba(9, 9, 9, 0.55), transparent 35%, rgba(9, 9, 9, 0.85));
+    linear-gradient(90deg, rgba(27, 21, 18, 0.8), rgba(27, 21, 18, 0.25) 70%),
+    linear-gradient(180deg, rgba(27, 21, 18, 0.75), transparent 32%, rgba(27, 21, 18, 0.6));
 }
 
 .page-hero__inner {
   width: 100%;
-  animation: pageHeroIn 0.9s var(--ease) both;
+  animation: pageHeroIn var(--t-slow) var(--ease) both;
 }
 
 @keyframes pageHeroIn {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(14px);
   }
 }
 
 .crumbs {
   display: flex;
-  gap: 10px;
-  margin-bottom: 28px;
-  font-size: 14px;
-  letter-spacing: 0.08em;
-  color: rgba(245, 242, 236, 0.85);
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  font: 500 var(--fs-small) / 1.4 var(--font-sans);
+  color: var(--c-cream-soft);
 }
 
 .crumbs a {
-  transition: color 0.3s;
+  transition: color var(--t-fast) var(--ease);
 }
 
 .crumbs a:hover {
-  color: var(--gold);
+  color: var(--c-cream);
 }
 
-.page-hero__eyebrow {
-  color: #e9dcc7;
-}
-
-.page-hero__title {
-  font-size: clamp(42px, 32px + 2.8vw, 84px);
-  line-height: 1.05;
-  letter-spacing: 0.01em;
+.page-hero .eyebrow {
+  color: var(--c-caramel);
 }
 
 .page-hero__text {
-  max-width: 480px;
-  margin-top: 20px;
-  color: #efe9df;
+  max-width: 44ch;
+  margin-top: var(--space-5);
+  color: var(--c-cream);
 }
 
 @media (max-width: 600px) {
   .page-hero {
-    min-height: min(118vw, 520px);
+    min-height: min(120vw, 520px);
+    padding-bottom: var(--space-7);
   }
 
   .page-hero::before {
-    background: linear-gradient(rgba(9, 9, 9, 0.5), rgba(9, 9, 9, 0.2) 35%, rgba(9, 9, 9, 0.9));
+    background: linear-gradient(rgba(27, 21, 18, 0.5), rgba(27, 21, 18, 0.25) 35%, rgba(27, 21, 18, 0.88));
   }
 }
