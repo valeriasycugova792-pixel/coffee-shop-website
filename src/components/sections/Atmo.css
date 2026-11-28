@@ -76,4 +76,15 @@
   .atmo .wrap {
     padding-bottom: var(--space-8);
   }
+
+  /* на телефоне надпись лежит на пёстрой части фото — даём ей тёмную подложку */
+  .atmo__eyebrow {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(20, 16, 13, 0.62);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    text-shadow: none;
+  }
 }
