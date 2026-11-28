@@ -9,7 +9,7 @@ import './Gallery.css';
   Пока пользователь её не трогает, лента медленно едет сама.
   Это второстепенный контент «полистать», поэтому горизонтальная прокрутка уместна на всех экранах.
 */
-export default function Gallery({ id, title, hint, images, className = '' }) {
+export default function Gallery({ id, title, images, className = "" }) {
   const stripRef = useRef(null);
 
   useEffect(() => {
@@ -116,11 +116,6 @@ export default function Gallery({ id, title, hint, images, className = '' }) {
         ))}
       </div>
 
-      {hint && (
-        <div className="gallery__hint" aria-hidden="true">
-          {hint}
-        </div>
-      )}
     </section>
   );
 }

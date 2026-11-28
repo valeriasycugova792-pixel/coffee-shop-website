@@ -3,12 +3,16 @@
   justify-content: space-between;
   align-items: flex-end;
   flex-wrap: wrap;
-  gap: 16px 24px;
-  margin-bottom: clamp(40px, 5vw, 64px);
+  gap: 16px 40px;
+  margin-bottom: var(--hg);
+}
+
+.fav-head .h2 {
+  margin-bottom: 0;
 }
 
 .fav-head .sub {
-  max-width: 300px;
+  max-width: 360px;
 }
 
 /* десктоп: 3 равные колонки, фото и текст на одном уровне */
@@ -28,6 +32,7 @@
   overflow: hidden;
   aspect-ratio: 4 / 5;
   border-radius: 20px;
+  box-shadow: var(--shadow-photo);
 }
 
 .fav__media img {
@@ -47,20 +52,24 @@
 
 .fav__num {
   display: block;
-  margin-bottom: 12px;
-  font: italic 500 22px/1 var(--serif);
+  margin-bottom: 10px;
+  font: italic 500 18px/1 var(--serif);
   font-variant-numeric: lining-nums;
   color: var(--cof);
 }
 
+/* название позиции — Montserrat Medium, размер как у всех заголовков карточек */
 .fav__title {
-  font-size: clamp(26px, 2.6vw, 34px);
+  margin-bottom: 10px;
+  font-family: 'Montserrat', var(--sans);
+  font-weight: 500;
+  font-size: clamp(20px, 18.8px + 0.33vw, 25px);
+  letter-spacing: -0.01em;
 }
 
 .fav__text {
-  max-width: 30ch;
-  margin: 8px 0 14px;
-  font-size: 14.5px;
+  max-width: 34ch;
+  margin-bottom: 14px;
   color: var(--ink2);
 }
 
@@ -72,7 +81,7 @@
   color: var(--cof);
 }
 
-/* планшет: 3 колонки стали бы слишком узкими (~200px) —
+/* планшет: 3 колонки стали бы слишком узкими —
    перестраиваем в горизонтальные карточки «фото + текст», фото чередуется слева/справа */
 @media (max-width: 900px) {
   .fav-grid {
@@ -80,13 +89,11 @@
     gap: clamp(32px, 6vw, 48px);
   }
 
-  .fav,
-  .fav:nth-child(n) {
+  .fav {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(24px, 4vw, 40px);
     align-items: center;
-    margin-top: 0;
   }
 
   .fav:nth-child(even) .fav__media {
@@ -96,17 +103,11 @@
   .fav__body {
     padding-top: 0;
   }
-
-  .fav__title {
-    font-size: clamp(28px, 4.4vw, 34px);
-  }
 }
 
-/* телефон: карточки столбиком, фото чуть ниже по высоте,
-   чтобы три карточки не превращались в очень длинную ленту */
+/* телефон: карточки столбиком */
 @media (max-width: 560px) {
-  .fav,
-  .fav:nth-child(n) {
+  .fav {
     grid-template-columns: 1fr;
     gap: 0;
   }
@@ -122,10 +123,6 @@
 
   .fav__body {
     padding-top: 18px;
-  }
-
-  .fav__title {
-    font-size: 28px;
   }
 
   .fav__text {

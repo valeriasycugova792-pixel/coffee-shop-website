@@ -3,15 +3,8 @@
 }
 
 .reviews__head {
+  margin-top: var(--sec);
   text-align: center;
-}
-
-.reviews__head .h2 {
-  margin-bottom: 12px;
-}
-
-.reviews__head .h2::after {
-  margin-bottom: 18px;
 }
 
 /* стрелки */
@@ -25,7 +18,7 @@
 .reviews__nav button {
   width: 44px;
   height: 44px;
-  border: 1px solid rgba(36, 35, 33, 0.25);
+  border: 1px solid rgba(36, 35, 33, 0.3);
   border-radius: 50%;
   background: transparent;
   color: var(--dk);
@@ -66,7 +59,6 @@
 
 /* карточка отзыва: аватар + имя/подпись/звёзды, ниже текст */
 .review {
-  position: relative;
   flex: 1;
   display: grid;
   grid-template-columns: 60px 1fr;
@@ -74,28 +66,17 @@
   column-gap: 16px;
   row-gap: 2px;
   align-items: start;
-  padding: clamp(20px, 2.4vw, 28px);
+  padding: clamp(22px, 2.4vw, 28px);
   border: 1px solid rgba(36, 35, 33, 0.08);
   border-radius: 22px;
   background: var(--paper);
-  box-shadow: 0 22px 44px -30px rgba(36, 35, 33, 0.35);
+  box-shadow: var(--shadow-card);
   transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
 }
 
 .review:hover {
   transform: translateY(-6px);
-  box-shadow: 0 30px 50px -28px rgba(36, 35, 33, 0.45);
-}
-
-/* декоративная кавычка */
-.review::after {
-  content: '\201C';
-  position: absolute;
-  right: 20px;
-  top: 4px;
-  font: 400 72px/1 var(--serif);
-  color: rgba(154, 108, 76, 0.18);
-  pointer-events: none;
+  box-shadow: var(--shadow-card-hover);
 }
 
 .review__avatar {
@@ -120,14 +101,15 @@
   grid-column: 2;
   grid-row: 1;
   align-self: end;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
+  color: var(--ink);
 }
 
 .review__note {
   grid-column: 2;
   grid-row: 2;
-  font-size: 12.5px;
+  font-size: var(--fs-small);
   color: var(--ink2);
 }
 
@@ -135,7 +117,7 @@
   grid-column: 2;
   grid-row: 3;
   margin-top: 2px;
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 3px;
   color: var(--acc);
 }
@@ -143,9 +125,8 @@
 .review__text {
   grid-column: 1 / -1;
   grid-row: 4;
-  margin-top: 16px;
-  font: italic 400 17px/1.5 var(--serif);
-  color: var(--ink3);
+  margin-top: 18px;
+  color: var(--ink2);
 }
 
 /* телефон: стрелки не нужны — листается пальцем, видна часть следующей карточки */
@@ -165,9 +146,5 @@
 
   .review {
     padding: 20px;
-  }
-
-  .review__text {
-    font-size: 16.5px;
   }
 }

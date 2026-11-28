@@ -6,7 +6,7 @@
     "text": "Аромат свежего кофе, любимые вкусы и атмосфера, в которую хочется возвращаться",
     "primaryButton": "Открыть меню",
     "secondaryButton": "Найти нас",
-    "image": "/images/interior.jpg"
+    "image": "/images/hero-mera.jpg"
   },
   "about": {
     "eyebrow": "О кофейне",
@@ -58,8 +58,7 @@
     "button": "Попробовать наш кофе"
   },
   "gallery": {
-    "title": "Моменты, которые хочется повторить",
-    "hint": "← SCROLL TO EXPLORE →"
+    "title": "Моменты, которые хочется повторить"
   },
   "reviews": {
     "title": "Что говорят наши гости",

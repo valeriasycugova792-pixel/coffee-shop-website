@@ -41,7 +41,7 @@ export default function AboutPage() {
               <Reveal key={v.title} delay={i * 0.14}>
                 <div className="value">
                   <span className="value__num">{String(i + 1).padStart(2, '0')}</span>
-                  <h3>{v.title}</h3>
+                  <h3 className="h3">{v.title}</h3>
                   <p>{v.text}</p>
                 </div>
               </Reveal>
@@ -52,7 +52,7 @@ export default function AboutPage() {
 
       <Atmo data={atmo} />
 
-      <Gallery title={about.gallery.title} hint={about.gallery.hint} images={gallery} />
+      <Gallery title={about.gallery.title} images={gallery} />
 
       <section className="cta-band section">
         <Reveal className="wrap cta-band__inner">

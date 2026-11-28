@@ -25,7 +25,7 @@
       "id": "tea",
       "name": "Чай и матча",
       "description": "Для спокойного дня и тех, кто любит мягкую бодрость",
-      "image": "/images/tm2.jpg",
+      "image": "/images/tm2-wide.jpg",
       "imageAlt": "Матча и чай",
       "items": [
         { "name": "Матча", "description": "Яркий и полезный", "price": 1800 },

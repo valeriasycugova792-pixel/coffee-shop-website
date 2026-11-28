@@ -1,5 +1,8 @@
 .about {
-  background: var(--bg);
+  /* тёплый свет от «лампы» за фото */
+  background:
+    radial-gradient(ellipse 45% 60% at 22% 50%, rgba(182, 154, 121, 0.11), transparent 70%),
+    var(--bg);
 }
 
 .about__grid {
@@ -34,17 +37,9 @@
   max-width: 560px;
 }
 
-.about__text .eyebrow {
-  margin-bottom: 24px;
-}
-
-.about__text .h2 {
-  margin-bottom: 28px;
-}
-
 .about__text p {
   margin-bottom: 16px;
-  color: #e6e1d8;
+  color: #ece7df;
 }
 
 .about__sign {

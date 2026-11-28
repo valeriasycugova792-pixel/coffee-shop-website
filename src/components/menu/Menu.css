@@ -8,8 +8,12 @@
   margin-bottom: var(--hg);
 }
 
+.menu-head .h2 {
+  margin-bottom: 0;
+}
+
 .menu-head .lnk {
-  margin-top: 14px;
+  margin-top: 10px;
 }
 
 /* ---------- вкладки-«таблетки» ---------- */
@@ -56,7 +60,7 @@
   border-radius: 999px;
   background: transparent;
   color: var(--ink2);
-  font: 500 14px/1.2 var(--sans);
+  font: 500 15px/1.2 var(--sans);
   letter-spacing: 0.03em;
   white-space: nowrap;
   cursor: pointer;
@@ -76,14 +80,24 @@
 }
 
 /* ---------- карточка категории ---------- */
+/* каждая карточка — ровно по высоте своего списка:
+   отступ снизу после последней позиции такой же, как сверху до первой */
+.menu-panels {
+  --panel-pad: clamp(24px, 3vw, 40px);
+}
+
 .menu-panel {
-  display: grid;
+  display: none;
   grid-template-columns: 1.2fr 0.8fr;
   overflow: hidden;
   border: 1px solid rgba(36, 35, 33, 0.08);
   border-radius: 22px;
   background: var(--paper);
-  box-shadow: 0 22px 44px -34px rgba(36, 35, 33, 0.4);
+  box-shadow: var(--shadow-card);
+}
+
+.menu-panel.is-active {
+  display: grid;
   animation: menuPanelIn 0.7s var(--ease) both;
 }
 
@@ -94,24 +108,45 @@
   }
 }
 
-.menu-panel .menu-list {
-  align-self: center;
-  padding: clamp(10px, 1.6vw, 18px) clamp(22px, 3vw, 44px);
+/* содержимое начинается сверху; отступ сверху, слева и снизу одинаковый */
+.menu-panel__body {
+  align-self: start;
+  padding: var(--panel-pad);
 }
 
-/* фото категории — отдельной карточкой в родных пропорциях 4:3:
-   кадр не обрезается, предмет на фото всегда целиком и по центру */
+/* название категории и описание — шапка карточки */
+.menu-panel__head {
+  margin-bottom: 18px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(36, 35, 33, 0.14);
+}
+
+.menu-panel__head p {
+  max-width: 46ch;
+  margin-top: 8px;
+  color: var(--ink2);
+}
+
+.menu-panel .menu-item:first-child {
+  padding-top: 6px;
+}
+
+.menu-panel .menu-item:last-child {
+  padding-bottom: 0;
+}
+
+/* фото на всю высоту плашки, до краёв */
 .menu-panel__media {
-  align-self: center;
-  padding: clamp(14px, 1.6vw, 20px);
+  position: relative;
 }
 
 .menu-panel__media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   object-fit: cover;
   object-position: 50% 50%;
-  border-radius: 16px;
 }
 
 /* ---------- строки меню ---------- */
@@ -137,7 +172,7 @@
 
 .menu-item__name {
   display: block;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1.35;
   color: var(--dk);
@@ -146,14 +181,14 @@
 .menu-item__desc {
   display: block;
   margin-top: 2px;
-  font-size: 13.5px;
+  font-size: var(--fs-small);
   line-height: 1.4;
   color: var(--ink2);
 }
 
 .menu-item__price {
   min-width: 4.5em;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--cof);
   text-align: right;
@@ -171,31 +206,21 @@
     padding-right: var(--pad);
   }
 
+  /* телефон: одна колонка, высота — по содержимому */
   .menu-panel {
     grid-template-columns: 1fr;
+    min-height: 0;
   }
 
-  /* фото над списком */
+  /* фото над списком, во всю ширину карточки, кадр 4:3 */
   .menu-panel__media {
     order: -1;
-    padding: 12px 12px 0;
-  }
-
-  .menu-panel__media img {
-    border-radius: 14px;
-  }
-
-  .menu-panel .menu-list {
-    padding: 6px 20px 10px;
+    aspect-ratio: 4 / 3;
   }
 }
 
 @media (max-width: 380px) {
   .tab {
     padding: 11px 18px;
-  }
-
-  .menu-item__name {
-    font-size: 16px;
   }
 }

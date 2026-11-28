@@ -49,7 +49,7 @@
   max-width: 11em;
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(32px, 5vw, 62px);
+  font-size: var(--fs-display);
   line-height: 1.08;
   color: var(--tx);
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);

@@ -25,7 +25,7 @@ export default function Home() {
       <MenuSection />
       <Favorites />
       <Benefits />
-      <Gallery id="gallery" title={home.gallery.title} hint={home.gallery.hint} images={gallery} />
+      <Gallery id="gallery" title={home.gallery.title} images={gallery} />
       <Reviews />
       <Contacts />
     </>

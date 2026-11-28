@@ -22,7 +22,7 @@ export default function Benefits() {
                   <span className="benefit__icon">
                     <Icon />
                   </span>
-                  <h3>{item.title}</h3>
+                  <h3 className="h3">{item.title}</h3>
                   <p>{item.text}</p>
                 </div>
               </Reveal>

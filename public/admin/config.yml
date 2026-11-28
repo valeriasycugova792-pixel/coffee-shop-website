@@ -5,7 +5,7 @@
 
 backend:
   name: github
-  repo: YOUR_GITHUB_LOGIN/mera-coffee        # ЗАМЕНИТЬ: ваш_логин/название_репозитория
+  repo: valeriasycugova792-pixel/coffee-shop-website
   branch: main
   base_url: https://YOUR-PROJECT.vercel.app  # ЗАМЕНИТЬ: адрес сайта на Vercel
   auth_endpoint: api/auth
@@ -200,7 +200,6 @@ collections:
             widget: object
             fields:
               - { label: Заголовок, name: title, widget: string }
-              - { label: Подсказка под лентой, name: hint, widget: string }
           - label: Отзывы — заголовок
             name: reviews
             widget: object
@@ -281,7 +280,6 @@ collections:
             widget: object
             fields:
               - { label: Заголовок, name: title, widget: string }
-              - { label: Подсказка, name: hint, widget: string }
           - label: Приглашение в гости
             name: cta
             widget: object

@@ -1,12 +1,15 @@
 .gallery {
-  padding: var(--sec) 0 70px;
+  padding: var(--sec) 0 clamp(56px, 6vw, 88px);
+}
+
+.gallery .h2 {
+  margin-bottom: 0;
 }
 
 .strip {
   display: flex;
-  align-items: flex-end;
-  gap: 18px;
-  padding: var(--hg) var(--pad) 12px;
+  gap: 20px;
+  padding: var(--hg) var(--pad) 36px;
   overflow-x: auto;
   scrollbar-width: none;
   cursor: grab;
@@ -27,18 +30,15 @@
   outline-offset: -4px;
 }
 
-/* фото-арка: скругление сверху как у окна */
+/* все окошки одинаковые: один размер, одно скругление, ровный отступ 20px */
 .strip__item {
   flex: none;
-  height: clamp(300px, 40vw, 430px);
+  width: clamp(240px, 24vw, 340px);
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  border-radius: 999px 999px 14px 14px;
-  transition: transform 0.6s var(--ease);
-}
-
-.strip__item:hover {
-  transform: scale(1.03);
+  border-radius: 20px;
+  background: var(--light);
+  box-shadow: var(--shadow-photo);
 }
 
 .strip__item img {
@@ -48,21 +48,14 @@
   pointer-events: none;
 }
 
-.gallery__hint {
-  margin-top: 22px;
-  font-size: 11px;
-  letter-spacing: 0.24em;
-  text-align: center;
-  color: var(--ink2);
-}
-
-/* телефон: следующая арка заметно «выглядывает» — понятно, что можно листать */
+/* телефон: следующее окошко заметно «выглядывает» — понятно, что можно листать */
 @media (max-width: 600px) {
   .strip {
     gap: 14px;
   }
 
   .strip__item {
-    height: clamp(300px, 88vw, 360px);
+    width: 72vw;
+    border-radius: 18px;
   }
 }

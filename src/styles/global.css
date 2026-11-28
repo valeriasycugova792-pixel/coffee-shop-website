@@ -12,10 +12,11 @@
   --paper: #faf8f3;
   --tx: #f5f2ec;
   --dk: #242321;
-  --mut: #b8b3aa;
-  --mut2: #bdb7ae;
-  --ink2: #47423c;
-  --ink3: #2b2723;
+  --mut: #d3cdc3; /* второстепенный текст на тёмном фоне — светлее, чтобы читался */
+  --mut2: #cfc9bf;
+  --ink: #26221e; /* основной текст на светлом фоне */
+  --ink2: #3a352f; /* второстепенный текст на светлом фоне — тоже тёмный */
+  --ink3: #26221e;
   --cof: #79533d;
   --acc: #9a6c4c;
   --gold: #b69a79;
@@ -23,8 +24,28 @@
   --accent-soft: #e9cfa8;
 
   /* шрифты */
-  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* единая шкала размеров текста (плавно от телефона 360px до экрана 1900px) */
+  --fs-body: 16px; /* основной (наборный) текст — на всех экранах */
+  --fs-small: 15px; /* подписи под названиями: описание позиции, «постоянный гость» */
+  --fs-label: 12px; /* надзаголовки КАПСОМ */
+  --fs-h1: clamp(36px, 29px + 2vw, 64px); /* первый экран */
+  --fs-display: clamp(32px, 26px + 1.7vw, 56px); /* крупные цитаты и заголовки страниц */
+  --fs-h2: clamp(30px, 26.5px + 0.97vw, 45px); /* заголовки блоков: 30 → 45 */
+  --fs-h3: clamp(22px, 20.6px + 0.39vw, 28px); /* заголовки карточек: 22 → 28 */
+
+  /* мягкие многослойные тени — как от естественного света сверху */
+  --shadow-card: 0 1px 2px rgba(36, 35, 33, 0.05), 0 10px 24px -12px rgba(36, 35, 33, 0.14),
+    0 32px 60px -36px rgba(36, 35, 33, 0.3);
+  --shadow-card-hover: 0 2px 4px rgba(36, 35, 33, 0.06), 0 16px 32px -14px rgba(36, 35, 33, 0.2),
+    0 44px 80px -40px rgba(36, 35, 33, 0.38);
+  --shadow-photo: 0 2px 6px rgba(36, 35, 33, 0.1), 0 28px 56px -30px rgba(36, 35, 33, 0.5);
+
+  /* единые отступы в заголовках */
+  --gap-eyebrow: 16px; /* надзаголовок → заголовок */
+  --gap-title: 20px; /* заголовок → текст */
 
   /* ритм и сетка */
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -50,7 +71,7 @@ html {
 body {
   background: var(--bg);
   color: var(--tx);
-  font: 400 15px/1.7 var(--sans);
+  font: 400 var(--fs-body) / 1.7 var(--sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -90,13 +111,20 @@ button {
   padding-block: var(--sec);
 }
 
+/* светлые секции: мягкий блик света сверху слева и лёгкая тёплая тень в нижнем углу */
 .light {
-  background: var(--cream);
+  background:
+    radial-gradient(ellipse 60% 45% at 12% 0%, rgba(255, 255, 255, 0.65), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 100% 100%, rgba(121, 83, 61, 0.07), transparent 70%),
+    var(--cream);
   color: var(--dk);
 }
 
 .light2 {
-  background: var(--light);
+  background:
+    radial-gradient(ellipse 60% 45% at 88% 0%, rgba(255, 255, 255, 0.55), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 0% 100%, rgba(121, 83, 61, 0.08), transparent 70%),
+    var(--light);
   color: var(--dk);
 }
 
@@ -115,16 +143,25 @@ h2,
 h3 {
   font-family: var(--serif);
   font-weight: 500;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
+/* заголовок блока: один размер и один отступ до текста на всём сайте */
 .h2 {
-  font-size: clamp(34px, 4.4vw, 44px);
+  margin-bottom: var(--gap-title);
+  font-size: var(--fs-h2);
+  letter-spacing: -0.005em;
 }
 
 .h2--caps {
   text-transform: uppercase;
   letter-spacing: 0.04em;
+}
+
+/* заголовок карточки: Капучино, Качество, Кофе… — везде одинаковый */
+.h3 {
+  font-size: var(--fs-h3);
+  line-height: 1.2;
 }
 
 /* штрих под заголовком — «прорисовывается» при появлении */
@@ -133,7 +170,7 @@ h3 {
   display: block;
   width: 0;
   height: 2px;
-  margin-top: 22px;
+  margin-top: 20px;
   background: var(--acc);
   transition: width 1s var(--ease) 0.3s;
 }
@@ -151,22 +188,31 @@ h3 {
   margin-inline: auto;
 }
 
+/* надзаголовок КАПСОМ: на тёмном фоне — светлое золото, на светлом — тёмный кофейный */
 .eyebrow {
   display: block;
-  margin-bottom: 18px;
-  font-size: 11px;
-  letter-spacing: 0.22em;
+  margin-bottom: var(--gap-eyebrow);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: #d4b58e;
 }
 
+.light .eyebrow,
+.light2 .eyebrow {
+  color: var(--cof);
+}
+
+/* текст под заголовком блока */
 .sub {
-  font-size: 14px;
+  font-size: var(--fs-body);
   color: var(--ink2);
 }
 
 .sign {
-  font-size: 11px;
+  font-size: var(--fs-label);
+  font-weight: 500;
   letter-spacing: 0.2em;
   color: var(--mut2);
 }
@@ -174,7 +220,7 @@ h3 {
 .lnk {
   display: inline-block;
   padding-bottom: 7px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.12em;
   background: linear-gradient(var(--gold), var(--gold)) 0 100% / 100% 1px no-repeat;
@@ -207,8 +253,8 @@ h3 {
   padding: 13px 28px;
   border: 1px solid transparent;
   border-radius: 999px;
-  font: 500 13px/1.2 var(--sans);
-  letter-spacing: 0.04em;
+  font: 500 15px/1.2 var(--sans);
+  letter-spacing: 0.02em;
   text-align: center;
   cursor: pointer;
   transition: background 0.35s var(--ease), color 0.35s, border-color 0.35s, transform 0.35s var(--ease);

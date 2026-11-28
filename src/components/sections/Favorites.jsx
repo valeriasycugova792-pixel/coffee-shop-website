@@ -26,7 +26,7 @@ export default function Favorites() {
               </div>
               <div className="fav__body">
                 <span className="fav__num">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="fav__title">{item.title}</h3>
+                <h3 className="h3 fav__title">{item.title}</h3>
                 <p className="fav__text">{item.text}</p>
                 <span className="fav__price">{formatPrice(item.price)}</span>
               </div>
