@@ -99,12 +99,27 @@
     display: flex;
   }
 
+  /* между позициями — заметная пауза */
+  .fav-grid {
+    gap: var(--space-8);
+  }
+
+  /* больше воздуха: фото → название → текст → цена */
   .fav__photo {
     aspect-ratio: 5 / 4;
-    margin-bottom: var(--space-4);
+    margin-bottom: 28px;
+  }
+
+  .fav__title {
+    margin-bottom: var(--space-3);
   }
 
   .fav__text {
     max-width: none;
+    margin-bottom: var(--space-6);
+  }
+
+  .fav__meta {
+    padding-top: var(--space-4);
   }
 }
