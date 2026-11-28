@@ -1,56 +1,102 @@
+.contacts {
+  background:
+    radial-gradient(ellipse 45% 60% at 78% 50%, rgba(121, 83, 61, 0.16), transparent 70%),
+    var(--bg);
+}
+
 .contacts__grid {
   display: grid;
-  grid-template-columns: 5fr 6fr;
-  gap: var(--space-7) clamp(40px, 6vw, 112px);
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(24px, 5vw, 64px);
   align-items: stretch;
 }
 
-.contacts__text .h2 {
-  margin-bottom: var(--space-4);
-}
-
 .contacts__lead {
-  max-width: 40ch;
+  color: var(--mut);
 }
 
-/* список контактов: подпись слева, значение справа, тонкие линии */
+/* три инфо-карточки */
 .info {
-  margin: var(--space-7) 0;
-  border-top: 1px solid var(--c-line-dark);
-}
-
-.info__row {
   display: grid;
-  grid-template-columns: 140px 1fr;
-  gap: var(--space-4);
-  align-items: baseline;
-  padding: var(--space-4) 0;
-  border-bottom: 1px solid var(--c-line-dark);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 28px 0;
 }
 
-.info dt {
-  font: 600 var(--fs-label) / 1.4 var(--font-sans);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--c-caramel);
+.info > .rv {
+  display: flex;
 }
 
-.info dd {
-  margin: 0;
-  font: 500 18px / 1.4 var(--font-sans);
-  color: var(--c-cream);
+.info__card {
+  flex: 1;
+  padding: 18px 16px;
+  border: 1px solid rgba(182, 154, 121, 0.28);
+  border-radius: 8px;
+  background: var(--card);
+  font-size: 15px;
+  transition: transform 0.4s var(--ease), border-color 0.4s;
 }
 
-.info dd a {
+.info__card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(182, 154, 121, 0.5);
+}
+
+.info__card svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  color: #dcbf98;
+}
+
+.info__label {
+  display: block;
+  margin: 10px 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #dcbf98;
+}
+
+.info__value {
+  color: var(--tx);
+  font-weight: 500;
+}
+
+.info__value a {
   white-space: nowrap;
-  transition: color var(--t-fast) var(--ease);
+  transition: color 0.3s;
 }
 
-.info dd a:hover {
-  color: var(--c-caramel);
+.info__value a:hover {
+  color: var(--gold);
 }
 
-/* карта-схема в тон секции */
+/* компактный вид карточки: иконка слева, подпись и значение справа */
+@media (min-width: 1001px) and (max-width: 1200px), (max-width: 560px) {
+  .info {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .info__card {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    column-gap: 14px;
+    align-items: center;
+    padding: 14px 16px;
+  }
+
+  .info__card svg {
+    grid-row: 1 / 3;
+  }
+
+  .info__label {
+    margin: 0;
+  }
+}
+
+/* карта-схема */
 .map-wrap {
   display: flex;
 }
@@ -59,13 +105,10 @@
   position: relative;
   flex: 1;
   display: block;
-  min-height: 380px;
+  min-height: 340px;
   overflow: hidden;
-  border: 1px solid var(--c-line-dark);
-  border-radius: var(--r-sm);
-  background:
-    radial-gradient(ellipse 50% 45% at 52% 46%, rgba(196, 151, 108, 0.16), transparent 70%),
-    var(--c-espresso-2);
+  border-radius: 10px;
+  background: #d9d6cf;
 }
 
 .map svg {
@@ -79,55 +122,55 @@
   position: absolute;
   left: 52%;
   top: 46%;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   border-radius: 50% 50% 50% 0;
-  background: var(--c-caramel);
-  transform: translate(-50%, -100%) rotate(-45deg);
-  box-shadow: 0 0 0 6px rgba(196, 151, 108, 0.18);
+  background: var(--cof);
+  transform: rotate(-45deg);
+  animation: mapPulse 2.4s ease-out infinite;
+}
+
+@keyframes mapPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(121, 83, 61, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 26px rgba(121, 83, 61, 0);
+  }
 }
 
 .map__label {
   position: absolute;
-  left: calc(52% + 18px);
-  top: calc(46% - 22px);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--r-xs);
-  background: var(--c-cream);
-  color: var(--c-ink);
-  font: 600 var(--fs-label) / 1 var(--font-sans);
-  letter-spacing: 0.08em;
+  left: calc(52% + 22px);
+  top: calc(46% - 6px);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(9, 9, 9, 0.8);
+  color: var(--tx);
+  font-size: 13px;
+  letter-spacing: 0.06em;
   white-space: nowrap;
-  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  transition: background 0.3s;
 }
 
 .map:hover .map__label {
-  background: var(--c-caramel);
+  background: var(--cof);
 }
 
-@media (max-width: 900px) {
+/* планшет и телефон: текст сверху, карта снизу */
+@media (max-width: 1000px) {
   .contacts__grid {
     grid-template-columns: 1fr;
+    gap: 36px;
   }
 
   .map {
-    min-height: clamp(260px, 50vw, 380px);
+    min-height: clamp(240px, 48vw, 380px);
   }
 }
 
-@media (max-width: 600px) {
-  .info__row {
-    grid-template-columns: 1fr;
-    gap: var(--space-1);
-  }
-
-  .contacts .btn {
+@media (max-width: 560px) {
+  .contacts__btn {
     width: 100%;
-  }
-
-  .map__label {
-    left: 50%;
-    top: calc(46% + 14px);
-    transform: translateX(-50%);
   }
 }

@@ -13,57 +13,42 @@ export default function Footer() {
     { label: 'TikTok', href: settings.tiktok, Icon: TikTokIcon },
     { label: 'WhatsApp', href: whatsappUrl(settings.whatsapp), Icon: WhatsAppIcon },
   ];
-  const tel = `tel:${settings.phone.replace(/[^\d+]/g, '')}`;
 
   return (
     <footer className="footer">
       <div className="wrap">
-        <div className="footer__top">
-          {/* слева — бренд и приглашение */}
-          <div className="footer__brand">
-            <Link className="logo footer__logo" to="/">
-              {settings.brand}
-            </Link>
-            <p className="footer__title">{settings.footerTitle}</p>
-            <p className="footer__text">{settings.footerText}</p>
-          </div>
+        <h3 className="footer__title">{settings.footerTitle}</h3>
+        <p className="footer__text">{settings.footerText}</p>
 
-          {/* навигация */}
-          <nav className="footer__col" aria-label="Навигация в подвале">
-            <span className="footer__label">Сайт</span>
+        <div className="soc">
+          {socials.map(({ label, href, Icon }) => (
+            <a
+              key={label}
+              href={href || '#'}
+              aria-label={label}
+              {...(href ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              <Icon />
+            </a>
+          ))}
+        </div>
+
+        <div className="sign">{settings.tagline}</div>
+
+        <div className="footer__bottom">
+          <Link className="logo footer__logo" to="/">
+            {settings.brand}
+          </Link>
+          <nav className="footer__nav" aria-label="Навигация в подвале">
             {NAV.map((item) => (
               <Link key={item.to} to={item.to}>
                 {item.label}
               </Link>
             ))}
           </nav>
-
-          {/* контакты и соцсети */}
-          <div className="footer__col">
-            <span className="footer__label">Кофейня</span>
-            <span>{settings.address}</span>
-            <span>Ежедневно {settings.hours}</span>
-            <a href={tel}>{settings.phone}</a>
-            <div className="soc">
-              {socials.map(({ label, href, Icon }) => (
-                <a
-                  key={label}
-                  href={href || '#'}
-                  aria-label={label}
-                  {...(href ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                >
-                  <Icon />
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="footer__bottom">
           <span>
             © {new Date().getFullYear()} {settings.brand}. Все права защищены
           </span>
-          <span className="footer__tagline">{settings.tagline}</span>
         </div>
       </div>
     </footer>

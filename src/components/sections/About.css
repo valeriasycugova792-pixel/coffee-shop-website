@@ -1,3 +1,21 @@
+/* чёрный фон, светлый текст */
+.about {
+  background: var(--bg);
+  color: var(--tx);
+}
+
+.about .lead {
+  color: var(--tx);
+}
+
+.about .text-soft {
+  color: var(--mut);
+}
+
+.about .photo {
+  box-shadow: var(--shadow-photo-dark);
+}
+
 /* фото шире текста (7 : 5), текст прижат к нижнему краю — асимметрия внутри общей сетки */
 .about__grid {
   display: grid;
@@ -40,13 +58,13 @@
   gap: var(--space-4);
   margin-top: var(--space-7);
   padding-top: var(--space-5);
-  border-top: 1px solid var(--c-line);
+  border-top: 1px solid var(--c-line-dark);
 }
 
 .about__sign {
   font: 500 var(--fs-label) / 1.4 var(--font-sans);
   letter-spacing: var(--ls-label);
-  color: var(--c-ink-soft);
+  color: var(--mut2);
 }
 
 @media (max-width: 900px) {

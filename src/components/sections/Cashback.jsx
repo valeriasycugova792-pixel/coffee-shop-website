@@ -24,27 +24,22 @@ export default function Cashback() {
     return () => cancelAnimationFrame(raf);
   }, [inView, c.percent]);
 
-  // отдельная полоса: картинка слева, крупная цифра и текст справа
   return (
-    <section className="surface-oat cashback">
-      <div className="wrap cashback__grid">
-        <Reveal variant="left" className="cashback__visual">
-          <img src={c.image} alt={c.imageAlt} loading="lazy" />
-        </Reveal>
-        <Reveal className="cashback__text">
-          <span className="eyebrow">{c.eyebrow}</span>
-          <div className="cashback__row">
-            <div className="cashback__big" ref={numRef} aria-label={`${c.percent}%`}>
-              {value}%
-            </div>
-            <h2 className="cashback__title">{c.title}</h2>
-          </div>
-          <p className="lead">{c.text}</p>
-          <Link className="btn btn--olive" to="/#contacts">
-            {c.button} <span className="btn__arrow">→</span>
-          </Link>
-        </Reveal>
+    <Reveal variant="scale" className="cashback">
+      <div className="cashback__text">
+        <span className="eyebrow">{c.eyebrow}</span>
+        <h2 className="h2">{c.title}</h2>
+        <div className="cashback__big" ref={numRef} aria-label={`${c.percent}%`}>
+          {value}%
+        </div>
+        <p>{c.text}</p>
+        <Link className="btn btn--olive" to="/#contacts">
+          {c.button}
+        </Link>
       </div>
-    </section>
+      <div className="cashback__visual">
+        <img src={c.image} alt={c.imageAlt} loading="lazy" />
+      </div>
+    </Reveal>
   );
 }

@@ -101,23 +101,21 @@ export default function Gallery({ id, title, images, className = "" }) {
   }, []);
 
   return (
-    <section className={`surface-milk gallery ${className}`} id={id}>
+    <section className={`light gallery ${className}`} id={id}>
       <div className="wrap">
-        <Reveal className="section-head">
-          <div>
-            <span className="eyebrow">Галерея</span>
-            <h2 className="h2 gallery__title">{title}</h2>
-          </div>
+        <Reveal as="h2" className="h2 h2--line h2--center">
+          {title}
         </Reveal>
       </div>
 
       <div className="strip" ref={stripRef} tabIndex={0} aria-label="Галерея фотографий, прокручивается горизонтально">
         {images.map((img, i) => (
-          <div className="photo strip__item" key={img.image + i}>
+          <div className="strip__item" key={img.image + i}>
             <img src={img.image} alt={img.alt} loading="lazy" draggable="false" />
           </div>
         ))}
       </div>
+
     </section>
   );
 }

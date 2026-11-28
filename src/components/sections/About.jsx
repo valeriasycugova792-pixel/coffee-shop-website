@@ -7,7 +7,7 @@ import './About.css';
 export default function About({ data, id, linkTo, reverse = false }) {
   const [first, ...rest] = data.paragraphs;
   return (
-    <section className={`about surface-milk section${reverse ? ' about--reverse' : ''}`} id={id}>
+    <section className={`about section${reverse ? ' about--reverse' : ''}`} id={id}>
       <div className="wrap about__grid">
         <Reveal variant={reverse ? 'right' : 'left'} className="photo about__photo">
           <img src={data.imageMain} alt={data.imageMainAlt} loading="lazy" />

@@ -6,18 +6,18 @@ export default function NotFound() {
   usePageMeta('Страница не найдена — MERÀ');
 
   return (
-    <section className="surface-dark not-found">
+    <section className="not-found">
       <div className="wrap">
         <span className="eyebrow">Ошибка 404</span>
-        <h1 className="h1 not-found__title">
+        <h1 className="not-found__title">
           Кажется, эта чашка <em>пуста</em>
         </h1>
-        <p className="lead">Такой страницы нет. Но кофе у нас точно есть.</p>
+        <p>Такой страницы нет. Но кофе у нас точно есть.</p>
         <div className="cta-band__actions">
           <Link className="btn btn--primary" to="/">
             На главную
           </Link>
-          <Link className="btn btn--outline" to="/menu">
+          <Link className="btn btn--ghost" to="/menu">
             Смотреть меню
           </Link>
         </div>

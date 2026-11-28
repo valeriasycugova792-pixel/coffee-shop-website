@@ -7,23 +7,22 @@ import { home, menu } from '../../content/index.js';
 import './Menu.css';
 
 /*
-  Блок «Меню» на главной: вкладки категорий, под ними — список позиций и фото.
-  Без карточки-подложки: позиции разделены тонкими линиями, фото — на всю высоту списка.
+  Блок «Меню» на главной: вкладки категорий + карточка со списком и фото.
+  Все карточки лежат друг на друге в одной ячейке сетки, видна только выбранная.
+  Поэтому все категории одной высоты (по самой длинной), карточка не «прыгает»,
+  а фото всегда занимает плашку на всю высоту.
 */
 export default function MenuSection() {
   const [active, setActive] = useState(0);
   const categories = menu.categories;
 
   return (
-    <section className="surface-milk section" id="menu">
+    <section className="light section" id="menu">
       <div className="wrap">
-        <Reveal className="section-head">
-          <div>
-            <span className="eyebrow">Что мы готовим</span>
-            <h2 className="h2">{home.menu.title}</h2>
-          </div>
+        <Reveal className="menu-head">
+          <h2 className="h2 h2--caps h2--line">{home.menu.title}</h2>
           <Link className="lnk" to="/menu">
-            {home.menu.link.replace(/\s*→\s*$/, '')} <span aria-hidden="true">→</span>
+            {home.menu.link}
           </Link>
         </Reveal>
 
@@ -44,11 +43,11 @@ export default function MenuSection() {
               <div className="menu-panel__body">
                 <div className="menu-panel__head">
                   <h3 className="h3">{cat.name}</h3>
-                  {cat.description && <p className="text-soft">{cat.description}</p>}
+                  {cat.description && <p>{cat.description}</p>}
                 </div>
                 <MenuList items={cat.items} />
               </div>
-              <div className="photo menu-panel__photo">
+              <div className="menu-panel__media">
                 <img src={cat.image} alt={cat.imageAlt} loading="lazy" />
               </div>
             </div>
