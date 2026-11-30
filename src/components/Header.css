@@ -49,28 +49,10 @@
   transition: color 0.3s, opacity 0.3s;
 }
 
-.nav__link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: var(--gold);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.4s var(--ease);
-}
-
 .nav__link:hover,
 .nav__link.is-active {
   opacity: 1;
   color: var(--gold);
-}
-
-.nav__link:hover::after,
-.nav__link.is-active::after {
-  transform: scaleX(1);
 }
 
 .header__right {
@@ -86,7 +68,7 @@
   border: 1px solid rgba(245, 242, 236, 0.4);
   background: rgba(9, 9, 9, 0.55);
   color: var(--tx);
-  font-size: 14px;
+  font-size: 15px;
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
@@ -194,7 +176,7 @@
   flex-direction: column;
   align-items: center;
   gap: 14px;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.08em;
   color: var(--mut2);
 }

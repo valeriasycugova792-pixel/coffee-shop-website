@@ -1,7 +1,10 @@
-/* сверху — расстояние от галереи до плашки кешбэка (светлым фоном секции) */
+/* сверху — воздух между лентой галереи и плашкой кешбэка, чтобы она не «врезалась» в край */
 .reviews {
-  padding-top: clamp(40px, 5vw, 80px);
+  padding-top: clamp(48px, 6vw, 96px);
   padding-bottom: var(--sec);
+  background:
+    radial-gradient(ellipse 55% 45% at 100% 100%, rgba(121, 83, 61, 0.07), transparent 70%),
+    var(--cream);
 }
 
 .reviews__head {

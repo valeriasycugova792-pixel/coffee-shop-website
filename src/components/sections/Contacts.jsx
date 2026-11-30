@@ -17,7 +17,7 @@ export default function Contacts() {
       <div className="wrap contacts__grid">
         <Reveal className="contacts__text">
           <span className="eyebrow">{c.eyebrow}</span>
-          <h2 className="h2 h2--line">{c.title}</h2>
+          <h2 className="h2">{c.title}</h2>
           <p className="contacts__lead">{c.text}</p>
 
           <div className="info">

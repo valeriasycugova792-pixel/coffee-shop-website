@@ -20,7 +20,7 @@ export default function MenuSection() {
     <section className="light section" id="menu">
       <div className="wrap">
         <Reveal className="menu-head">
-          <h2 className="h2 h2--caps h2--line">{home.menu.title}</h2>
+          <h2 className="h2 h2--caps">{home.menu.title}</h2>
           <Link className="lnk" to="/menu">
             {home.menu.link}
           </Link>

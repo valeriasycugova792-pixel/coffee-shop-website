@@ -34,7 +34,7 @@ export default function AboutPage() {
         <div className="wrap">
           <Reveal>
             <span className="eyebrow eyebrow--dark">{values.eyebrow}</span>
-            <h2 className="h2 h2--line">{values.title}</h2>
+            <h2 className="h2">{values.title}</h2>
           </Reveal>
           <div className="values">
             {values.items.map((v, i) => (
@@ -57,7 +57,7 @@ export default function AboutPage() {
       <section className="cta-band section">
         <Reveal className="wrap cta-band__inner">
           <span className="eyebrow">{settings.address} · {settings.hours}</span>
-          <h2 className="h2 h2--line h2--center">{cta.title}</h2>
+          <h2 className="h2 h2--center">{cta.title}</h2>
           <p>{cta.text}</p>
           <div className="cta-band__actions">
             <a className="btn btn--primary" href={settings.routeUrl} target="_blank" rel="noopener noreferrer">

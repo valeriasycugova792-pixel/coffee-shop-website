@@ -7,7 +7,7 @@ import './Favorites.css';
 export default function Favorites() {
   const f = home.favorites;
   return (
-    <section className="surface-oat section" id="popular">
+    <section className="surface-oat section favorites" id="popular">
       <div className="wrap">
         <Reveal className="section-head">
           <div>

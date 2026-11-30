@@ -29,7 +29,7 @@ export default function Reviews() {
         <Cashback />
 
         <Reveal className="reviews__head">
-          <h2 className="h2 h2--line h2--center">{home.reviews.title}</h2>
+          <h2 className="h2 h2--center">{home.reviews.title}</h2>
           <p className="sub">{home.reviews.text}</p>
         </Reveal>
 

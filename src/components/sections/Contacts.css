@@ -52,7 +52,7 @@
 .info__label {
   display: block;
   margin: 10px 0 4px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.06em;
   color: #dcbf98;
@@ -147,7 +147,7 @@
   border-radius: 999px;
   background: rgba(9, 9, 9, 0.8);
   color: var(--tx);
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.06em;
   white-space: nowrap;
   transition: background 0.3s;

@@ -29,8 +29,8 @@
 
   /* единая шкала размеров текста (плавно от телефона 360px до экрана 1900px) */
   --fs-body: 16px; /* основной (наборный) текст — на всех экранах */
-  --fs-small: 14.5px; /* подписи под названиями */
-  --fs-label: 12px; /* надзаголовки КАПСОМ */
+  --fs-small: 15px; /* подписи под названиями */
+  --fs-label: 13px; /* надзаголовки КАПСОМ */
   --fs-h1: clamp(46px, 33px + 3.4vw, 96px); /* первый экран */
   --fs-display: clamp(36px, 29px + 1.9vw, 64px); /* крупные цитаты и заголовки страниц */
   --fs-h2: clamp(36px, 29px + 1.9vw, 64px); /* заголовки блоков: 36 → 64 */
@@ -50,7 +50,7 @@
   /* ритм и сетка */
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --pad: clamp(16px, 3.5vw, 48px); /* боковые поля */
-  --sec: clamp(72px, 9vw, 128px); /* вертикальный отступ секций */
+  --sec: clamp(96px, 70px + 7vw, 180px); /* отступ между экранами: 96 на телефоне → ~170 на ПК */
   --hg: clamp(40px, 4vw, 52px); /* отступ от заголовка до контента */
   --maxw: 1440px; /* контент шире — поля по бокам меньше (≈50px на ноутбуке) */
   --header-h: 76px;
@@ -165,28 +165,8 @@ h3 {
   line-height: 1.2;
 }
 
-/* штрих под заголовком — «прорисовывается» при появлении */
-.h2--line::after {
-  content: '';
-  display: block;
-  width: 0;
-  height: 2px;
-  margin-top: 20px;
-  background: var(--acc);
-  transition: width 1s var(--ease) 0.3s;
-}
-
-.is-visible .h2--line::after,
-.h2--line.is-visible::after {
-  width: 56px;
-}
-
 .h2--center {
   text-align: center;
-}
-
-.h2--center::after {
-  margin-inline: auto;
 }
 
 /* надзаголовок КАПСОМ: на тёмном фоне — светлое золото, на светлом — тёмный кофейный */
@@ -220,11 +200,9 @@ h3 {
 
 .lnk {
   display: inline-block;
-  padding-bottom: 7px;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
   letter-spacing: 0.12em;
-  background: linear-gradient(var(--gold), var(--gold)) 0 100% / 100% 1px no-repeat;
   transition: color 0.3s;
 }
 
@@ -235,7 +213,6 @@ h3 {
 .light .lnk,
 .light2 .lnk {
   color: var(--cof);
-  background-image: linear-gradient(var(--cof), var(--cof));
 }
 
 .light .lnk:hover,
@@ -302,12 +279,20 @@ h3 {
   padding: 14px 30px;
   background: var(--olive);
   color: #fff;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .btn--olive:hover {
   background: #7b8c62;
   transform: translateY(-2px);
+}
+
+/* телефон: наборный текст чуть крупнее — читается без приближения */
+@media (max-width: 600px) {
+  :root {
+    --fs-body: 17px;
+    --fs-small: 15.5px;
+  }
 }
 
 /* ---------- появление при прокрутке ---------- */
@@ -361,12 +346,7 @@ h3 {
   .rv {
     opacity: 1;
     transform: none;
-  }
-
-  .h2--line::after {
-    width: 56px;
-  }
-}
+  }}
 
 /* =========================================================
    Токены и классы для блоков «О кофейне», «Небольшая пауза»

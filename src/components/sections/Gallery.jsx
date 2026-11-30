@@ -26,6 +26,7 @@ export default function Gallery({ id, title, images, className = "" }) {
     let paused = false;
     let visible = false;
     let acc = 0;
+    let resumeTimer = 0;
 
     const inertia = () => {
       if (Math.abs(velocity) > 0.3 && !down) {
@@ -34,10 +35,30 @@ export default function Gallery({ id, title, images, className = "" }) {
         inertiaRaf = requestAnimationFrame(inertia);
       }
     };
+    // после касания, колеса или перетаскивания лента замирает и через 3 секунды снова едет сама
+    const pause = () => {
+      paused = true;
+      clearTimeout(resumeTimer);
+    };
+    const resumeLater = () => {
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => {
+        if (!down) paused = false;
+      }, 3000);
+    };
+    const pauseBriefly = () => {
+      pause();
+      resumeLater();
+    };
+    // касание пальцем тоже даёт ленте фокус — останавливаем её по фокусу только при навигации с клавиатуры
+    const onFocus = () => {
+      if (st.matches(':focus-visible')) pause();
+    };
+
     const onDown = (e) => {
       if (e.pointerType !== 'mouse') return;
       down = true;
-      paused = true;
+      pause();
       startX = lastX = e.clientX;
       startLeft = st.scrollLeft;
       velocity = 0;
@@ -55,9 +76,7 @@ export default function Gallery({ id, title, images, className = "" }) {
       down = false;
       st.classList.remove('is-dragging');
       inertia();
-    };
-    const pause = () => {
-      paused = true;
+      resumeLater();
     };
 
     // автопрокрутка: копим доли пикселя, чтобы движение было плавным в любом браузере
@@ -83,27 +102,32 @@ export default function Gallery({ id, title, images, className = "" }) {
     window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerup', onUp);
     st.addEventListener('touchstart', pause, { passive: true });
-    st.addEventListener('wheel', pause, { passive: true });
-    st.addEventListener('focusin', pause);
+    st.addEventListener('touchend', resumeLater, { passive: true });
+    st.addEventListener('wheel', pauseBriefly, { passive: true });
+    st.addEventListener('focusin', onFocus);
+    st.addEventListener('focusout', resumeLater);
     autoRaf = requestAnimationFrame(auto);
 
     return () => {
       io.disconnect();
       cancelAnimationFrame(autoRaf);
       cancelAnimationFrame(inertiaRaf);
+      clearTimeout(resumeTimer);
       st.removeEventListener('pointerdown', onDown);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
       st.removeEventListener('touchstart', pause);
-      st.removeEventListener('wheel', pause);
-      st.removeEventListener('focusin', pause);
+      st.removeEventListener('touchend', resumeLater);
+      st.removeEventListener('wheel', pauseBriefly);
+      st.removeEventListener('focusin', onFocus);
+      st.removeEventListener('focusout', resumeLater);
     };
   }, []);
 
   return (
     <section className={`light gallery ${className}`} id={id}>
       <div className="wrap">
-        <Reveal as="h2" className="h2 h2--line h2--center">
+        <Reveal as="h2" className="h2 h2--center">
           {title}
         </Reveal>
       </div>

@@ -1,3 +1,8 @@
+/* снизу отступ меньше: дальше начинается плавный переход в тёмный блок «Причины» */
+.favorites {
+  padding-bottom: calc(var(--sec) * 0.6);
+}
+
 .fav-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -39,7 +44,7 @@
 }
 
 .fav__num {
-  font: 600 13px / 1 var(--font-sans);
+  font: 600 14px / 1 var(--font-sans);
   letter-spacing: 0.12em;
   color: var(--c-ink-soft);
 }

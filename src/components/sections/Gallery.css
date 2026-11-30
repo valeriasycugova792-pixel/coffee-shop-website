@@ -1,5 +1,10 @@
+/* галерея и блок кешбэка/отзывов под ней — один сплошной светлый фон без шва:
+   у галереи блик только сверху, у отзывов тёплая тень только снизу */
 .gallery {
-  padding: var(--sec) 0 clamp(56px, 6vw, 88px);
+  padding: var(--sec) 0 0;
+  background:
+    radial-gradient(ellipse 60% 45% at 12% 0%, rgba(255, 255, 255, 0.65), transparent 65%),
+    var(--cream);
 }
 
 .gallery .h2 {

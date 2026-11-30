@@ -116,9 +116,7 @@
 
 /* название категории и описание — шапка карточки */
 .menu-panel__head {
-  margin-bottom: 18px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid rgba(36, 35, 33, 0.14);
+  margin-bottom: 14px;
 }
 
 .menu-panel__head p {
@@ -163,11 +161,6 @@
   align-items: baseline;
   gap: 12px;
   padding: 15px 0;
-  border-bottom: 1px dotted rgba(36, 35, 33, 0.2);
-}
-
-.menu-item:last-child {
-  border-bottom: 0;
 }
 
 .menu-item__name {
