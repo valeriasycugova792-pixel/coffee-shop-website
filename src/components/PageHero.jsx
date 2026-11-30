@@ -1,13 +1,11 @@
 import { Link } from 'react-router-dom';
 import './PageHero.css';
 
-// Первый экран внутренних страниц: фото, «хлебные крошки», заголовок
-export default function PageHero({ eyebrow, title, text, image, imagePosition = '50% 50%', crumb }) {
+// Первый экран внутренних страниц: однотонный тёмный фон, «хлебные крошки», заголовок.
+// Фото на фоне убрано намеренно: чистый однотонный цвет выглядит спокойнее и не спорит с текстом.
+export default function PageHero({ eyebrow, title, text, crumb }) {
   return (
     <section className="page-hero">
-      <div className="page-hero__bg" aria-hidden="true">
-        <img src={image} alt="" style={{ objectPosition: imagePosition }} fetchpriority="high" />
-      </div>
       <div className="wrap page-hero__inner">
         <nav className="crumbs" aria-label="Хлебные крошки">
           <Link to="/">Главная</Link>

@@ -55,14 +55,35 @@
   border-radius: 50%;
   background: radial-gradient(circle, rgba(140, 157, 114, 0.6), rgba(140, 157, 114, 0.22) 45%, transparent 70%);
   opacity: 0;
-  transform: translate(-50%, -50%) scale(0.5);
-  transition: transform 1.8s var(--ease), opacity 1.2s;
+  transform: translate(-50%, -50%) scale(0.3);
   pointer-events: none;
 }
 
+/* при появлении зелёное свечение «наезжает» из глубины на картинку, затем плавно «дышит» */
 .cashback.is-visible .cashback__visual::before {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
+  animation:
+    cashbackGlowIn 2.2s cubic-bezier(0.22, 0.61, 0.36, 1) both,
+    cashbackGlowBreath 7s ease-in-out 2.2s infinite alternate;
+}
+
+@keyframes cashbackGlowIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes cashbackGlowBreath {
+  from {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.14);
+  }
 }
 
 .cashback__visual img {

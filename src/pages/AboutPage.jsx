@@ -23,14 +23,12 @@ export default function AboutPage() {
         eyebrow={hero.eyebrow}
         title={hero.title}
         text={hero.text}
-        image={hero.image}
-        imagePosition="50% 38%"
         crumb="О нас"
       />
 
       <About data={{ ...story, sign: settings.tagline }} />
 
-      <section className="light section">
+      <section className="values-section section">
         <div className="wrap">
           <Reveal>
             <span className="eyebrow eyebrow--dark">{values.eyebrow}</span>

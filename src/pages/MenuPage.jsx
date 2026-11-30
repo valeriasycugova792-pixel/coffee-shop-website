@@ -51,7 +51,7 @@ export default function MenuPage() {
 
   return (
     <>
-      <PageHero eyebrow={page.eyebrow} title={page.title} text={page.text} image={page.image} crumb="Меню" />
+      <PageHero eyebrow={page.eyebrow} title={page.title} text={page.text} crumb="Меню" />
 
       <div className="light menu-page">
         <div className="menu-page__bar">
