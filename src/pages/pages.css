@@ -308,12 +308,14 @@
 }
 
 /* ---------- Меню: единый размер всех фото и спокойный ритм текста ---------- */
-.category {
-  grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
-}
+@media (min-width: 861px) {
+  .category {
+    grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+  }
 
-.category--reverse {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  .category--reverse {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  }
 }
 
 .category__media {

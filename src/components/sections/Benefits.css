@@ -508,3 +508,25 @@
     grid-row: auto;
   }
 }
+
+/* телефон: у фото нет минимальной высоты (иначе формат 4:3 растягивал его за край экрана и ломал шапку) */
+@media (max-width: 760px) {
+  .benefits__frame {
+    min-height: 0;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .benefits__frame img {
+    object-position: 50% 50%;
+  }
+
+  .benefits__cta {
+    gap: 30px;
+    padding-top: 32px;
+  }
+
+  .benefits {
+    padding-bottom: 96px;
+  }
+}
