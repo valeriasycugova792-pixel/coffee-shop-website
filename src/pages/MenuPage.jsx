@@ -51,15 +51,11 @@ export default function MenuPage() {
 
   return (
     <>
-      <PageHero eyebrow={page.eyebrow} title={page.title} text={page.text} crumb="Меню" />
+      <PageHero eyebrow={page.eyebrow} title={page.title} text={page.text} drips>
+        <MenuTabs categories={categories} active={active} onChange={goTo} mode="nav" className="tabs-wrap--bleed" />
+      </PageHero>
 
       <div className="light menu-page">
-        <div className="menu-page__bar">
-          <div className="wrap">
-            <MenuTabs categories={categories} active={active} onChange={goTo} mode="nav" className="tabs-wrap--bleed" />
-          </div>
-        </div>
-
         <div className="wrap">
           {categories.map((cat, i) => (
             <section
@@ -71,7 +67,7 @@ export default function MenuPage() {
               aria-labelledby={`cat-title-${cat.id}`}
             >
               <Reveal variant={i % 2 ? 'right' : 'left'} className="category__media">
-                <img src={cat.image} alt={cat.imageAlt} loading={i === 0 ? 'eager' : 'lazy'} />
+                <img src={cat.image} alt={cat.imageAlt} loading={i === 0 ? 'eager' : 'lazy'} style={cat.imagePosition ? { objectPosition: cat.imagePosition } : undefined} />
               </Reveal>
 
               <Reveal className="category__body">
@@ -83,7 +79,7 @@ export default function MenuPage() {
                 </h2>
                 {cat.description && <p className="category__desc">{cat.description}</p>}
                 <div className="category__card">
-                  <MenuList items={cat.items} />
+                  <MenuList items={cat.items} category={cat.name} />
                 </div>
               </Reveal>
             </section>

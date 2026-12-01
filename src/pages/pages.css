@@ -45,7 +45,7 @@
   position: sticky;
   top: calc(var(--header-h) + 96px);
   overflow: hidden;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 6 / 5;
   border-radius: 24px;
   box-shadow: var(--shadow-photo);
 }
@@ -71,6 +71,8 @@
 
 .category__desc {
   max-width: 44ch;
+  font-size: var(--fs-small);
+  line-height: 1.5;
   color: var(--ink2);
 }
 
@@ -81,6 +83,16 @@
   border-radius: 22px;
   background: var(--paper);
   box-shadow: var(--shadow-card);
+}
+
+/* первая категория стоит ближе к шапке */
+.menu-page .category:first-child {
+  padding-top: clamp(40px, 5vw, 72px);
+}
+
+/* «О кофейне»: между шапкой и блоком с историей отступ поменьше */
+.page-hero + .about {
+  padding-top: clamp(32px, 4vw, 56px);
 }
 
 .menu-page__cashback {
@@ -105,14 +117,13 @@
 
   .category__media {
     position: static;
-    aspect-ratio: 16 / 9;
-    max-height: 260px;
+    aspect-ratio: 6 / 5;
   }
 }
 
 @media (max-width: 560px) {
   .category__media {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 6 / 5;
     border-radius: 18px;
   }
 
@@ -127,14 +138,22 @@
   color: var(--cof);
 }
 
+/* фон цвета латте с мягким светом, в духе кофейни, а не белый */
 .values-section {
-  position: relative;
   background:
-    radial-gradient(ellipse 55% 60% at 0% 0%, rgba(255, 249, 240, 0.8), transparent 62%),
-    radial-gradient(ellipse 45% 55% at 100% 100%, rgba(140, 157, 114, 0.22), transparent 66%),
-    radial-gradient(ellipse 40% 45% at 100% 0%, rgba(182, 154, 121, 0.22), transparent 66%),
-    var(--c-oat);
+    radial-gradient(ellipse 60% 70% at 8% 0%, rgba(255, 248, 235, 0.85), transparent 62%),
+    radial-gradient(ellipse 50% 60% at 100% 100%, rgba(121, 83, 61, 0.14), transparent 68%),
+    linear-gradient(165deg, #efe4d2, #e4d2b7);
   color: var(--dk);
+}
+
+/* надпись над заголовком: обычный тёмный текст без плашки, буквы ближе друг к другу */
+.values-section .eyebrow {
+  margin-bottom: 18px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #3b2a1f;
 }
 
 .values {
@@ -148,40 +167,20 @@
   display: flex;
 }
 
-/* у каждого принципа свой природный оттенок: олива, золото, кофе */
 .value {
-  --tone: var(--olive);
   position: relative;
   flex: 1;
-  overflow: hidden;
-  padding: clamp(28px, 3vw, 44px);
-  border: 1px solid rgba(36, 35, 33, 0.06);
-  border-radius: 22px;
-  background:
-    radial-gradient(ellipse 80% 55% at 0% 0%, color-mix(in srgb, var(--tone) 20%, transparent), transparent 70%),
-    var(--paper);
-  box-shadow: var(--shadow-card);
+  padding: clamp(32px, 3.4vw, 48px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 24px;
+  /* лёгкий свет сверху внутри карточки и мягкая тень снаружи */
+  background: linear-gradient(180deg, #fffdf9 0%, #f9f4ea 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -18px 28px -22px rgba(121, 83, 61, 0.18),
+    0 2px 4px rgba(59, 42, 31, 0.05),
+    0 22px 40px -22px rgba(59, 42, 31, 0.32);
   transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
-}
-
-.values > .rv:nth-child(2) .value {
-  --tone: var(--gold);
-}
-
-.values > .rv:nth-child(3) .value {
-  --tone: var(--cof);
-}
-
-.value::after {
-  content: '';
-  position: absolute;
-  left: clamp(28px, 3vw, 44px);
-  right: clamp(28px, 3vw, 44px);
-  bottom: 0;
-  height: 3px;
-  border-radius: 3px 3px 0 0;
-  background: var(--tone);
-  opacity: 0.85;
 }
 
 .value:hover {
@@ -189,26 +188,27 @@
   box-shadow: var(--shadow-card-hover);
 }
 
-/* номер в цветном круге */
+/* номер в круге: у всех трёх один цвет (кофейный, как кнопки сайта) */
 .value__num {
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
-  margin-bottom: 22px;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 30px;
   border-radius: 50%;
-  background: var(--tone);
-  box-shadow: 0 10px 20px -10px var(--tone);
+  background: var(--cof);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 10px 18px -8px rgba(121, 83, 61, 0.6);
   font: 600 15px/1 var(--sans);
   font-variant-numeric: lining-nums;
   color: #fff;
 }
 
 .value h3 {
-  margin-bottom: 10px;
+  margin-bottom: 14px;
 }
 
 .value p {
+  line-height: 1.7;
   color: var(--ink2);
 }
 
@@ -224,50 +224,34 @@
     column-gap: 20px;
   }
 
+  .value {
+    column-gap: 26px;
+  }
+
   .value__num {
     grid-row: 1 / 3;
-    margin: 4px 0 0;
+    margin: 2px 0 0;
   }
 }
 
 /* ---------- приглашение в гости ---------- */
 .cta-band {
   position: relative;
-  isolation: isolate;
   overflow: hidden;
   text-align: center;
+  /* естественный чёрный: тёплый свет падает из левого верхнего угла, а отсвет — в правом нижнем */
   background:
-    radial-gradient(ellipse 45% 70% at 10% 100%, rgba(255, 170, 90, 0.14), transparent 70%),
-    radial-gradient(ellipse 40% 65% at 92% 0%, rgba(182, 154, 121, 0.16), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 50% 50%, rgba(121, 83, 61, 0.16), transparent 75%),
-    var(--bg2);
+    radial-gradient(ellipse 65% 85% at 0% 0%, rgba(182, 154, 121, 0.17), transparent 68%),
+    radial-gradient(ellipse 55% 75% at 100% 100%, rgba(121, 83, 61, 0.15), transparent 68%),
+    var(--bg);
 }
 
-/* крупная едва заметная надпись-водяной знак даёт фону объём */
-.cta-band::before {
-  content: 'MERÀ';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: -1;
-  font: 500 clamp(160px, 26vw, 380px) / 1 var(--serif);
-  letter-spacing: 0.12em;
-  color: rgba(245, 242, 236, 0.035);
-  transform: translate(-50%, -50%);
-  white-space: nowrap;
-  pointer-events: none;
-}
-
-/* тонкая золотая линия сверху */
-.cta-band::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: min(420px, 60%);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(182, 154, 121, 0.7), transparent);
-  transform: translateX(-50%);
+/* адрес и часы работы: плотнее по буквам и ровные цифры вместо широкой разрядки */
+.cta-band .eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .cta-band__inner p {
@@ -321,4 +305,81 @@
 
 .not-found p {
   color: var(--mut);
+}
+
+/* ---------- Меню: единый размер всех фото и спокойный ритм текста ---------- */
+.category {
+  grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+}
+
+.category--reverse {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+}
+
+.category__media {
+  aspect-ratio: 4 / 3;
+}
+
+.category__media img {
+  object-position: 50% 50%;
+}
+
+.category__body .h2 {
+  margin-bottom: 12px;
+}
+
+.category__desc {
+  margin-top: 0;
+}
+
+.category__card {
+  margin-top: clamp(32px, 4vw, 52px);
+}
+
+@media (max-width: 860px) {
+  .category__media {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 560px) {
+  .category__media {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* место под капли кофе под шапкой «Меню» */
+.menu-page .category:first-child {
+  padding-top: clamp(110px, 9vw, 140px);
+}
+
+/* «Заходите на чашечку кофе»: плотнее между строками и ближе к подвалу */
+.cta-band.section {
+  padding-block: clamp(48px, 5vw, 72px);
+}
+
+.cta-band .h2 {
+  margin-bottom: 12px;
+}
+
+.cta-band__actions {
+  margin-top: 22px;
+}
+
+/* «Жизнь кофейни»: больше светлого воздуха под лентой фото перед чёрным блоком */
+.gallery:has(+ .cta-band) {
+  padding-bottom: clamp(80px, 9vw, 140px);
+}
+
+/* «Заходите на чашечку кофе»: просторный финальный экран и воздух перед подвалом */
+.cta-band.section {
+  padding-block: clamp(96px, 11vw, 160px);
+}
+
+.cta-band .h2 {
+  margin-bottom: 18px;
+}
+
+.cta-band__actions {
+  margin-top: 34px;
 }

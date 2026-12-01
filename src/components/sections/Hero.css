@@ -29,6 +29,18 @@
   transform: scale(1.03);
 }
 
+/* вариант «окно» (адрес /?hero=window): фото без размытия, в полном качестве.
+   Верх кадра: окно и улица; лица гостей остаются ниже текста */
+.hero--window .hero__bg img {
+  object-position: 50% 0%;
+  filter: none;
+  transform: none;
+}
+
+.hero--window .hero__glow {
+  display: none;
+}
+
 /* затемнение, чтобы текст читался */
 .hero::before {
   content: '';
@@ -92,6 +104,10 @@
 
 .hero__inner > :nth-child(4) {
   animation-delay: 0.45s;
+}
+
+.hero__inner > :nth-child(5) {
+  animation-delay: 0.6s;
 }
 
 @keyframes heroIn {
@@ -162,6 +178,108 @@
 
 .hero__actions .btn {
   padding: 11px 26px;
+}
+
+/* строка под кнопками: статус работы и адрес с часами плавно сменяют друг друга */
+.hero__info {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  margin-top: 28px;
+  min-height: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-variant-numeric: lining-nums;
+  color: rgba(245, 242, 236, 0.92);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75), 0 0 14px rgba(0, 0, 0, 0.6);
+}
+
+.hero__info-item {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  opacity: 0;
+  animation: heroInfoSwap 10s ease-in-out infinite;
+}
+
+.hero__info-item:nth-child(2) {
+  animation-delay: -5s;
+}
+
+.hero__info-item svg {
+  width: 16px;
+  height: 16px;
+  color: var(--gold);
+}
+
+.hero__dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--olive);
+}
+
+.hero__info-item--open .hero__dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: var(--olive);
+  opacity: 0.45;
+  animation: heroDotPulse 2.4s ease-out infinite;
+}
+
+.hero__info-item--soon .hero__dot {
+  background: var(--gold);
+}
+
+.hero__info-item--closed .hero__dot {
+  background: #d88a6a;
+}
+
+@keyframes heroInfoSwap {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  8%,
+  42% {
+    opacity: 1;
+    transform: none;
+  }
+  50%,
+  100% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes heroDotPulse {
+  from {
+    transform: scale(0.6);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* без анимаций (настройка системы): обе строки видны сразу, рядом */
+@media (prefers-reduced-motion: reduce) {
+  .hero__info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 22px;
+  }
+
+  .hero__info-item {
+    opacity: 1;
+  }
 }
 
 /* телефон: кнопки друг под другом во всю ширину — удобно нажимать пальцем,

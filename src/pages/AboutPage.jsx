@@ -23,7 +23,6 @@ export default function AboutPage() {
         eyebrow={hero.eyebrow}
         title={hero.title}
         text={hero.text}
-        crumb="О нас"
       />
 
       <About data={{ ...story, sign: settings.tagline }} />

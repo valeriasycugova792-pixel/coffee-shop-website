@@ -74,6 +74,19 @@ collections:
                   - { label: Название, name: name, widget: string }
                   - { label: Описание, name: description, widget: string, required: false }
                   - { label: Цена (₸), name: price, widget: number, value_type: int, min: 0 }
+                  - label: Аллергены (для окна с подробностями)
+                    name: allergens
+                    widget: list
+                    required: false
+                    default: []
+                    field: { label: Аллерген, name: allergen, widget: string }
+                  - label: Диетические варианты
+                    name: diet
+                    widget: list
+                    required: false
+                    default: []
+                    field: { label: Вариант, name: option, widget: string }
+                  - { label: Происхождение зёрен (только для кофе), name: origin, widget: string, required: false }
 
   # ---------- Фавориты ----------
   - name: favorites
@@ -185,7 +198,13 @@ collections:
             name: benefits
             widget: object
             fields:
+              - { label: Надзаголовок, name: eyebrow, widget: string, required: false }
               - { label: Заголовок, name: title, widget: string }
+              - { label: Заголовок — выделенное слово (курсив), name: titleAccent, widget: string, required: false }
+              - { label: Вводный текст, name: intro, widget: text, required: false }
+              - { label: Фото, name: image, widget: image, required: false }
+              - { label: Описание фото, name: imageAlt, widget: string, required: false }
+              - { label: Подпись к фото, name: imageCaption, widget: string, required: false }
               - label: Карточки
                 name: items
                 widget: list

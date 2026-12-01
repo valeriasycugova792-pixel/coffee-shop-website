@@ -14,6 +14,8 @@
 
 .menu-head .lnk {
   margin-top: 10px;
+  font-size: 15px;
+  letter-spacing: 0.03em;
 }
 
 /* ---------- вкладки-«таблетки» ---------- */
@@ -88,7 +90,7 @@
 
 .menu-panel {
   display: none;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   overflow: hidden;
   border: 1px solid rgba(36, 35, 33, 0.08);
   border-radius: 22px;
@@ -122,20 +124,25 @@
 .menu-panel__head p {
   max-width: 46ch;
   margin-top: 8px;
+  font-size: var(--fs-small);
+  line-height: 1.5;
   color: var(--ink2);
 }
 
-.menu-panel .menu-item:first-child {
+.menu-panel .menu-item:first-child .menu-item__btn {
   padding-top: 6px;
 }
 
-.menu-panel .menu-item:last-child {
+.menu-panel .menu-item:last-child .menu-item__btn {
   padding-bottom: 0;
 }
 
-/* фото на всю высоту плашки, до краёв */
+/* фото категории на всю правую сторону карточки: до верхнего, нижнего и правого края.
+   Высота колонки не меньше высоты кадра 6:5, поэтому предмет на фото виден целиком */
 .menu-panel__media {
   position: relative;
+  align-self: stretch;
+  aspect-ratio: 6 / 5;
 }
 
 .menu-panel__media img {
@@ -156,11 +163,40 @@
 }
 
 .menu-item {
+  padding: 0;
+}
+
+/* вся строка — кнопка: нажатие открывает окно с подробностями */
+.menu-item__btn {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
+  width: 100%;
+  margin: 0;
   padding: 15px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu-item__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.menu-item__btn:hover .menu-item__name,
+.menu-item__btn:focus-visible .menu-item__name {
+  color: var(--cof);
+}
+
+.menu-item__btn:focus-visible {
+  outline-offset: 4px;
+  border-radius: 8px;
 }
 
 .menu-item__name {
@@ -205,15 +241,249 @@
     min-height: 0;
   }
 
-  /* фото над списком, во всю ширину карточки, кадр 4:3 */
+  /* телефон: фото над списком на всю ширину карточки, кадр 6:5 */
   .menu-panel__media {
     order: -1;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 6 / 5;
   }
 }
 
 @media (max-width: 380px) {
   .tab {
     padding: 11px 18px;
+  }
+}
+
+/* ---------- окно с подробностями о позиции ---------- */
+.mi-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto; /* если окно выше экрана, прокручивается вся подложка */
+  overscroll-behavior: contain;
+  background: rgba(9, 9, 9, 0.62);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  animation: miFade 0.3s var(--ease);
+}
+
+.mi-modal {
+  position: relative;
+  width: min(520px, 100%);
+  margin: auto;
+  padding: clamp(28px, 4vw, 40px);
+  border-radius: 24px;
+  background: linear-gradient(180deg, #fffdf9, var(--paper));
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.7);
+  color: var(--ink);
+  animation: miPop 0.4s var(--ease);
+}
+
+.mi-modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.mi-modal__close:hover {
+  background: rgba(36, 35, 33, 0.07);
+}
+
+.mi-modal__close svg {
+  width: 22px;
+  height: 22px;
+}
+
+.mi-modal__eyebrow {
+  margin-bottom: 12px;
+  color: var(--cof);
+}
+
+.mi-modal__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-right: 40px;
+}
+
+.mi-modal__price {
+  flex: none;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--cof);
+  white-space: nowrap;
+}
+
+.mi-modal__desc {
+  margin-top: 8px;
+  color: var(--ink2);
+}
+
+.mi-modal__list {
+  margin: 28px 0 0;
+}
+
+.mi-block + .mi-block {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(36, 35, 33, 0.1);
+}
+
+.mi-block dt {
+  margin-bottom: 10px;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cof);
+}
+
+.mi-block dd {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.55;
+}
+
+.mi-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mi-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.mi-tag::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.mi-tag--warm {
+  background: #f3e6d3;
+  color: #7a4a22;
+}
+
+.mi-tag--green {
+  background: #e5ebda;
+  color: #4a5e2f;
+}
+
+.mi-none {
+  color: var(--ink2);
+}
+
+.mi-modal__note {
+  margin-top: 26px;
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--ink2);
+}
+
+@keyframes miFade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes miPop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+
+@media (max-width: 560px) {
+  .mi-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .mi-modal {
+    width: 100%;
+    margin: auto 0 0;
+    padding: 32px 24px calc(28px + env(safe-area-inset-bottom));
+    border-radius: 26px 26px 0 0;
+  }
+}
+
+/* фото во всю высоту и ширину своей половины карточки: до верха, низа и правого края, без полей.
+   Формат 4:3 совпадает с кадрами, поэтому предметы не обрезаются */
+.menu-panel__media {
+  position: relative;
+  align-self: stretch;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+}
+
+.menu-panel__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: cover;
+}
+
+@media (min-width: 861px) {
+  .menu-panel--compact {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  }
+}
+
+@media (min-width: 861px) {
+  /* длинный список (кофе): фото шире, кадр близок к квадрату и чашка с блюдцем остаются целиком */
+  .menu-panel--tall {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .menu-panel__media {
+    order: -1;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ширина фото строго по своей колонке (иначе аспект-ратио растягивал его за край карточки и обрезал кружку) */
+.menu-panel__media {
+  width: 100%;
+  min-width: 0;
+}
+
+/* цены чуть левее: между ними и фото больше воздуха, правый край у всех цен общий */
+@media (min-width: 861px) {
+  .menu-panel__body {
+    padding-right: calc(var(--panel-pad) + clamp(20px, 3vw, 44px));
   }
 }

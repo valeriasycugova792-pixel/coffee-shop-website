@@ -59,32 +59,91 @@
   color: var(--c-caramel);
 }
 
-@media (max-width: 600px) {
+/* планшет и компьютер: слева текст на однотонном тёмном фоне, справа фото целиком.
+   Так ни одна надпись не оказывается поверх лиц гостей */
+@media (min-width: 601px) {
   .atmo {
-    min-height: min(130vw, 600px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+    min-height: clamp(440px, 46vw, 640px);
+  }
+
+  .atmo__bg {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    order: 2;
+    min-height: 100%;
+  }
+
+  .atmo__bg img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .atmo::before {
+    display: none;
+  }
+
+  .atmo .wrap {
+    order: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* текст по левому краю панели, по вертикали по центру */
+    justify-content: center;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: clamp(48px, 7vw, 96px) clamp(32px, 5vw, 80px);
+    text-align: left;
+  }
+
+  .atmo__quote {
+    max-width: none;
+    text-shadow: none;
+    text-wrap: balance;
+  }
+
+  .atmo__eyebrow {
+    text-shadow: none;
+  }
+}
+
+@media (max-width: 600px) {
+  /* телефон: фото целиком сверху, цитата под ним на однотонном тёмном фоне, ничего не лежит на людях */
+  .atmo {
+    display: block;
+    min-height: 0;
+  }
+
+  .atmo__bg {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    height: min(100vw, 460px);
   }
 
   .atmo__bg img {
     object-position: 56% 30%;
   }
 
-  /* на телефоне текст лежит на середине фото — затемнение начинается раньше и плотнее */
   .atmo::before {
-    background: linear-gradient(rgba(27, 21, 18, 0.05) 20%, rgba(27, 21, 18, 0.6) 55%, rgba(27, 21, 18, 0.92));
+    display: none;
   }
 
   .atmo .wrap {
-    padding-bottom: var(--space-8);
+    padding-block: 56px;
   }
 
-  /* на телефоне надпись лежит на пёстрой части фото — даём ей тёмную подложку */
   .atmo__eyebrow {
-    display: inline-block;
-    padding: 7px 14px;
-    border-radius: 999px;
-    background: rgba(20, 16, 13, 0.62);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
     text-shadow: none;
+  }
+
+  .atmo__quote {
+    max-width: none;
+    font-size: clamp(34px, 9.6vw, 46px);
+    text-shadow: none;
+    text-wrap: balance;
   }
 }

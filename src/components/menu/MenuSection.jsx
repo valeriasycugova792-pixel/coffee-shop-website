@@ -34,7 +34,7 @@ export default function MenuSection() {
           {categories.map((cat, i) => (
             <div
               key={cat.id}
-              className={`menu-panel${i === active ? ' is-active' : ''}`}
+              className={`menu-panel${i === active ? ' is-active' : ''}${cat.items.length <= 2 ? ' menu-panel--compact' : cat.items.length >= 6 ? ' menu-panel--tall' : ''}`}
               role="tabpanel"
               id={`menu-panel-${cat.id}`}
               aria-labelledby={`menu-tab-${cat.id}`}
@@ -45,10 +45,10 @@ export default function MenuSection() {
                   <h3 className="h3">{cat.name}</h3>
                   {cat.description && <p>{cat.description}</p>}
                 </div>
-                <MenuList items={cat.items} />
+                <MenuList items={cat.items} category={cat.name} />
               </div>
-              <div className="menu-panel__media">
-                <img src={cat.image} alt={cat.imageAlt} loading="lazy" />
+              <div className={`menu-panel__media${cat.imageFit ? ' menu-panel__media--fit' : ''}`} style={cat.imageBg ? { background: cat.imageBg } : undefined}>
+                <img src={cat.image} alt={cat.imageAlt} loading="lazy" style={{ objectPosition: cat.imagePosition, objectFit: cat.imageFit }} />
               </div>
             </div>
           ))}

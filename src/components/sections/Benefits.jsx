@@ -1,43 +1,63 @@
 import { Link } from 'react-router-dom';
-import Reveal from '../Reveal.jsx';
-import { BENEFIT_ICONS } from '../Icons.jsx';
-import { home } from '../../content/index.js';
+import { useInView } from '../../hooks/useInView.js';
+import { home, settings, typo } from '../../content/index.js';
 import './Benefits.css';
 
-// «Причины заглянуть к нам»: тёмная скруглённая карточка на светлой странице
+/*
+  «Повод остаться подольше»: редакционная композиция вместо трёх одинаковых карточек.
+  Фото и список лежат в одной сетке: фото начинается на первой линии списка и заканчивается
+  на последней, а подпись к фото стоит на одном уровне со строкой «адрес + кнопка».
+  Появление запускается один раз, когда секция в кадре.
+*/
 export default function Benefits() {
   const b = home.benefits;
+  const [ref, inView] = useInView({ threshold: 0.16 });
+  const rows = b.items.length;
+
   return (
-    <section className="benefits">
-      <div className="benefits__panel">
-        <div className="wrap">
-          <Reveal as="h2" className="h2 h2--center">
-            {b.title}
-          </Reveal>
+    <section className={`benefits${inView ? ' is-in' : ''}`} ref={ref} aria-labelledby="benefits-title">
+      <div className="wrap benefits__grid" style={{ '--rows': rows }}>
+        <header className="benefits__head">
+          {b.eyebrow && <span className="eyebrow benefits__eyebrow">{b.eyebrow}</span>}
+          <h2 className="h2 benefits__title" id="benefits-title">
+            <span className="benefits__line">
+              <span>{typo(b.title)}</span>
+            </span>
+            {b.titleAccent && (
+              <span className="benefits__line">
+                <em>{b.titleAccent}</em>
+              </span>
+            )}
+          </h2>
+          {b.intro && <p className="benefits__intro">{typo(b.intro)}</p>}
+        </header>
 
-          <div className="benefits__grid">
-            {b.items.map((item, i) => {
-              const Icon = BENEFIT_ICONS[item.icon] || BENEFIT_ICONS.star;
-              return (
-                <Reveal key={item.title} delay={i * 0.14}>
-                  <div className="benefit">
-                    <span className="benefit__icon">
-                      <Icon />
-                    </span>
-                    <h3 className="h3">{item.title}</h3>
-                    <p>{item.text}</p>
-                  </div>
-                </Reveal>
-              );
-            })}
+        {b.image && (
+          <div className="benefits__frame">
+            <img src={b.image} alt={b.imageAlt || ''} loading="lazy" decoding="async" />
           </div>
+        )}
+        {b.imageCaption && <p className="benefits__caption">{b.imageCaption}</p>}
 
-          <Reveal>
+        <ol className="benefits__list" role="list">
+          {b.items.map((item, i) => (
+            <li className="benefit" key={item.title} style={{ '--i': i, '--row': i + 2 }}>
+              <span className="benefit__num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="h3 benefit__title">{item.title}</h3>
+              <p className="benefit__text">{item.text}</p>
+            </li>
+          ))}
+
+          {/* финал списка: где нас найти и главное действие */}
+          <li className="benefits__cta" style={{ '--i': rows, '--row': rows + 2 }}>
+            <span className="benefits__where">
+              {settings.address}, {settings.city}
+            </span>
             <Link className="btn btn--primary" to="/menu">
               {b.button}
             </Link>
-          </Reveal>
-        </div>
+          </li>
+        </ol>
       </div>
     </section>
   );

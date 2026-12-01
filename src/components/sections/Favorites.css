@@ -18,7 +18,7 @@
 /* скругление как у карточки меню */
 .fav__photo {
   border-radius: 22px;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
   margin-bottom: var(--space-5);
 }
 

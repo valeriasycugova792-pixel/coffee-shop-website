@@ -6,7 +6,8 @@
     "text": "Аромат свежего кофе, любимые вкусы и атмосфера, в которую хочется возвращаться",
     "primaryButton": "Открыть меню",
     "secondaryButton": "Найти нас",
-    "image": "/images/hero-mera.jpg"
+    "image": "/images/hero-mera.jpg",
+    "imageWindow": "/images/pause-original.png"
   },
   "about": {
     "eyebrow": "О кофейне",
@@ -38,7 +39,13 @@
     "text": "Три позиции, с которых стоит начать знакомство с MERÀ"
   },
   "benefits": {
-    "title": "Причины заглянуть к нам",
+    "eyebrow": "Почему MERÀ",
+    "title": "Повод остаться",
+    "titleAccent": "подольше",
+    "intro": "Хороший кофе любит паузу. Мы готовим без спешки и оставляем вам время выдохнуть, поговорить и никуда не торопиться",
+    "image": "/images/vitrine.jpg",
+    "imageAlt": "Витрина с выпечкой и кофемашина в кофейне MERÀ",
+    "imageCaption": "Каждое утро — свежая выпечка",
     "items": [
       {
         "icon": "star",
