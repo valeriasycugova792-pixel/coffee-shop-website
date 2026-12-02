@@ -35,7 +35,7 @@ export default function AboutPage() {
           </Reveal>
           <div className="values">
             {values.items.map((v, i) => (
-              <Reveal key={v.title} delay={i * 0.14}>
+              <Reveal key={v.title} variant="scale" delay={i * 0.14}>
                 <div className="value">
                   <span className="value__num">{String(i + 1).padStart(2, '0')}</span>
                   <h3 className="h3">{v.title}</h3>
