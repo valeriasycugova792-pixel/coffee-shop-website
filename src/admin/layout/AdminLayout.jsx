@@ -1,6 +1,7 @@
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext.jsx';
 import { CupIcon, ExternalIcon, HomeIcon, ImageIcon, LogoutIcon, SearchIcon, TagIcon } from '../ui/icons.jsx';
+import { supabaseReady } from '../../lib/supabase.js';
 
 export const ADMIN_NAV = [
   { to: '/admin', label: 'Главная', Icon: HomeIcon, end: true },
@@ -54,9 +55,11 @@ export default function AdminLayout() {
       </aside>
 
       <div className="adm-main light">
-        <div className="adm-demo" role="status">
-          <b>Демо-режим:</b> правки сохраняются только в этом браузере и пока не попадают на сайт
-        </div>
+        {!supabaseReady && (
+          <div className="adm-demo" role="status">
+            <b>Демо-режим:</b> правки сохраняются только в этом браузере и пока не попадают на сайт
+          </div>
+        )}
         <main className="adm-content">
           <Outlet />
         </main>

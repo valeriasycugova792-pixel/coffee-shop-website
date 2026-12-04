@@ -192,7 +192,7 @@ function Mark({ name }) {
 function FlavorExplorer() {
   const items = (menu.categories.find((c) => c.id === 'coffee') || menu.categories[0]).items;
   const [sel, setSel] = useState(0);
-  const it = items[sel];
+  const it = items[Math.min(sel, items.length - 1)]; // если часть напитков скрыли в админке, выбор не выходит за список
   const kind = kindOf(it.name);
   const t = TASTE[kind];
   const marks = [...(it.diet || []), ...(it.allergens || []).map((a) => `Содержит: ${a.toLowerCase()}`)];

@@ -2,10 +2,11 @@ import { useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext.jsx';
 import { EyeIcon, EyeOffIcon } from '../ui/icons.jsx';
+import { supabaseReady } from '../../lib/supabase.js';
 
 // Экран входа: тот же тёмный «первый экран», что и на сайте
 export default function LoginPage() {
-  const { session, signIn } = useAuth();
+  const { session, ready, signIn } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [email, setEmail] = useState('');
@@ -15,6 +16,7 @@ export default function LoginPage() {
   const [formError, setFormError] = useState('');
   const [busy, setBusy] = useState(false);
 
+  if (!ready) return null;
   if (session) return <Navigate to="/admin" replace />;
 
   const validate = () => {
@@ -111,9 +113,11 @@ export default function LoginPage() {
           {busy ? 'Входим…' : 'Войти'}
         </button>
 
-        <p className="adm-login__note">
-          Демо-режим: вход проверочный и не защищает данные, они хранятся только в этом браузере
-        </p>
+        {!supabaseReady && (
+          <p className="adm-login__note">
+            Демо-режим: вход проверочный и не защищает данные, они хранятся только в этом браузере
+          </p>
+        )}
       </form>
     </div>
   );

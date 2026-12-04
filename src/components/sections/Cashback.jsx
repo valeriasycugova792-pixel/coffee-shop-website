@@ -24,6 +24,9 @@ export default function Cashback() {
     return () => cancelAnimationFrame(raf);
   }, [inView, c.percent]);
 
+  // программу выключили в админке: блок не показываем
+  if (c.enabled === false) return null;
+
   return (
     <Reveal variant="scale" className="cashback">
       <div className="cashback__text">

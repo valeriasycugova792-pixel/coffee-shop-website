@@ -45,8 +45,9 @@ export function plural(n, one, few, many) {
   return many;
 }
 
-export function uid(prefix) {
-  return `${prefix}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
+// Идентификатор новой записи. Это настоящий UUID, потому что в базе Supabase идентификаторы такого вида.
+export function uid() {
+  return crypto.randomUUID();
 }
 
 // Переставляет элемент на соседнюю позицию внутри списка и пересчитывает порядок (1, 2, 3…)

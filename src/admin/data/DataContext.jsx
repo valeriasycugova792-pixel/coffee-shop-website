@@ -4,7 +4,7 @@ import { moveInList, uid } from './helpers.js';
 import { useToast } from '../ui/Toast.jsx';
 
 // Все данные админки и все действия над ними (добавить, изменить, удалить, переставить).
-// Экраны ничего не знают про localStorage — они только вызывают эти функции.
+// Экраны ничего не знают про базу данных — они только вызывают эти функции.
 const DataContext = createContext(null);
 
 const byOrder = (a, b) => a.order - b.order;
@@ -13,15 +13,21 @@ const renumber = (list) => list.map((x, i) => ({ ...x, order: i + 1 }));
 export function DataProvider({ children }) {
   const toast = useToast();
   const [state, setState] = useState(null);
+  const [loadError, setLoadError] = useState('');
   const ref = useRef(null);
 
   useEffect(() => {
     let alive = true;
-    repo.load().then((s) => {
-      if (!alive) return;
-      ref.current = s;
-      setState(s);
-    });
+    repo
+      .load()
+      .then((s) => {
+        if (!alive) return;
+        ref.current = s;
+        setState(s);
+      })
+      .catch((err) => {
+        if (alive) setLoadError(err?.userMessage || 'Не удалось загрузить данные. Проверьте интернет и обновите страницу');
+      });
     return () => {
       alive = false;
     };
@@ -35,15 +41,17 @@ export function DataProvider({ children }) {
       const entry = { id: uid('log'), at: new Date().toISOString(), ...log };
       next.activity = [entry, ...next.activity].slice(0, 30);
     }
+    let saved;
     try {
-      await repo.save(next);
-    } catch {
-      const msg = 'Не удалось сохранить: в браузере закончилось место, удалите ненужные фото и попробуйте ещё раз';
+      // репозиторий получает и новое, и старое состояние, чтобы записать только изменённое
+      saved = await repo.save(next, ref.current);
+    } catch (err) {
+      const msg = err?.userMessage || 'Не удалось сохранить изменения. Попробуйте ещё раз';
       toast.error(msg);
       return { error: msg };
     }
-    ref.current = next;
-    setState(next);
+    ref.current = saved;
+    setState(saved);
     return { ok: true };
   }, [toast]);
 
@@ -203,8 +211,19 @@ export function DataProvider({ children }) {
     return (
       <div className="adm-boot" role="status" aria-live="polite">
         <div className="adm-boot__logo">MERÀ</div>
-        <div className="adm-spinner" aria-hidden="true" />
-        <p>Загружаем данные…</p>
+        {loadError ? (
+          <>
+            <p>{loadError}</p>
+            <button type="button" className="btn btn--soft btn--sm" onClick={() => window.location.reload()}>
+              Обновить страницу
+            </button>
+          </>
+        ) : (
+          <>
+            <div className="adm-spinner" aria-hidden="true" />
+            <p>Загружаем данные…</p>
+          </>
+        )}
       </div>
     );
   }

@@ -14,7 +14,8 @@ import { usePageMeta } from '../hooks/usePageMeta.js';
 export default function Home() {
   usePageMeta(
     `${settings.brand} · кофейня на ${settings.address}`,
-    `${settings.brand}: кофейня на ${settings.address}. Свежий кофе, матча, выпечка и уютная атмосфера. Ежедневно ${settings.hours}.`
+    `${settings.brand}: кофейня на ${settings.address}. Свежий кофе, матча, выпечка и уютная атмосфера. Ежедневно ${settings.hours}.`,
+    'home'
   );
 
   return (

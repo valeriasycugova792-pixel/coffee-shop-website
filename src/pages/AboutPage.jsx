@@ -13,7 +13,8 @@ import './pages.css';
 export default function AboutPage() {
   usePageMeta(
     `О кофейне · ${settings.brand}`,
-    `История кофейни ${settings.brand} на ${settings.address}: во что мы верим и какой хотим видеть каждую вашу паузу.`
+    `История кофейни ${settings.brand} на ${settings.address}: во что мы верим и какой хотим видеть каждую вашу паузу.`,
+    'about'
   );
 
   const { hero, story, values, atmo, cta } = about;

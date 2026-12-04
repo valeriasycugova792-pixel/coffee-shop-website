@@ -7,6 +7,7 @@ import { useData } from '../data/DataContext.jsx';
 import { useToast } from '../ui/Toast.jsx';
 import { offerState, plural, timeAgo } from '../data/helpers.js';
 import { SEO_LIMITS } from '../data/schemas.js';
+import { supabaseReady } from '../../lib/supabase.js';
 
 function greeting() {
   const h = new Date().getHours();
@@ -140,9 +141,11 @@ export default function DashboardPage() {
             ))}
           </ul>
         )}
-        <button type="button" className="adm-linkbtn" onClick={() => setAskReset(true)}>
-          Вернуть демо-данные
-        </button>
+        {!supabaseReady && (
+          <button type="button" className="adm-linkbtn" onClick={() => setAskReset(true)}>
+            Вернуть демо-данные
+          </button>
+        )}
       </section>
 
       <ConfirmDialog

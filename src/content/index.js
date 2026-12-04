@@ -45,3 +45,48 @@ export const favorites = deepTypo(favoritesRaw).items;
 export const reviews = deepTypo(reviewsRaw).items;
 export const gallery = deepTypo(galleryRaw).items;
 export const about = deepTypo(aboutRaw);
+
+/* ---------- Данные из Supabase ---------- */
+// Сначала сайт показывает данные из файлов выше (мгновенно), затем App подгружает актуальные из Supabase
+// и вызывает applyRemoteContent. Блоки, зависящие от данных, подписаны через хук useContent
+// и обновляются сами, без перезагрузки страницы. Если Supabase недоступен, остаются данные из файлов.
+const baseCategories = menu.categories;
+const baseCashback = home.cashback;
+
+// SEO-тексты страниц из базы: { home: { title, description, ogTitle, … }, menu: …, about: … }
+export const seo = {};
+
+let version = 0;
+const listeners = new Set();
+export const subscribeContent = (fn) => {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+};
+export const getContentVersion = () => version;
+
+export function applyRemoteContent(remote) {
+  if (!remote) return;
+  const snapshot = () => JSON.stringify([menu.categories, favorites, gallery, home.cashback, seo]);
+  const before = snapshot();
+
+  // Позиции из базы, оформление категорий (фото, подписи, пропорции) остаётся из menu.json.
+  // Если в базе по какой-то причине пусто, оставляем меню из файлов, чтобы сайт не остался без меню.
+  if (remote.categories.length) {
+    menu.categories = remote.categories.map((rc) => {
+      const base = baseCategories.find((c) => c.id === rc.slug) || { id: rc.slug };
+      return { ...base, name: typo(rc.name), items: deepTypo(rc.items) };
+    });
+  }
+  favorites.splice(0, favorites.length, ...deepTypo(remote.favorites));
+  gallery.splice(0, gallery.length, ...deepTypo(remote.gallery));
+  home.cashback = remote.cashback
+    ? { ...baseCashback, ...deepTypo(remote.cashback), enabled: true }
+    : { ...baseCashback, enabled: false };
+  Object.keys(seo).forEach((k) => delete seo[k]);
+  Object.assign(seo, remote.seo);
+
+  if (snapshot() !== before) {
+    version += 1;
+    listeners.forEach((fn) => fn());
+  }
+}
