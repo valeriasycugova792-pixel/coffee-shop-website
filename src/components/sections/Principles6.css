@@ -529,3 +529,133 @@ button.value {
     flex: 1 1 calc(50% - 14px);
   }
 }
+
+/* ================= адаптация карточек принципов: планшет и телефон ================= */
+@media (max-width: 860px) {
+  .values {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    margin-inline: auto;
+    gap: 18px;
+  }
+
+  /* одна колонка: номер, заголовок, текст и кнопка друг под другом на всю ширину карточки */
+  .values > .rv button.value,
+  .values > .rv .value {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    padding: 30px 26px 28px;
+    min-height: 0;
+  }
+
+  .value .value__num {
+    grid-row: auto;
+    margin: 0 0 22px;
+  }
+
+  .value h3 {
+    margin-bottom: 12px;
+    font-size: clamp(28px, 7.4vw, 34px);
+    line-height: 1.12;
+  }
+
+  .value p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .value__more {
+    margin-top: 24px;
+    white-space: nowrap;
+  }
+}
+
+/* ================= адаптация окон принципов: планшет и телефон ================= */
+.pr-overlay__scroll {
+  overflow-x: hidden;
+}
+
+@media (max-width: 960px) {
+  .pr-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* список напитков сверху, панель с напитком под ним, одной колонкой */
+  .pr-flavor {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .pr-flavor__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pr-flavor__panel {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 26px 22px 28px;
+    gap: 18px;
+  }
+
+  .pr-flavor__stage {
+    min-height: 300px;
+  }
+
+  .pr-glass {
+    max-width: 260px;
+  }
+
+  .pr-flavor__info {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .pr-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  /* шаг: плитка слева, название и описание справа от неё */
+  .pr-step {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    column-gap: 18px;
+    align-items: start;
+    padding-top: 18px;
+  }
+
+  .pr-step__tile {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 88px;
+    height: 88px;
+    margin-bottom: 0;
+    border-radius: 16px;
+  }
+
+  .pr-step h4 {
+    grid-column: 2;
+    margin: 4px 0 6px;
+  }
+
+  .pr-step p {
+    grid-column: 2;
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+
+  .pr-flavor__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pr-flavor__stage {
+    min-height: 250px;
+  }
+
+  .pr-glass {
+    max-width: 210px;
+  }
+}
