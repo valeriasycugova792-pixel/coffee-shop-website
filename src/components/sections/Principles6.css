@@ -659,3 +659,32 @@ button.value {
     max-width: 210px;
   }
 }
+
+/* ================= подпись на сцене и отступы бирок на узких экранах ================= */
+@media (max-width: 760px) {
+  /* подпись не выходит за картинку: по центру внизу сцены */
+  .ts-callout {
+    left: 50% !important;
+    top: auto !important;
+    bottom: 14px;
+    max-width: calc(100% - 28px);
+    transform: translateX(-50%);
+    font-size: 13px;
+  }
+}
+
+/* стопка бумаги за биркой выступает только вниз: слева и справа отступы одинаковые */
+.pr-tag::before {
+  inset: 8px 0 -9px 0;
+}
+
+/* колонка с бирками сжимается вместе с экраном, а не растягивается по содержимому */
+@media (max-width: 620px) {
+  .pr-wall__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pr-tag {
+    min-width: 0;
+  }
+}
