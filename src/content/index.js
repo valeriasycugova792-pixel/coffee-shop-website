@@ -9,17 +9,19 @@ import reviewsRaw from './reviews.json';
 import galleryRaw from './gallery.json';
 import aboutRaw from './about.json';
 
-const NBSP = ' ';
-const SHORT_WORDS =
-  /(?<=^|[\s«"(—])(в|во|к|ко|с|со|у|о|об|от|до|из|за|на|по|при|про|над|под|без|для|и|а|но|или|да|не|ни|что|как|где|чтобы|если|это|мы|вы)\s+/giu;
+const NBSP = '\u00a0';
+
+// предлоги, союзы, частицы и местоимения: не остаются в конце строки, переносятся вместе со следующим словом
+export const SHORT_WORDS =
+  /(?<![\p{L}\p{N}])(в|во|к|ко|с|со|у|о|об|от|до|из|за|на|по|при|про|над|под|без|для|и|а|но|или|да|не|ни|что|как|где|чтобы|если|это|мы|вы|же|ли|бы|то|ещё|уже|так|тут|там|его|её|их|им|ей|нам|вам|мне|меня|тебя|через|между|перед|около|после|вокруг|против|тоже|также|даже|только|лишь|всё|все|вот)[ \t]+/giu;
 
 export function typo(text) {
   if (typeof text !== 'string' || /^(\/|https?:)/.test(text)) return text;
   return text
-    .replace(SHORT_WORDS, `$1${NBSP}`)
-    .replace(/\s+—/g, `${NBSP}—`)
-    .replace(/(\d)\s+(%|₸|–)/g, `$1${NBSP}$2`)
-    .replace(/–\s+(\d)/g, `–${NBSP}$1`);
+    .replace(SHORT_WORDS, (m, w) => w + NBSP)
+    .replace(/[ \t]+—/g, NBSP + '—')
+    .replace(/(\d)[ \t]+(%|₸|–)/g, '$1' + NBSP + '$2')
+    .replace(/–[ \t]+(\d)/g, '–' + NBSP + '$1');
 }
 
 function deepTypo(value) {

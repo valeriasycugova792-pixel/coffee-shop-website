@@ -2,9 +2,11 @@ import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
+import { useTypographer } from '../hooks/useTypographer.js';
 
 // Общий каркас всех страниц: шапка, содержимое страницы, подвал
 export default function Layout() {
+  useTypographer();
   return (
     <>
       <ScrollProgress />

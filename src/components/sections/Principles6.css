@@ -465,3 +465,67 @@ button.value {
     linear-gradient(118deg, rgba(255, 228, 190, 0.13) 0%, rgba(255, 228, 190, 0.04) 30%, transparent 52%, rgba(0, 0, 0, 0.3) 100%),
     radial-gradient(ellipse 120% 100% at 45% 38%, transparent 52%, rgba(0, 0, 0, 0.42) 100%);
 }
+
+/* ================= без дефисов в переносах ================= */
+.pr-overlay,
+.pr-overlay * {
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
+/* ================= «Тёплая атмосфера»: ровные отступы между блоками ================= */
+.pr-overlay--2 .pr-overlay__body {
+  margin-top: 24px;
+}
+
+.pr-overlay--2 .pr-day__chips {
+  gap: 24px;
+}
+
+.pr-overlay--2 .pr-day__copy .h3 {
+  text-wrap: balance;
+}
+
+/* ================= фото «Тёплой атмосферы»: целиком, в своих пропорциях, одной высоты ================= */
+.pr-day .pr-float {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(14px, 1.8vw, 26px);
+  margin-top: clamp(40px, 5vw, 72px);
+}
+
+/* ширина пропорциональна кадру, поэтому высота у всех одинаковая и ничего не обрезается */
+.pr-day .pr-float__item,
+.pr-day .pr-float__item:nth-child(even) {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+/* плитки одного размера, фото заполняют их полностью: без полей и без блюра, кадр подобран под главное */
+.pr-day .pr-float__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, 50% 50%);
+}
+
+.pr-day .pr-float__item:nth-child(1) { --pos: 38% 50%; }
+.pr-day .pr-float__item:nth-child(2) { --pos: 50% 68%; }
+.pr-day .pr-float__item:nth-child(3) { --pos: 50% 58%; }
+.pr-day .pr-float__item:nth-child(4) { --pos: 50% 50%; }
+
+@media (max-width: 760px) {
+  .pr-day .pr-float {
+    flex-wrap: wrap;
+  }
+
+  .pr-day .pr-float__item,
+  .pr-day .pr-float__item:nth-child(even) {
+    flex: 1 1 calc(50% - 14px);
+  }
+}

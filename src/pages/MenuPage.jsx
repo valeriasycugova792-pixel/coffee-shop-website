@@ -16,7 +16,7 @@ import './pages.css';
 */
 export default function MenuPage() {
   usePageMeta(
-    `Меню — ${settings.brand}`,
+    `Меню · ${settings.brand}`,
     `Меню кофейни ${settings.brand}: кофе, чай и матча, другие напитки и десерты. Цены в тенге.`
   );
 

@@ -43,7 +43,7 @@ export default function Header() {
     <>
       <header className={`header${scrolled || open ? ' is-scrolled' : ''}`}>
         <div className="header__bar">
-          <Link className="logo" to="/" aria-label={`${settings.brand} — на главную`}>
+          <Link className="logo" to="/" aria-label={`${settings.brand}, на главную`}>
             {settings.brand}
           </Link>
 

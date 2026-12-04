@@ -12,7 +12,7 @@ import './pages.css';
 // Страница «О нас»: история, принципы, атмосфера, галерея, приглашение в гости
 export default function AboutPage() {
   usePageMeta(
-    `О кофейне — ${settings.brand}`,
+    `О кофейне · ${settings.brand}`,
     `История кофейни ${settings.brand} на ${settings.address}: во что мы верим и какой хотим видеть каждую вашу паузу.`
   );
 

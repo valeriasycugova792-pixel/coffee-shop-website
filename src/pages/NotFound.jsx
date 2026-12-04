@@ -3,7 +3,7 @@ import { usePageMeta } from '../hooks/usePageMeta.js';
 import './pages.css';
 
 export default function NotFound() {
-  usePageMeta('Страница не найдена — MERÀ');
+  usePageMeta('Страница не найдена · MERÀ');
 
   return (
     <section className="not-found">

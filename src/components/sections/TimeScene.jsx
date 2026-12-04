@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { gallery, typo } from '../../content/index.js';
+import { typo } from '../../content/index.js';
 
 /*
   «Тёплая атмосфера»: история одного дня в кофейне. Утро, день и вечер сменяют друг друга:
@@ -18,6 +18,14 @@ const CHIPS = [
   { id: 'cup', label: 'утренний эспрессо', tone: 'amber', x: 76, y: 53 },
   { id: 'bakery', label: 'свежая выпечка', tone: 'terra', x: 62, y: 69 },
   { id: 'window', label: 'тихий старт дня', tone: 'sun', x: 36, y: 17 },
+];
+
+// фото экрана «Тёплая атмосфера»: показываются целиком, в своих пропорциях
+const PHOTOS = [
+  { src: '/images/atmo-window.jpg', alt: 'Двое гостей за столиком у окна с чашками кофе', w: 735, h: 490 },
+  { src: '/images/atmo-cups.jpg', alt: 'Два капучино с латте-артом и десерт на мраморном столе', w: 736, h: 1212 },
+  { src: '/images/atmo-waffles.jpg', alt: 'Вафли с фруктами и две чашки кофе на деревянном столе', w: 736, h: 981 },
+  { src: '/images/atmo-cafe.jpg', alt: 'Уютный зал кофейни с деревянной стойкой и меловыми досками', w: 736, h: 736 },
 ];
 
 function Scene({ hl }) {
@@ -258,14 +266,13 @@ function Scene({ hl }) {
 
 export default function TimeScene() {
   const [hl, setHl] = useState(null);
-  const photos = gallery.slice(3, 7);
 
   return (
     <div className="pr-day">
       <div className="pr-day__grid">
         <div className="pr-day__side">
           <div className="pr-day__copy">
-            <h3 className="h3">{COPY.title}</h3>
+            <h3 className="h3">{typo(COPY.title)}</h3>
             <p>{COPY.text}</p>
             <ul className="pr-day__chips">
               {CHIPS.map((c, i) => (
@@ -298,9 +305,9 @@ export default function TimeScene() {
       </div>
 
       <div className="pr-float">
-        {photos.map((g, i) => (
-          <figure className="pr-float__item" key={g.image} style={{ '--i': i }}>
-            <img src={g.image} alt={g.alt} loading="lazy" />
+        {PHOTOS.map((g, i) => (
+          <figure className="pr-float__item" key={g.src} style={{ '--i': i }}>
+            <img src={g.src} alt={g.alt} width={g.w} height={g.h} loading="lazy" />
           </figure>
         ))}
       </div>

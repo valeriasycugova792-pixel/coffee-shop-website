@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/admin", "destination": "/admin/index.html" },
-    { "source": "/((?!api/|admin/).*)", "destination": "/index.html" }
+    { "source": "/admin-legacy", "destination": "/admin-legacy/index.html" },
+    { "source": "/((?!api/|admin-legacy/).*)", "destination": "/index.html" }
   ]
 }

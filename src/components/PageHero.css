@@ -225,3 +225,13 @@
 .page-hero--coffee + .about {
   padding-top: clamp(96px, 11vw, 168px);
 }
+
+/* «История MERÀ»: просто чёрный фон, размер и отступы прежние */
+.page-hero.page-hero--coffee {
+  background: var(--bg);
+  box-shadow: none;
+}
+
+.page-hero--coffee::after {
+  display: none;
+}

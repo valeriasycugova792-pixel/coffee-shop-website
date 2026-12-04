@@ -9,7 +9,7 @@ import { Bean, Grind, Brew, Serve } from './PrinciplesArt.jsx';
 
 const STEPS = [
   { Icon: Bean, title: 'Зерно', text: 'Мы внимательно выбираем зёрна', tone: 'cream' },
-  { Icon: Grind, title: 'Помол', text: 'Свежий помол — первый шаг к чистому вкусу', tone: 'caramel' },
+  { Icon: Grind, title: 'Помол', text: 'Свежий помол, первый шаг к чистому вкусу', tone: 'caramel' },
   { Icon: Brew, title: 'Приготовление', text: 'Следим за каждым этапом приготовления', tone: 'mocha' },
   { Icon: Serve, title: 'Подача', text: 'Подаём так, чтобы кофе хотелось пить не торопясь', tone: 'espresso' },
 ];
