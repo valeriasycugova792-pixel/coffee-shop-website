@@ -1,0 +1,467 @@
+/* Шестая очередь правок: реалистичный кофе в карточках, читаемость и тени на экране «Честный вкус» */
+
+/* ================= кофе в карточке: медленнее и без «пыли» ================= */
+.value__coffee {
+  transition: transform 2.4s cubic-bezier(0.25, 0.8, 0.3, 1.04);
+}
+
+/* чистая гладкая поверхность: тёмный эспрессо, карамельные разводы крема и мягкий блик */
+.vc-body {
+  top: 0;
+  animation: vcLiquid 16s ease-in-out infinite alternate;
+  background-size: 170% 170%, 150% 150%, 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  background-position: 20% 20%, 80% 70%, 0 0, 0 0, 0 0;
+  background-image:
+    radial-gradient(ellipse 38% 28% at 30% 30%, rgba(204, 132, 70, 0.55), transparent 70%),
+    radial-gradient(ellipse 34% 26% at 72% 62%, rgba(170, 96, 46, 0.45), transparent 70%),
+    linear-gradient(115deg, rgba(255, 236, 205, 0.14) 0%, rgba(255, 236, 205, 0) 34%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(10, 4, 0, 0.55)),
+    linear-gradient(180deg, #4d2812, #2f170a 55%, #1d0e05);
+}
+
+@keyframes vcLiquid {
+  to {
+    background-position: 62% 46%, 36% 28%, 0 0, 0 0, 0 0;
+  }
+}
+
+.vc-body::after {
+  content: none;
+}
+
+/* кромка пены остаётся тонкой */
+.value__coffee::before {
+  height: 8px;
+  background: linear-gradient(180deg, #e8bd86, #a06a3a 65%, rgba(160, 106, 58, 0));
+}
+
+.vc-stream {
+  background: linear-gradient(90deg, #5a3118, #2a140a 55%, #5a3118);
+}
+
+button.value:hover .vc-stream {
+  animation-duration: 1.6s;
+}
+
+.vc-bub {
+  opacity: 0.8;
+}
+
+/* ================= «Честный вкус»: фон без чашки, чтобы текст не терялся ================= */
+.pr-overlay--1 .pr-overlay__bg::before {
+  background:
+    var(--pat-dark) 0 0 / 320px,
+    radial-gradient(ellipse 90% 70% at 20% 10%, #5e3822 0%, #3d2213 55%, #26140a 100%);
+}
+
+.pr-overlay--1 .pr-overlay__bg::after {
+  background:
+    radial-gradient(ellipse 70% 55% at 12% 0%, rgba(255, 224, 180, 0.22), transparent 62%),
+    radial-gradient(ellipse 80% 60% at 100% 100%, rgba(10, 4, 0, 0.45), transparent 66%);
+}
+
+/* ================= стакан и карточка напитка: цвет виден на тёмном фоне ================= */
+.pr-flavor__panel {
+  background: linear-gradient(135deg, rgba(88, 54, 32, 0.9), rgba(52, 30, 16, 0.85));
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.28),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.3),
+    16px 28px 46px -18px rgba(8, 3, 0, 0.8);
+}
+
+/* светлая «подложка» за стаканом: эспрессо и тёмный кофе читаются */
+.pr-flavor__stage::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 92%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, rgba(255, 240, 214, 0.34), rgba(255, 240, 214, 0.1) 60%, transparent 72%);
+  transform: translate(-50%, -52%);
+  box-shadow: inset 6px 10px 24px rgba(255, 255, 255, 0.08);
+}
+
+.pr-flavor__halo {
+  opacity: 0.75;
+}
+
+.pr-glass {
+  filter: drop-shadow(10px 16px 14px rgba(8, 3, 0, 0.55));
+}
+
+.pr-flavor__tab {
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.2), 8px 14px 20px -10px rgba(8, 3, 0, 0.75);
+}
+
+.pr-flavor__tab.is-on {
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.5), 12px 20px 28px -12px rgba(8, 3, 0, 0.85);
+}
+
+.pr-flavor__cta {
+  box-shadow: inset 1px 1px 0 #fff, 8px 14px 22px -8px rgba(8, 3, 0, 0.75);
+}
+
+/* ================= шаги: тени глубже и естественнее ================= */
+.pr-step__tile {
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.5),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.25),
+    inset 0 0 70px rgba(40, 20, 8, 0.16),
+    3px 5px 6px rgba(8, 3, 0, 0.35),
+    16px 26px 36px -10px rgba(8, 3, 0, 0.65);
+}
+
+.pr-step h4,
+.pr-step p {
+  text-shadow: 0 1px 6px rgba(20, 8, 2, 0.4);
+}
+
+.pr-step p {
+  color: rgba(255, 246, 232, 0.95);
+}
+
+/* ================= «Тёплая атмосфера»: контрастный фон мокко, светлая сцена выделяется ================= */
+.pr-overlay--2 {
+  color: #fbf3e6;
+  background: #6c4429;
+}
+
+.pr-overlay--2 .pr-overlay__bg::before {
+  background:
+    var(--pat-dark) 0 0 / 320px,
+    radial-gradient(ellipse 90% 70% at 18% 6%, #8d5d3b 0%, #6a4228 52%, #47291a 100%);
+  opacity: 1;
+}
+
+.pr-overlay--2 .pr-overlay__bg::after {
+  background:
+    radial-gradient(ellipse 70% 55% at 10% 0%, rgba(255, 226, 180, 0.22), transparent 62%),
+    radial-gradient(ellipse 80% 60% at 100% 100%, rgba(10, 4, 0, 0.5), transparent 66%);
+}
+
+.pr-overlay--2 .pr-overlay__count,
+.pr-overlay--2 .pr-overlay__title,
+.pr-overlay--2 .pr-overlay__lead,
+.pr-overlay--2 .pr-day__copy .h3,
+.pr-overlay--2 .pr-day__copy p,
+.pr-overlay--2 .pr-overlay__next {
+  color: #fbf3e6;
+}
+
+.pr-overlay--2 .pr-overlay__count {
+  opacity: 0.85;
+}
+
+.pr-overlay--2 .pr-overlay__close {
+  border-color: rgba(246, 241, 230, 0.5);
+}
+
+.pr-overlay--2 .pr-overlay__close span {
+  background: #f6f1e6;
+}
+
+.pr-overlay--2 .pr-overlay__foot {
+  border-top-color: rgba(246, 241, 230, 0.25);
+}
+
+/* подписи: тёмные стеклянные плашки со светлой кромкой, при наведении яркие */
+.pr-overlay--2 .pr-chip {
+  border-color: rgba(255, 232, 196, 0.55);
+  background: rgba(28, 12, 4, 0.55);
+  color: #fff6e6;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.22), 8px 14px 20px -10px rgba(8, 3, 0, 0.8);
+}
+
+.pr-overlay--2 .pr-chip:hover,
+.pr-overlay--2 .pr-chip.is-on {
+  color: #25110a;
+}
+
+/* сцена в светлой рамке на тёмном фоне */
+.pr-overlay--2 .pr-day__stage {
+  box-shadow:
+    0 0 0 4px rgba(255, 236, 208, 0.75),
+    16px 28px 48px -12px rgba(8, 3, 0, 0.85);
+}
+
+.pr-overlay--2 .pr-float__item {
+  box-shadow: 0 0 0 3px rgba(255, 236, 208, 0.6), 12px 20px 30px -10px rgba(8, 3, 0, 0.8);
+}
+
+/* ================= «Люди прежде всего»: фон в стиле сайта, ровные бирки без зернистости ================= */
+.pr-overlay--3 {
+  background: var(--bg);
+}
+
+.pr-overlay--3 .pr-overlay__bg::before {
+  background:
+    radial-gradient(ellipse 65% 85% at 0% 0%, rgba(182, 154, 121, 0.17), transparent 68%),
+    radial-gradient(ellipse 55% 75% at 100% 100%, rgba(121, 83, 61, 0.15), transparent 68%),
+    var(--bg);
+  opacity: 1;
+}
+
+.pr-overlay--3 .pr-overlay__bg::after {
+  background: none;
+}
+
+/* бирки ровные */
+.pr-tag {
+  transform: none;
+}
+
+.pr-tag::before {
+  transform: none;
+}
+
+.pr-tag__body {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 42%, rgba(60, 28, 8, 0.14) 100%),
+    var(--paper);
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.4),
+    inset -2px -2px 0 rgba(60, 28, 8, 0.12);
+}
+
+.pr-tag__body::before {
+  transform: none;
+}
+
+.pr-tag__beans i {
+  transform: none;
+}
+
+.pr-tag__beans i::after {
+  transform: none;
+}
+
+.pr-tag__foot {
+  border-top-style: dotted;
+}
+
+/* естественные тени: свет сверху слева, тень падает вправо и вниз, плотная у края и мягкая дальше */
+.pr-tag {
+  filter: drop-shadow(3px 4px 3px rgba(5, 2, 0, 0.5)) drop-shadow(16px 26px 18px rgba(5, 2, 0, 0.5));
+}
+
+.pr-wall__rail {
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.35), 3px 4px 3px rgba(5, 2, 0, 0.5), 12px 18px 16px -4px rgba(5, 2, 0, 0.6);
+}
+
+/* ================= карточки: больше кофе, мягкие блики, кофейная фактура ================= */
+.vc-body {
+  background-image:
+    radial-gradient(ellipse 70% 52% at 30% 30%, rgba(196, 128, 68, 0.3), transparent 78%),
+    radial-gradient(ellipse 64% 48% at 72% 62%, rgba(160, 92, 44, 0.26), transparent 78%),
+    linear-gradient(115deg, rgba(255, 236, 205, 0.08) 0%, rgba(255, 236, 205, 0) 40%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(10, 4, 0, 0.55)),
+    linear-gradient(180deg, #4d2812, #2f170a 55%, #1d0e05);
+  filter: blur(0.4px);
+}
+
+.vc-stream--2 {
+  left: calc(var(--ex, 50%) - 78px);
+  width: 9px;
+}
+
+.vc-stream--3 {
+  left: calc(var(--ex, 50%) + 84px);
+  width: 8px;
+}
+
+button.value:hover .vc-stream--2 {
+  animation-delay: 0.18s;
+}
+
+button.value:hover .vc-stream--3 {
+  animation-delay: 0.32s;
+}
+
+/* капли стекают по залитой плашке */
+.vc-drip {
+  position: absolute;
+  top: -20px;
+  left: calc(6% + var(--i) * 12%);
+  width: 8px;
+  height: 14px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 220, 170, 0.5), #6b3a1c 55%, #2a140a);
+  opacity: 0;
+  z-index: 1;
+}
+
+button.value:hover .vc-drip {
+  animation: vcDrip calc(2.4s + var(--i) * 0.3s) ease-in infinite;
+  animation-delay: calc(1.2s + var(--i) * 0.45s);
+}
+
+@keyframes vcDrip {
+  0% { transform: translateY(0) scale(0.6, 0.8); opacity: 0; }
+  12% { opacity: 0.9; }
+  100% { transform: translateY(360px) scale(1, 1.4); opacity: 0; }
+}
+
+/* фактура кофе на самих карточках: тонкий узор из зёрен и мягкая «кофейная» глубина */
+button.value {
+  background-image:
+    var(--pat-dark),
+    radial-gradient(ellipse 80% 60% at 18% 0%, rgba(255, 220, 170, 0.1), transparent 70%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, 0.18) 100%);
+  background-size: 190px, auto, auto;
+  background-repeat: repeat, no-repeat, no-repeat;
+}
+
+/* ================= свет и тень на фонах: окно сверху слева, затемнение по краям ================= */
+.pr-overlay--1 .pr-overlay__bg::after,
+.pr-overlay--2 .pr-overlay__bg::after {
+  background:
+    linear-gradient(118deg, rgba(255, 228, 190, 0.13) 0%, rgba(255, 228, 190, 0.04) 30%, transparent 52%, rgba(0, 0, 0, 0.3) 100%),
+    radial-gradient(ellipse 120% 100% at 45% 38%, transparent 52%, rgba(0, 0, 0, 0.42) 100%);
+}
+
+/* ================= стакан: мягкое свечение вместо жёсткого круга ================= */
+.pr-flavor__stage::before {
+  width: 110%;
+  background: radial-gradient(circle at 40% 36%, rgba(255, 238, 210, 0.3), rgba(255, 238, 210, 0.08) 55%, transparent 74%);
+  box-shadow: none;
+  filter: blur(34px);
+}
+
+.pr-flavor__halo {
+  filter: blur(30px);
+  opacity: 0.8;
+}
+
+/* ================= подписи на «Тёплой атмосфере»: при наведении и нажатии яркие, текст всегда виден ================= */
+.pr-overlay--2 .pr-chip {
+  position: relative;
+  padding-right: 56px;
+}
+
+/* индикатор справа: пустой кружок, при выборе загорается цветом подписи */
+.pr-overlay--2 .pr-chip::after {
+  content: '';
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 232, 196, 0.6);
+  transition: background 0.4s, box-shadow 0.4s, border-color 0.4s;
+}
+
+.pr-overlay--2 .pr-chip--amber:hover,
+.pr-overlay--2 .pr-chip--amber.is-on {
+  background: linear-gradient(120deg, #ffd08c, #f0a24a);
+  color: #25110a;
+  box-shadow: 0 0 0 4px rgba(255, 208, 140, 0.28), 0 0 26px rgba(255, 190, 100, 0.7), 8px 14px 20px -10px rgba(8, 3, 0, 0.8);
+}
+
+.pr-overlay--2 .pr-chip--terra:hover,
+.pr-overlay--2 .pr-chip--terra.is-on {
+  background: linear-gradient(120deg, #ffb496, #e3714f);
+  color: #25110a;
+  box-shadow: 0 0 0 4px rgba(255, 180, 150, 0.28), 0 0 26px rgba(255, 140, 100, 0.7), 8px 14px 20px -10px rgba(8, 3, 0, 0.8);
+}
+
+.pr-overlay--2 .pr-chip--sun:hover,
+.pr-overlay--2 .pr-chip--sun.is-on {
+  background: linear-gradient(120deg, #fff0b0, #f6cd70);
+  color: #25110a;
+  box-shadow: 0 0 0 4px rgba(255, 240, 176, 0.3), 0 0 26px rgba(255, 224, 130, 0.7), 8px 14px 20px -10px rgba(8, 3, 0, 0.8);
+}
+
+.pr-overlay--2 .pr-chip:hover::after,
+.pr-overlay--2 .pr-chip.is-on::after {
+  border-color: #25110a;
+  background: #25110a;
+  box-shadow: 0 0 0 3px rgba(37, 17, 10, 0.2);
+}
+
+.pr-overlay--2 .pr-chip:hover::before,
+.pr-overlay--2 .pr-chip.is-on::before {
+  color: #25110a;
+  opacity: 1;
+}
+
+/* выбранный предмет на сцене: яркая подпись-«выноска» с цветом подписи */
+.pr-day__stage {
+  position: relative;
+}
+
+.ts-callout {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px 9px 12px;
+  border-radius: 999px;
+  background: rgba(28, 12, 4, 0.9);
+  color: #fff6e6;
+  font: 600 14px/1 var(--sans);
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px rgba(255, 236, 208, 0.7), 8px 14px 20px -8px rgba(8, 3, 0, 0.85);
+  pointer-events: none;
+  animation: calloutIn 0.5s var(--ease) both;
+}
+
+.ts-callout i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffd08c;
+  box-shadow: 0 0 12px #ffb45a;
+}
+
+.ts-callout--terra i { background: #ffb496; box-shadow: 0 0 12px #ff7e58; }
+.ts-callout--sun i { background: #fff0b0; box-shadow: 0 0 12px #ffd95c; }
+
+@keyframes calloutIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -30%) scale(0.85);
+  }
+}
+
+/* цвет на самой картинке меняется заметнее: тёплое свечение предмета и затемнение остального */
+.ts--hl-cup .ts__hlcup {
+  filter: drop-shadow(0 0 18px rgba(255, 196, 110, 1)) saturate(1.3) brightness(1.08);
+}
+
+.ts--hl-bakery .ts__hlbakery {
+  filter: drop-shadow(0 0 18px rgba(255, 140, 100, 1)) saturate(1.4) brightness(1.1);
+}
+
+.ts--hl-window .ts__sky--m {
+  filter: brightness(1.25) saturate(1.5);
+}
+
+.ts.is-hl .ts__wall--m {
+  filter: brightness(0.9);
+  transition: filter 0.6s;
+}
+
+/* ================= «Люди прежде всего»: тот же кофейный фон, что на первом и втором экранах ================= */
+.pr-overlay--3 {
+  background: #3d2314;
+}
+
+.pr-overlay--3 .pr-overlay__bg::before {
+  background:
+    var(--pat-dark) 0 0 / 320px,
+    radial-gradient(ellipse 90% 70% at 20% 10%, #5e3822 0%, #3d2213 55%, #26140a 100%);
+  opacity: 1;
+}
+
+.pr-overlay--3 .pr-overlay__bg::after {
+  background:
+    linear-gradient(118deg, rgba(255, 228, 190, 0.13) 0%, rgba(255, 228, 190, 0.04) 30%, transparent 52%, rgba(0, 0, 0, 0.3) 100%),
+    radial-gradient(ellipse 120% 100% at 45% 38%, transparent 52%, rgba(0, 0, 0, 0.42) 100%);
+}

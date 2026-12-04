@@ -451,3 +451,68 @@ h3 {
 html {
   overflow-x: clip;
 }
+
+/* один и тот же бежевый фон («как у Наших фаворитов») у всех светлых экранов: меню, фавориты, повод остаться,
+   моменты и отзывы — без бликов по углам, поэтому на стыках нет заметных переходов */
+body .surface-oat,
+body .light,
+body .light2,
+body .benefits,
+body .gallery,
+body .reviews {
+  background: var(--c-oat);
+}
+
+/* компьютер: у каждого блока экрана одинаковый вертикальный отступ 120px */
+@media (min-width: 901px) {
+  :root {
+    --sec: 120px;
+  }
+
+  .page-hero--coffee + .about {
+    padding-top: 120px;
+  }
+
+  .cta-band.section {
+    padding-block: 120px;
+  }
+
+  .gallery:has(+ .cta-band) {
+    padding-bottom: 120px;
+  }
+
+  .values-section.section,
+  .benefits {
+    padding-block: 120px;
+  }
+}
+
+/* отступ над историей с фото: сильнее, чем общее правило для следующих за шапкой блоков */
+@media (min-width: 901px) {
+  .page-hero.page-hero--coffee + .about {
+    padding-top: 120px;
+  }
+}
+
+@media (max-width: 900px) {
+  .page-hero.page-hero--coffee + .about {
+    padding-top: 72px;
+  }
+}
+
+/* отступы 120px на компьютере: специфичность выше, чем у правил отдельных блоков */
+@media (min-width: 901px) {
+  body .cta-band.section,
+  body .benefits,
+  body .section {
+    padding-block: 120px;
+  }
+
+  body .favorites.section {
+    padding-bottom: 72px;
+  }
+
+  body .reviews {
+    padding-bottom: 120px;
+  }
+}

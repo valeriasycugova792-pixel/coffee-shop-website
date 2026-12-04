@@ -1,0 +1,836 @@
+/* Правки раскрытых экранов принципов (третья очередь). Файл создаёт gen_css3.mjs: текстуры кофе собираются из шума. */
+
+:root {
+  --tex-roast: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221600%22%20height%3D%221000%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22d%22%20x%3D%22-20%25%22%20y%3D%22-20%25%22%20width%3D%22140%25%22%20height%3D%22140%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.0065%200.009%22%20numOctaves%3D%223%22%20seed%3D%2211%22%20result%3D%22n%22%2F%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22n%22%20scale%3D%22170%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22%2F%3E%3C%2Ffilter%3E%3CradialGradient%20id%3D%22r1%22%20cx%3D%2230%25%22%20cy%3D%2238%25%22%20r%3D%220.13%22%20spreadMethod%3D%22repeat%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236b4128%22%2F%3E%3Cstop%20offset%3D%220.5%22%20stop-color%3D%22%233d2213%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%236b4128%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22r2%22%20cx%3D%2278%25%22%20cy%3D%2266%25%22%20r%3D%220.1%22%20spreadMethod%3D%22repeat%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238a5a36%22%2F%3E%3Cstop%20offset%3D%220.5%22%20stop-color%3D%22%233d2213%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238a5a36%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%233d2213%22%2F%3E%3Cg%20filter%3D%22url(%23d)%22%3E%3Crect%20x%3D%22-200%22%20y%3D%22-200%22%20width%3D%222000%22%20height%3D%221400%22%20fill%3D%22url(%23r1)%22%2F%3E%3Crect%20x%3D%22-200%22%20y%3D%22-200%22%20width%3D%222000%22%20height%3D%221400%22%20fill%3D%22url(%23r2)%22%20opacity%3D%220.55%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --tex-latte: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221600%22%20height%3D%221000%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22d%22%20x%3D%22-20%25%22%20y%3D%22-20%25%22%20width%3D%22140%25%22%20height%3D%22140%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.0065%200.009%22%20numOctaves%3D%223%22%20seed%3D%2229%22%20result%3D%22n%22%2F%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22n%22%20scale%3D%22170%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22%2F%3E%3C%2Ffilter%3E%3CradialGradient%20id%3D%22r1%22%20cx%3D%2230%25%22%20cy%3D%2238%25%22%20r%3D%220.13%22%20spreadMethod%3D%22repeat%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23e2c39b%22%2F%3E%3Cstop%20offset%3D%220.5%22%20stop-color%3D%22%23b98a5c%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e2c39b%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22r2%22%20cx%3D%2278%25%22%20cy%3D%2266%25%22%20r%3D%220.1%22%20spreadMethod%3D%22repeat%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f1dcbd%22%2F%3E%3Cstop%20offset%3D%220.5%22%20stop-color%3D%22%23b98a5c%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1dcbd%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23b98a5c%22%2F%3E%3Cg%20filter%3D%22url(%23d)%22%3E%3Crect%20x%3D%22-200%22%20y%3D%22-200%22%20width%3D%222000%22%20height%3D%221400%22%20fill%3D%22url(%23r1)%22%2F%3E%3Crect%20x%3D%22-200%22%20y%3D%22-200%22%20width%3D%222000%22%20height%3D%221400%22%20fill%3D%22url(%23r2)%22%20opacity%3D%220.55%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --tex-dark: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221600%22%20height%3D%221000%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22d%22%20x%3D%22-20%25%22%20y%3D%22-20%25%22%20width%3D%22140%25%22%20height%3D%22140%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.0065%200.009%22%20numOctaves%3D%223%22%20seed%3D%225%22%20result%3D%22n%22%2F%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22n%22%20scale%3D%22170%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22%2F%3E%3C%2Ffilter%3E%3CradialGradient%20id%3D%22r1%22%20cx%3D%2230%25%22%20cy%3D%2238%25%22%20r%3D%220.13%22%20spreadMethod%3D%22repeat%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235a3520%22%2F%3E%3Cstop%20offset%3D%220.5%22%20stop-color%3D%22%232a170c%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%235a3520%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22r2%22%20cx%3D%2278%25%22%20cy%3D%2266%25%22%20r%3D%220.1%22%20spreadMethod%3D%22repeat%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23744a2c%22%2F%3E%3Cstop%20offset%3D%220.5%22%20stop-color%3D%22%232a170c%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23744a2c%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%232a170c%22%2F%3E%3Cg%20filter%3D%22url(%23d)%22%3E%3Crect%20x%3D%22-200%22%20y%3D%22-200%22%20width%3D%222000%22%20height%3D%221400%22%20fill%3D%22url(%23r1)%22%2F%3E%3Crect%20x%3D%22-200%22%20y%3D%22-200%22%20width%3D%222000%22%20height%3D%221400%22%20fill%3D%22url(%23r2)%22%20opacity%3D%220.55%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --tex-speck: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22500%22%20height%3D%22500%22%3E%3Cfilter%20id%3D%22s%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.55%22%20numOctaves%3D%222%22%20seed%3D%225%22%2F%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%220%200%200%200%201%20%200%200%200%200%200.88%20%200%200%200%200%200.7%20%200%200%200%209%20-6.4%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23s)%22%20opacity%3D%220.5%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* ================= цифры как на всём сайте: ровные, курсивом с засечками ================= */
+.pr-flavor__tab b,
+.pr-flavor__no b,
+.pr-step__n,
+.pr-stack__count b,
+.value__num {
+  font-variant-numeric: lining-nums;
+}
+
+/* ================= карточка на странице: кофе заливает всю плашку ================= */
+button.value::before,
+button.value::after {
+  display: none;
+}
+
+.value__coffee {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  transform: translateY(104%);
+  transition: transform 1.25s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+button.value:hover .value__coffee,
+button.value:focus-visible .value__coffee {
+  transform: translateY(0);
+}
+
+.vc-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40px;
+  bottom: 0;
+  background:
+    var(--tex-speck) center / 260px,
+    linear-gradient(180deg, rgba(255, 220, 170, 0.12), rgba(0, 0, 0, 0.3)),
+    var(--tex-roast) center / cover;
+}
+
+.vc-wave {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  height: 52px;
+}
+
+.vc-wave--back {
+  top: 6px;
+  fill: #a8703f;
+  opacity: 0.75;
+  animation: vcSlide 6s linear infinite reverse;
+}
+
+.vc-wave--front {
+  top: 16px;
+  fill: #5c3720;
+  animation: vcSlide 4.2s linear infinite;
+}
+
+@keyframes vcSlide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* светлая кромка крема по поверхности */
+.vc-foam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 22px;
+  height: 22px;
+  background: linear-gradient(180deg, rgba(240, 205, 150, 0.7), rgba(240, 205, 150, 0));
+  filter: blur(4px);
+}
+
+.vc-bub {
+  position: absolute;
+  bottom: -14px;
+  left: calc(8% + var(--i) * 13%);
+  width: calc(5px + var(--i) % 3 * 4px);
+  height: calc(5px + var(--i) % 3 * 4px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, rgba(255, 244, 224, 0.85), rgba(255, 244, 224, 0.15));
+  animation: vcRise calc(3.2s + var(--i) * 0.4s) ease-in infinite;
+  animation-delay: calc(var(--i) * -0.7s);
+}
+
+@keyframes vcRise {
+  to {
+    transform: translateY(-300px);
+    opacity: 0;
+  }
+}
+
+/* содержимое карточки лежит поверх кофе */
+button.value > *:not(.value__coffee):not(.value__splash) {
+  position: relative;
+  z-index: 2;
+}
+
+.sp-ring {
+  display: none;
+}
+
+/* «Заглянуть внутрь»: заметная светлая кнопка */
+.value__more {
+  align-self: flex-start;
+  margin-top: 26px;
+  padding: 11px 12px 11px 20px;
+  border-radius: 999px;
+  background: #f6e6cb;
+  color: #3a2013;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: inset 1px 1px 0 #fff, 4px 8px 14px -6px rgba(20, 8, 2, 0.6);
+  transition: background 0.4s var(--ease), transform 0.5s var(--ease);
+}
+
+.value__more i {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #3a2013;
+  color: #f6e6cb;
+  font-size: 14px;
+}
+
+button.value:hover .value__more {
+  background: #fff3df;
+  transform: translateX(4px);
+}
+
+/* ================= фоны экранов: статичная текстура кофе без вращений и дрейфа ================= */
+.pr-molecule,
+.pr-beans {
+  display: none;
+}
+
+.pr-overlay--1 { background: #4a2a16; }
+.pr-overlay--2 { background: #8d5e3e; }
+.pr-overlay--3 { background: #3d2314; }
+
+.pr-overlay__bg::before {
+  animation: none;
+  inset: 0;
+  mix-blend-mode: normal;
+  opacity: 1;
+  background: var(--tex-speck) center / 340px, var(--tex-roast) center / cover;
+  opacity: 0.9;
+}
+
+.pr-overlay--1 .pr-overlay__bg::before {
+  background: var(--tex-speck) center / 340px, var(--tex-roast) center / cover;
+}
+
+/* молочный кофе: светлый, тёплый, располагает */
+.pr-overlay--2 .pr-overlay__bg::before {
+  background: var(--tex-speck) center / 340px, var(--tex-latte) center / cover;
+  opacity: 0.85;
+}
+
+.pr-overlay--3 .pr-overlay__bg::before {
+  background: var(--tex-speck) center / 340px, var(--tex-dark) center / cover;
+  opacity: 0.8;
+}
+
+.pr-overlay__bg::after {
+  background:
+    radial-gradient(ellipse 70% 55% at 12% 0%, rgba(255, 224, 180, 0.28), transparent 62%),
+    radial-gradient(ellipse 80% 70% at 100% 100%, rgba(30, 12, 4, 0.5), transparent 64%);
+}
+
+.pr-overlay--2 .pr-overlay__bg::after {
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 0%, rgba(255, 238, 206, 0.35), transparent 64%),
+    radial-gradient(ellipse 70% 60% at 100% 100%, rgba(60, 28, 10, 0.5), transparent 66%);
+}
+
+/* круги на воде: как от капли, упавшей в чашку; только на первом экране */
+.pr-ripple {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 2px solid rgba(255, 232, 196, 0.5);
+  border-radius: 50%;
+  opacity: 0;
+  animation: ripple 10s ease-out infinite;
+  animation-delay: calc(var(--k, 0) * -3.3s);
+}
+
+.pr-overlay--2 .pr-ripple,
+.pr-overlay--3 .pr-ripple {
+  display: none;
+}
+
+@keyframes ripple {
+  0% { transform: scale(0.4); opacity: 0.7; }
+  70% { opacity: 0.12; }
+  100% { transform: scale(30); opacity: 0; border-width: 0.5px; }
+}
+
+/* ================= вкусы кофе: карточка напитка ================= */
+.pr-flavor {
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.6fr);
+}
+
+.pr-flavor__panel {
+  grid-template-columns: minmax(200px, 0.8fr) minmax(0, 1.05fr);
+  padding: clamp(28px, 3.4vw, 48px);
+  border-radius: 30px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.pr-flavor__stage {
+  position: relative;
+  min-height: 300px;
+}
+
+.pr-flavor__halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 82%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow, #c9884a), transparent 68%);
+  opacity: 0.55;
+  transform: translate(-50%, -52%);
+  filter: blur(6px);
+  animation: haloIn 0.9s var(--ease) both;
+}
+
+@keyframes haloIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -52%) scale(0.5);
+  }
+}
+
+.pr-glass {
+  position: relative;
+  width: min(100%, 250px);
+}
+
+.pr-glass__bub {
+  animation: bubIn 0.6s var(--ease) var(--d, 1s) both;
+}
+
+@keyframes bubIn {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+.pr-flavor__no {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e6c9a2;
+}
+
+.pr-flavor__no b {
+  font: italic 500 20px/1 var(--serif);
+  letter-spacing: 0;
+  color: #fbf3e6;
+}
+
+.pr-flavor__meters {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.pr-meter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 320px;
+  font-size: 14px;
+  color: rgba(246, 241, 230, 0.9);
+}
+
+.pr-meter__dots {
+  display: flex;
+  gap: 7px;
+}
+
+.pr-meter__dots i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255, 244, 228, 0.16);
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.pr-meter__dots i.is-on {
+  background: radial-gradient(circle at 35% 30%, #f2c58f, #b9773f 70%);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.45), 2px 3px 5px rgba(20, 8, 2, 0.5);
+  animation: dotIn 0.5s var(--ease) calc(0.3s + var(--i) * 0.07s) both;
+}
+
+@keyframes dotIn {
+  from {
+    transform: scale(0);
+  }
+}
+
+/* пометки: аккуратный список со значками, без «кнопок» */
+.pr-flavor__marks {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0 0;
+  padding: 18px 0 0;
+  list-style: none;
+  border-top: 1px solid rgba(255, 236, 208, 0.2);
+}
+
+.pr-flavor__marks li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: rgba(246, 241, 230, 0.92);
+}
+
+.pr-flavor__marks svg {
+  flex: none;
+  box-sizing: content-box;
+  padding: 7px;
+  border-radius: 50%;
+  background: rgba(255, 244, 228, 0.14);
+  color: #f1d9b8;
+}
+
+.pr-flavor__marks .is-warn svg {
+  background: rgba(240, 160, 126, 0.25);
+  color: #ffc7a8;
+}
+
+/* цена и ссылка: единая нижняя строка карточки */
+.pr-flavor__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 236, 208, 0.2);
+}
+
+.pr-flavor__price {
+  margin: 0;
+  font: 500 clamp(30px, 3vw, 40px) / 1 var(--serif);
+  font-variant-numeric: lining-nums;
+  color: #fbf3e6;
+}
+
+.pr-flavor__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px 11px 20px;
+  border-radius: 999px;
+  background: #f6e6cb;
+  color: #3a2013;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: inset 1px 1px 0 #fff, 4px 8px 14px -6px rgba(20, 8, 2, 0.6);
+  transition: transform 0.5s var(--ease), background 0.4s;
+}
+
+.pr-flavor__link:hover {
+  transform: translateX(4px);
+  background: #fff3df;
+}
+
+.pr-flavor__link i {
+  font-style: normal;
+}
+
+/* ================= «Тёплая атмосфера»: ровная композиция ================= */
+.pr-overlay__head {
+  margin-top: clamp(20px, 3.6vw, 52px);
+}
+
+.pr-overlay__body {
+  margin-top: clamp(28px, 4vw, 56px);
+}
+
+.pr-day__grid {
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+  align-items: start;
+  gap: clamp(28px, 4vw, 72px);
+}
+
+.pr-day__side {
+  display: grid;
+  align-content: start;
+}
+
+.pr-day__copy {
+  margin-top: 0;
+}
+
+.pr-day__copy .h3 {
+  margin-bottom: 14px;
+  font-size: clamp(28px, 2.8vw, 40px);
+  line-height: 1.12;
+}
+
+.pr-day__chips {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.pr-chip {
+  display: block;
+  width: 100%;
+  padding: 15px 22px;
+  text-align: left;
+  font-size: 15px;
+}
+
+.pr-day__chips li:nth-child(1) .pr-chip::before { content: '01'; }
+.pr-day__chips li:nth-child(2) .pr-chip::before { content: '02'; }
+.pr-day__chips li:nth-child(3) .pr-chip::before { content: '03'; }
+
+.pr-chip::before {
+  margin-right: 14px;
+  font: italic 500 18px/1 var(--serif);
+  font-variant-numeric: lining-nums;
+  opacity: 0.8;
+}
+
+.pr-float {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 26px);
+  margin-top: clamp(40px, 5vw, 72px);
+  align-items: stretch;
+}
+
+.pr-float__item,
+.pr-float__item:nth-child(even) {
+  margin-top: 0;
+  aspect-ratio: 4 / 5;
+  animation: prBodyIn 0.9s var(--ease) calc(0.5s + var(--i) * 0.1s) both;
+}
+
+/* ================= «Люди прежде всего»: бирки на кофейных пакетах, подвешенные на рейку ================= */
+.pr-wall {
+  display: grid;
+  gap: clamp(56px, 6vw, 96px);
+}
+
+.pr-wall__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.6vw, 40px);
+  padding-top: 60px;
+}
+
+/* деревянная рейка */
+.pr-wall__rail {
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  top: 0;
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #b78552, #7a4a2a 60%, #5a3118);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.35), 8px 12px 16px -6px rgba(10, 3, 0, 0.7);
+}
+
+.pr-tag {
+  position: relative;
+  transform-origin: 50% -46px;
+  transform: rotate(var(--rot, 0deg));
+  transition: transform 0.6s var(--ease);
+  filter: drop-shadow(10px 16px 12px rgba(10, 3, 0, 0.5));
+  animation: prBodyIn 0.8s var(--ease) calc(0.4s + var(--i) * 0.12s) both;
+}
+
+.pr-tag:hover {
+  animation: tagSwing 1.8s ease-in-out;
+}
+
+@keyframes tagSwing {
+  0% { transform: rotate(var(--rot, 0deg)); }
+  18% { transform: rotate(calc(var(--rot, 0deg) + 5deg)); }
+  40% { transform: rotate(calc(var(--rot, 0deg) - 4deg)); }
+  62% { transform: rotate(calc(var(--rot, 0deg) + 2.4deg)); }
+  82% { transform: rotate(calc(var(--rot, 0deg) - 1deg)); }
+  100% { transform: rotate(var(--rot, 0deg)); }
+}
+
+/* бечёвка от рейки к отверстию */
+.pr-tag__twine {
+  position: absolute;
+  left: 50%;
+  top: -46px;
+  width: 2px;
+  height: 60px;
+  margin-left: -1px;
+  background: repeating-linear-gradient(180deg, #d9b88a 0 3px, #a8814f 3px 6px);
+  border-radius: 2px;
+}
+
+.pr-tag__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 320px;
+  padding: 58px 26px 26px;
+  clip-path: polygon(0 26px, 26px 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* пробитое отверстие */
+.pr-tag__hole {
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-radius: 50%;
+  background: var(--hole);
+  box-shadow: inset 2px 3px 4px rgba(0, 0, 0, 0.5), 0 0 0 3px var(--ring);
+}
+
+.pr-tag--kraft { --paper: linear-gradient(160deg, #dcbd90, #c49a68); --ink: #3a2314; --ink2: #6b4a2c; --hole: #3d2314; --ring: rgba(120, 80, 40, 0.35); --accent: #7a4a2a; }
+.pr-tag--cream { --paper: linear-gradient(160deg, #fbf1de, #ecd9b6); --ink: #3a2314; --ink2: #7a5436; --hole: #4a2c18; --ring: rgba(160, 120, 70, 0.3); --accent: #a8602f; }
+.pr-tag--espresso { --paper: linear-gradient(160deg, #4a2c1a, #2a170c); --ink: #fbf1de; --ink2: #d9b88a; --hole: #150a05; --ring: rgba(255, 220, 170, 0.25); --accent: #e0a463; }
+.pr-tag--caramel { --paper: linear-gradient(160deg, #d6975a, #b2703a); --ink: #2a140a; --ink2: #5a3318; --hole: #3d2314; --ring: rgba(80, 40, 10, 0.35); --accent: #4a2410; }
+
+.pr-tag__who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pr-tag__ava {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff6e6;
+  font: 600 22px/1 var(--serif);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.4), 3px 5px 8px -3px rgba(20, 8, 2, 0.5);
+}
+
+.pr-tag__who b {
+  display: block;
+  font: 600 20px/1.15 var(--serif);
+  color: var(--ink);
+}
+
+.pr-tag__who small {
+  font-size: 13px;
+  color: var(--ink2);
+}
+
+.pr-overlay .pr-tag__text {
+  flex: 1;
+  margin: 0;
+  max-width: none;
+  font: italic 500 clamp(19px, 1.7vw, 22px) / 1.42 var(--serif);
+  color: var(--ink);
+}
+
+.pr-tag__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1.5px dashed var(--ink2);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+
+.pr-tag__beans {
+  display: flex;
+  gap: 5px;
+}
+
+.pr-tag__beans i {
+  position: relative;
+  width: 12px;
+  height: 17px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #a8714b, #5e351d 62%, #24130a);
+  box-shadow: 2px 3px 3px rgba(40, 18, 6, 0.4);
+  transform: rotate(24deg);
+}
+
+.pr-tag__beans i::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  bottom: 12%;
+  width: 1.6px;
+  margin-left: -0.8px;
+  border-radius: 2px;
+  background: #150a04;
+  transform: rotate(8deg);
+}
+
+@media (max-width: 960px) {
+  .pr-flavor,
+  .pr-flavor__panel,
+  .pr-day__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pr-wall__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .pr-wall__row {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .pr-float {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---- уточнения: кофе заливает карточку целиком, без волн сверху ---- */
+.vc-wave {
+  display: none;
+}
+
+.vc-body {
+  top: 0;
+  background:
+    var(--tex-speck) center / 240px,
+    radial-gradient(ellipse 80% 60% at 20% 0%, rgba(255, 190, 120, 0.22), transparent 70%),
+    linear-gradient(180deg, rgba(40, 18, 8, 0.15), rgba(10, 4, 0, 0.5)),
+    var(--tex-dark) center / cover;
+}
+
+/* тонкая кромка крема на поднимающейся поверхности */
+.value__coffee::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 1;
+  height: 9px;
+  background: linear-gradient(180deg, #e9c28c, #9a6236 70%, rgba(154, 98, 54, 0));
+}
+
+.vc-foam {
+  display: none;
+}
+
+/* ---- стакан почти во всю плашку ---- */
+.pr-flavor {
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.9fr);
+}
+
+.pr-flavor__panel {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 56px);
+}
+
+.pr-flavor__stage {
+  min-height: clamp(380px, 38vw, 520px);
+}
+
+.pr-glass {
+  width: 100%;
+  max-width: 430px;
+}
+
+.pr-flavor__halo {
+  width: 96%;
+}
+
+/* ---- название и цена в одной строке с точечной линией, как в меню ---- */
+.pr-flavor__head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.pr-flavor__head .h3 {
+  margin: 0;
+  color: #fbf3e6;
+}
+
+.pr-flavor__dots {
+  flex: 1;
+  min-width: 24px;
+  border-bottom: 2px dotted rgba(255, 236, 208, 0.38);
+  transform: translateY(-6px);
+}
+
+.pr-flavor__head .pr-flavor__price {
+  margin: 0;
+  font: 500 clamp(26px, 2.4vw, 34px) / 1 var(--serif);
+  color: #f6e6cb;
+}
+
+.pr-flavor__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 30px;
+  padding: 16px 24px;
+  border-radius: 999px;
+  background: #f6e6cb;
+  color: #3a2013;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: inset 1px 1px 0 #fff, 6px 10px 18px -8px rgba(20, 8, 2, 0.65);
+  transition: transform 0.5s var(--ease), background 0.4s;
+}
+
+.pr-flavor__cta:hover {
+  transform: translateY(-3px);
+  background: #fff3df;
+}
+
+.pr-flavor__cta i {
+  font-style: normal;
+  transition: transform 0.45s var(--ease);
+}
+
+.pr-flavor__cta:hover i {
+  transform: translateX(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vc-wave,
+  .vc-bub,
+  .pr-ripple,
+  .pr-tag:hover {
+    animation: none;
+  }
+}
+
+/* ---- правки после проверки ---- */
+.pr-ripple {
+  display: none;
+}
+
+.pr-flavor__stage {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pr-glass {
+  width: 100%;
+  max-width: 460px;
+  justify-self: center;
+}
+
+/* светлый молочный фон «Тёплой атмосферы»: тёмный эспрессо-текст для чёткой читаемости */
+.pr-overlay--2 {
+  color: #2a140a;
+}
+
+.pr-overlay--2 .pr-overlay__count,
+.pr-overlay--2 .pr-overlay__title,
+.pr-overlay--2 .pr-overlay__lead,
+.pr-overlay--2 .pr-day__copy .h3,
+.pr-overlay--2 .pr-day__copy p,
+.pr-overlay--2 .pr-overlay__next {
+  color: #2a140a;
+}
+
+.pr-overlay--2 .pr-overlay__count {
+  opacity: 0.8;
+}
+
+.pr-overlay--2 .pr-overlay__close {
+  border-color: rgba(42, 20, 10, 0.45);
+}
+
+.pr-overlay--2 .pr-overlay__close span {
+  background: #2a140a;
+}
+
+.pr-overlay--2 .pr-overlay__foot {
+  border-top-color: rgba(42, 20, 10, 0.25);
+}
+
+.pr-overlay--2 .pr-chip {
+  border-color: rgba(42, 20, 10, 0.3);
+  background: rgba(255, 255, 255, 0.4);
+  color: #2a140a;
+}

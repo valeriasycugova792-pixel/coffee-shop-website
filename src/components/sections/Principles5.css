@@ -1,0 +1,124 @@
+/* Пятая очередь правок: фон и бирки экрана «Люди прежде всего». Создан gen_css5.mjs. */
+
+:root {
+  --wood-grain: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22900%22%3E%3Cfilter%20id%3D%22g%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.006%200.4%22%20numOctaves%3D%223%22%20seed%3D%228%22%2F%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%220%200%200%200%200.16%20%200%200%200%200%200.08%20%200%200%200%200%200.03%20%200.9%200%200%200%20-0.12%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23g)%22%2F%3E%3C%2Fsvg%3E");
+  --paper-grain: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%3E%3Cfilter%20id%3D%22p%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.8%22%20numOctaves%3D%223%22%20seed%3D%222%22%2F%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%220%200%200%200%200.35%20%200%200%200%200%200.2%20%200%200%200%200%200.08%20%200%200%200%200.55%20-0.12%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23p)%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* ================= фон: тёплая деревянная стена кофейни ================= */
+.pr-overlay--3 { background: #5a3822; }
+
+.pr-overlay--3 .pr-overlay__bg::before {
+  background:
+    var(--wood-grain) 0 0 / 900px,
+    repeating-linear-gradient(90deg, rgba(20, 8, 2, 0.34) 0 2px, rgba(255, 226, 180, 0.07) 2px 4px, transparent 4px 190px),
+    linear-gradient(180deg, #7a4c2c 0%, #5c3820 55%, #46281a 100%);
+  opacity: 1;
+}
+
+/* лёгкий свет сверху слева, как от окна, и глубокая тень внизу справа */
+.pr-overlay--3 .pr-overlay__bg::after {
+  background:
+    radial-gradient(ellipse 70% 55% at 10% 0%, rgba(255, 226, 180, 0.3), transparent 62%),
+    radial-gradient(ellipse 80% 60% at 100% 100%, rgba(20, 8, 2, 0.5), transparent 66%);
+}
+
+/* ================= бирки ================= */
+.pr-tag {
+  isolation: isolate;
+  animation: none;
+  filter: drop-shadow(14px 22px 16px rgba(8, 3, 0, 0.55)) drop-shadow(2px 3px 2px rgba(8, 3, 0, 0.35));
+}
+
+.pr-tag:hover {
+  animation: tagSwing 1.8s ease-in-out;
+}
+
+/* бирки не исчезают: проявление висит на внутреннем слое, качание на внешнем */
+.pr-tag__body {
+  animation: prBodyIn 0.8s var(--ease) calc(0.4s + var(--i) * 0.12s) both;
+}
+
+/* вторая бирка за первой: получается стопка бумаги */
+.pr-tag::before {
+  content: '';
+  position: absolute;
+  inset: 8px -7px -9px 7px;
+  z-index: -1;
+  clip-path: polygon(0 26px, 26px 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%);
+  background: var(--back, #c8a66f);
+  transform: rotate(1.8deg);
+}
+
+/* цвета бумаги: светлее и естественнее */
+.pr-tag--kraft { --paper: linear-gradient(160deg, #efdbb4, #deb98a); --ink: #3a2314; --ink2: #6b4a2c; --accent: #8a5530; --back: #c9a572; }
+.pr-tag--cream { --paper: linear-gradient(160deg, #fcf3e1, #f0dfbf); --ink: #3a2314; --ink2: #7a5436; --accent: #b0683a; --back: #e0cba3; }
+.pr-tag--espresso { --paper: linear-gradient(160deg, #6a4430, #46291a); --ink: #fbf1de; --ink2: #e2c79d; --accent: #e8b074; --back: #3a2214; }
+.pr-tag--latte { --paper: linear-gradient(160deg, #f0d4ae, #dcb283); --ink: #3a2314; --ink2: #6b4a2c; --accent: #94582f; --back: #c79e6c; }
+
+.pr-tag__body {
+  background:
+    var(--paper-grain) 0 0 / 300px,
+    linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 40%, rgba(60, 28, 8, 0.16) 100%),
+    var(--paper);
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.35), inset -2px -2px 0 rgba(60, 28, 8, 0.12);
+}
+
+/* круглая печать кофейни в углу */
+.pr-tag__body::before {
+  content: 'MERÀ';
+  position: absolute;
+  top: 46px;
+  right: 24px;
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 70px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 5px var(--accent);
+  font: 600 12px/1 var(--serif);
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  opacity: 0.6;
+  transform: rotate(-14deg);
+  pointer-events: none;
+}
+
+/* след от чашки */
+.pr-tag__body::after {
+  content: '';
+  position: absolute;
+  right: -34px;
+  bottom: -40px;
+  width: 130px;
+  height: 130px;
+  border: 8px solid rgba(90, 50, 20, 0.12);
+  border-radius: 50%;
+  box-shadow: 6px 4px 0 -2px rgba(90, 50, 20, 0.07);
+  pointer-events: none;
+}
+
+.pr-tag--espresso .pr-tag__body::after {
+  border-color: rgba(255, 220, 170, 0.08);
+}
+
+.pr-tag__who {
+  padding-right: 84px;
+}
+
+/* перенос слогов в отзывах не нужен: никаких дефисов и тире */
+.pr-tag__text,
+.pr-tag__who {
+  hyphens: none;
+  -webkit-hyphens: none;
+  overflow-wrap: normal;
+}
+
+.pr-overlay .pr-tag__text {
+  hyphens: none;
+}
+
+.pr-tag__foot span:first-child {
+  letter-spacing: 0.18em;
+}

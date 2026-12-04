@@ -1,0 +1,542 @@
+/* Раскрытые экраны принципов: фон из кофе, цвета в палитре кофейни, единый свет сверху слева.
+   Файл создан скриптом: текстуры кофе собираются из шума, поэтому они не весят как картинки. */
+
+:root {
+  --tex-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221400%22%20height%3D%22900%22%3E%3Cfilter%20id%3D%22f%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.0045%200.0105%22%20numOctaves%3D%224%22%20seed%3D%227%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type%3D%22table%22%20tableValues%3D%220.2%200.78%22%2F%3E%3CfeFuncG%20type%3D%22table%22%20tableValues%3D%220.11%200.5%22%2F%3E%3CfeFuncB%20type%3D%22table%22%20tableValues%3D%220.05%200.3%22%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23f)%22%2F%3E%3C%2Fsvg%3E");
+  --tex-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221400%22%20height%3D%22900%22%3E%3Cfilter%20id%3D%22f%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.0045%200.0105%22%20numOctaves%3D%224%22%20seed%3D%2221%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type%3D%22table%22%20tableValues%3D%220.1%200.6%22%2F%3E%3CfeFuncG%20type%3D%22table%22%20tableValues%3D%220.06%200.38%22%2F%3E%3CfeFuncB%20type%3D%22table%22%20tableValues%3D%220.03%200.22%22%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23f)%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* ================= фон экранов ================= */
+.pr-overlay {
+  background: #3b2314;
+}
+
+.pr-overlay--1 { background: #4a2c18; }
+.pr-overlay--2 { background: #2a1810; }
+.pr-overlay--3 { background: #3a2113; }
+
+.pr-overlay__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* поверхность кофе: медленно дрейфует, как будто в чашке */
+.pr-overlay__bg::before {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  background: var(--tex-a) center / cover;
+  opacity: 0.6;
+  mix-blend-mode: soft-light;
+  animation: texDrift 46s ease-in-out infinite alternate;
+}
+
+.pr-overlay--2 .pr-overlay__bg::before {
+  background-image: var(--tex-b);
+}
+
+/* свет сверху слева и глубокая тень в правом нижнем углу */
+.pr-overlay__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at 12% 0%, rgba(255, 214, 160, 0.24), transparent 62%),
+    radial-gradient(ellipse 70% 60% at 100% 100%, rgba(0, 0, 0, 0.5), transparent 62%);
+}
+
+@keyframes texDrift {
+  to {
+    transform: translate(-4%, 3%) scale(1.08) rotate(1.5deg);
+  }
+}
+
+.pr-molecule {
+  position: absolute;
+  right: -30px;
+  top: 12%;
+  width: clamp(280px, 38vw, 560px);
+  color: rgba(246, 226, 196, 0.15);
+  animation: molSpin 90s linear infinite;
+}
+
+@keyframes molSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pr-overlay__scroll {
+  position: relative;
+  z-index: 1;
+}
+
+/* ================= наведение на карточку: «пролитый» кофе с текстурой ================= */
+@property --r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+button.value::before {
+  background: var(--tex-b) center / cover, #5a3822;
+  clip-path: none;
+  --r: 0px;
+  -webkit-mask-image: radial-gradient(circle at var(--ex, 50%) var(--ey, 50%), #000 calc(var(--r) - 90px), transparent var(--r));
+  mask-image: radial-gradient(circle at var(--ex, 50%) var(--ey, 50%), #000 calc(var(--r) - 90px), transparent var(--r));
+  transition: --r 1.1s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+button.value:hover::before,
+button.value:focus-visible::before {
+  --r: 1500px;
+  clip-path: none;
+}
+
+.sp-ring {
+  border-color: rgba(243, 223, 192, 0.8);
+  border-width: 2px;
+}
+
+/* ================= шаги «от зерна до чашки» ================= */
+.pr-sub {
+  margin: clamp(28px, 3.4vw, 48px) 0 clamp(32px, 3.6vw, 52px);
+}
+
+.pr-sub--flavor {
+  margin-top: clamp(96px, 10vw, 160px);
+}
+
+.pr-steps {
+  gap: clamp(28px, 3vw, 52px);
+}
+
+.pr-step__tile {
+  margin-bottom: 30px;
+  border-radius: 20px;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.5),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.22),
+    inset 0 0 70px rgba(40, 20, 8, 0.16),
+    var(--sh-x, 14px) var(--sh-y, 22px) var(--sh-blur, 34px) -14px var(--sh-color, rgba(18, 7, 2, 0.55));
+}
+
+.pr-step__tile::after {
+  display: none;
+}
+
+.pr-step__tile--cream { background: radial-gradient(circle at 28% 18%, #fbf3e3, #e9dcc3 62%, #cdb894); }
+.pr-step__tile--caramel { background: radial-gradient(circle at 28% 18%, #e7c08f, #c4976c 62%, #8f6240); }
+.pr-step__tile--mocha { background: radial-gradient(circle at 28% 18%, #a9795c, #79533d 62%, #4a2e1f); }
+.pr-step__tile--espresso { background: radial-gradient(circle at 28% 18%, #54382a, #2b1a12 62%, #150b07); }
+
+.pr-step__n {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.pr-step__tile--cream .pr-step__n {
+  color: rgba(74, 46, 31, 0.7);
+}
+
+.pr-step h4 {
+  margin-bottom: 10px;
+}
+
+/* ================= вкусы кофе: выбор напитка и стакан в разрезе ================= */
+.pr-flavor {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+  gap: clamp(24px, 3vw, 48px);
+  align-items: start;
+}
+
+.pr-flavor__list {
+  display: grid;
+  gap: 10px;
+}
+
+.pr-flavor__tab {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border: 1px solid rgba(255, 236, 208, 0.2);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f6f1e6;
+  font: 600 17px/1.2 var(--sans);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.18), 6px 10px 18px -10px rgba(10, 3, 0, 0.6);
+  transition: background 0.5s var(--ease), color 0.4s, transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+
+.pr-flavor__tab b {
+  font: italic 500 20px/1 var(--serif);
+  color: #e6c9a2;
+}
+
+.pr-flavor__tab em {
+  font-size: 15px;
+  font-style: normal;
+  color: #f1d9b8;
+}
+
+.pr-flavor__tab:hover {
+  transform: translateX(6px);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.pr-flavor__tab.is-on {
+  background: linear-gradient(120deg, #d3a678, #96623f);
+  color: #25110a;
+  border-color: transparent;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.45), 10px 16px 26px -12px rgba(10, 3, 0, 0.75);
+}
+
+.pr-flavor__tab.is-on b,
+.pr-flavor__tab.is-on em {
+  color: inherit;
+}
+
+.pr-flavor__panel {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.7fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 44px);
+  align-items: center;
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid rgba(255, 236, 208, 0.22);
+  border-radius: 26px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.28), 14px 24px 44px -20px rgba(10, 3, 0, 0.7);
+  animation: prBodyIn 0.6s var(--ease) both;
+}
+
+.pr-flavor__stage {
+  display: grid;
+  place-items: center;
+}
+
+.pr-glass {
+  display: block;
+  width: min(100%, 230px);
+  height: auto;
+}
+
+.pr-glass__layer {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: layerFill 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) var(--d, 0s) both;
+}
+
+@keyframes layerFill {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.pr-flavor__info .h3 {
+  margin-bottom: 10px;
+  color: #fbf3e6;
+}
+
+.pr-flavor__info p {
+  max-width: 34ch;
+  color: rgba(246, 241, 230, 0.9);
+}
+
+.pr-flavor__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: rgba(246, 241, 230, 0.85);
+}
+
+.pr-flavor__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pr-flavor__legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.4), 1px 2px 3px rgba(0, 0, 0, 0.4);
+}
+
+.pr-flavor__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.pr-flavor__tags span {
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 236, 208, 0.3);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #fbf3e6;
+}
+
+.pr-flavor__tags .is-allergen {
+  border-color: rgba(231, 150, 120, 0.6);
+  background: rgba(217, 104, 74, 0.18);
+}
+
+.pr-flavor__price {
+  display: block;
+  margin-top: 22px;
+  font: 500 clamp(30px, 3vw, 40px) / 1 var(--serif);
+  color: #f1d9b8;
+}
+
+@media (max-width: 960px) {
+  .pr-flavor,
+  .pr-flavor__panel {
+    grid-template-columns: 1fr;
+  }
+
+  .pr-flavor__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .pr-flavor__list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================= «Тёплая атмосфера»: нажимаемые подписи подсвечивают предметы на сцене ================= */
+.pr-day__chips li {
+  animation: none;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.pr-chip {
+  padding: 11px 20px;
+  border: 1px solid rgba(255, 236, 208, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #fbf3e6;
+  font: 500 14px/1 var(--sans);
+  cursor: pointer;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.2), 5px 8px 14px -8px rgba(10, 3, 0, 0.7);
+  transition: background 0.5s var(--ease), color 0.4s, transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.4s;
+}
+
+.pr-chip:hover,
+.pr-chip.is-on {
+  transform: translateY(-3px);
+  border-color: transparent;
+  color: #25110a;
+}
+
+.pr-chip--amber:hover,
+.pr-chip--amber.is-on {
+  background: linear-gradient(120deg, #f6c183, #e39a4a);
+  box-shadow: 0 0 0 4px rgba(246, 193, 131, 0.2), 8px 12px 22px -10px rgba(227, 154, 74, 0.8);
+}
+
+.pr-chip--terra:hover,
+.pr-chip--terra.is-on {
+  background: linear-gradient(120deg, #f0a07e, #cf6a4c);
+  box-shadow: 0 0 0 4px rgba(240, 160, 126, 0.2), 8px 12px 22px -10px rgba(207, 106, 76, 0.8);
+}
+
+.pr-chip--sun:hover,
+.pr-chip--sun.is-on {
+  background: linear-gradient(120deg, #ffe7a0, #f3c26b);
+  box-shadow: 0 0 0 4px rgba(255, 231, 160, 0.2), 8px 12px 22px -10px rgba(243, 194, 107, 0.8);
+}
+
+/* подсветка на сцене */
+.ts.is-hl .ts__laptop,
+.ts.is-hl .ts__book,
+.ts.is-hl .ts__plant {
+  opacity: 0.55;
+  transition: opacity 0.6s;
+}
+
+.ts__laptop,
+.ts__book,
+.ts__plant,
+.ts__hlcup,
+.ts__hlbakery,
+.ts__hlwindow {
+  transition: opacity 0.6s, filter 0.6s, transform 0.6s var(--ease), stroke 0.6s;
+}
+
+.ts--hl-cup .ts__hlcup {
+  filter: drop-shadow(0 0 14px rgba(255, 196, 110, 0.95));
+}
+
+.ts--hl-bakery .ts__hlbakery {
+  filter: drop-shadow(0 0 14px rgba(255, 150, 110, 0.95));
+}
+
+.ts--hl-window .ts__hlwindow {
+  stroke: #ffe9a8;
+  filter: drop-shadow(0 0 16px rgba(255, 224, 140, 0.95));
+}
+
+.ts--hl-window .ts__sky--m {
+  filter: brightness(1.18) saturate(1.2);
+}
+
+/* ================= отзывы: карточки-«этикетки» кофейни ================= */
+.pr-card {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 45%),
+    linear-gradient(160deg, #f6e8cf, #e2c9a1);
+  overflow: hidden;
+}
+
+.pr-card::before {
+  display: none;
+}
+
+/* прошивка по краю, как на крафтовом пакете */
+.pr-card::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1.5px dashed rgba(121, 83, 61, 0.38);
+  border-radius: 16px;
+  pointer-events: none;
+}
+
+/* след от чашки на бумаге: два кольца, сдвинутых друг относительно друга */
+.pr-card__ring {
+  position: absolute;
+  right: -34px;
+  bottom: -44px;
+  width: 170px;
+  height: 170px;
+  border: 9px solid rgba(121, 83, 61, 0.15);
+  border-radius: 50%;
+  box-shadow: 8px 6px 0 -3px rgba(121, 83, 61, 0.08), inset 2px 2px 6px rgba(121, 83, 61, 0.12);
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+.pr-card__stamp {
+  position: absolute;
+  top: 28px;
+  right: 30px;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border: 2px solid rgba(121, 83, 61, 0.5);
+  border-radius: 50%;
+  font: 600 15px/1 var(--serif);
+  letter-spacing: 0.12em;
+  color: rgba(121, 83, 61, 0.65);
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+.pr-card__stamp::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed rgba(121, 83, 61, 0.45);
+  border-radius: 50%;
+}
+
+.pr-card__text {
+  max-width: none;
+  margin-top: 10px;
+  padding-right: 96px;
+}
+
+.pr-overlay .pr-card__text {
+  max-width: none;
+}
+
+/* оценка кофейными зёрнами */
+.pr-card__stars i {
+  position: relative;
+  width: 15px;
+  height: 21px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #a8714b, #5e351d 62%, #24130a);
+  clip-path: none;
+  box-shadow: 2px 3px 3px rgba(40, 18, 6, 0.4);
+  transform: rotate(24deg);
+}
+
+.pr-card__stars i::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  bottom: 12%;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: #150a04;
+  transform: rotate(8deg);
+}
+
+/* ================= плавающие зёрна на заднем плане ================= */
+.pr-beans {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.pr-beans__b {
+  position: absolute;
+  height: auto;
+  opacity: 0.55;
+  filter: blur(var(--bl, 0px)) drop-shadow(8px 12px 10px rgba(0, 0, 0, 0.4));
+  transform: rotate(var(--r, 0deg));
+  animation: beanDrift var(--d, 30s) ease-in-out infinite alternate;
+  animation-delay: calc(var(--k, 0) * -3.5s);
+}
+
+@keyframes beanDrift {
+  from {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  to {
+    translate: 30px -46px;
+    rotate: 26deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-overlay__bg::before,
+  .pr-molecule,
+  .pr-beans__b {
+    animation: none;
+  }
+}
+
+/* подсветка не делает предметы прозрачными: остальные просто чуть темнеют */
+.ts.is-hl .ts__laptop,
+.ts.is-hl .ts__book,
+.ts.is-hl .ts__plant {
+  opacity: 1;
+  filter: brightness(0.82);
+}
+
+.ts__sunpatch {
+  opacity: 0.12;
+}

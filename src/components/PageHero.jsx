@@ -15,9 +15,9 @@ const DRIPS = [
   { x: 95, w: 20, h: 58, d: 0.7 },
 ];
 
-export default function PageHero({ eyebrow, title, text, children, drips }) {
+export default function PageHero({ eyebrow, title, text, children, drips, className = '' }) {
   return (
-    <section className="page-hero">
+    <section className={`page-hero${className ? ` ${className}` : ''}`}>
       <div className="wrap page-hero__inner">
         {eyebrow && <span className="eyebrow page-hero__eyebrow">{eyebrow}</span>}
         <h1 className="page-hero__title">{title}</h1>

@@ -4,6 +4,7 @@ import Reveal from '../components/Reveal.jsx';
 import About from '../components/sections/About.jsx';
 import Atmo from '../components/sections/Atmo.jsx';
 import Gallery from '../components/sections/Gallery.jsx';
+import Principles from '../components/sections/Principles.jsx';
 import { about, gallery, settings } from '../content/index.js';
 import { usePageMeta } from '../hooks/usePageMeta.js';
 import './pages.css';
@@ -20,6 +21,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
+        className="page-hero--coffee"
         eyebrow={hero.eyebrow}
         title={hero.title}
         text={hero.text}
@@ -27,25 +29,7 @@ export default function AboutPage() {
 
       <About data={{ ...story, sign: settings.tagline }} />
 
-      <section className="values-section section">
-        <div className="wrap">
-          <Reveal>
-            <span className="eyebrow eyebrow--dark">{values.eyebrow}</span>
-            <h2 className="h2">{values.title}</h2>
-          </Reveal>
-          <div className="values">
-            {values.items.map((v, i) => (
-              <Reveal key={v.title} variant="scale" delay={i * 0.14}>
-                <div className="value">
-                  <span className="value__num">{String(i + 1).padStart(2, '0')}</span>
-                  <h3 className="h3">{v.title}</h3>
-                  <p>{v.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Principles data={values} />
 
       <Atmo data={atmo} />
 
