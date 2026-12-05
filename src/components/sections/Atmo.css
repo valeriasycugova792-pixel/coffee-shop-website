@@ -63,7 +63,7 @@
 .atmo__bg img {
   opacity: 0;
   transform: scale(1.12);
-  transition: opacity 2s var(--ease), transform 4s var(--ease);
+  transition: opacity 0.8s var(--ease), transform 1.6s var(--ease);
 }
 
 .atmo.is-in .atmo__bg img {
@@ -73,23 +73,23 @@
 
 .atmo__eyebrow {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 1.4s var(--ease), transform 1.4s var(--ease);
+  transform: translateY(22px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
 }
 
 /* слова цитаты выходят на фото по очереди, одно за другим */
 .atmo__w {
   display: inline-block;
   opacity: 0;
-  transform: translateY(0.4em);
-  filter: blur(4px);
-  transition: opacity 1.4s var(--ease), transform 1.4s var(--ease), filter 1.4s var(--ease);
-  transition-delay: calc(2.2s + var(--i) * 0.2s);
+  transform: translateY(22px);
+  filter: none;
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  transition-delay: calc(0.9s + var(--i) * 0.1s);
 }
 
 .atmo__eyebrow {
   display: inline-block;
-  transition-delay: 1.6s; /* после того, как фото проявилось */
+  transition-delay: 0.7s; /* после того, как фото проявилось */
 }
 
 

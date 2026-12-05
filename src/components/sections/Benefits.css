@@ -591,13 +591,13 @@
 
 /* каждая карточка выезжает справа, когда сама попала на экран (класс is-visible ставит Reveal) */
 .benefits .benefit.rv {
-  transition: opacity 1.5s var(--ease), transform 1.5s var(--ease), box-shadow 0.4s var(--ease);
-  transition-delay: calc(var(--i) * 0.2s);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease), box-shadow 0.4s var(--ease);
+  transition-delay: calc(var(--i) * 0.12s);
 }
 
 .benefits .benefit.rv:not(.is-visible) {
   opacity: 0;
-  transform: translateX(60px) scale(0.97);
+  transform: translateX(36px);
 }
 
 .benefits .benefit.rv.is-visible {

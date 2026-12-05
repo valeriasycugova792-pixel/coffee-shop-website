@@ -7,7 +7,7 @@
     "primaryButton": "Открыть меню",
     "secondaryButton": "Найти нас",
     "image": "/images/hero-mera.jpg",
-    "imageWindow": "/images/pause-original.png"
+    "imageWindow": "/images/pause-hd.webp"
   },
   "about": {
     "eyebrow": "О кофейне",
@@ -25,7 +25,7 @@
     "quoteStart": "Небольшая",
     "quoteAccent": "пауза",
     "quoteEnd": "среди большого города",
-    "image": "/images/pause-original.png",
+    "image": "/images/pause-hd.webp",
     "imagePosition": "50% 46%",
     "imageAlt": "Гости за столиком у окна в кофейне MERÀ"
   },
