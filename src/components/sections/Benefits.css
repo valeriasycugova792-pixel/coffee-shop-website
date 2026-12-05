@@ -589,36 +589,32 @@
   max-width: 44ch;
 }
 
-/* до появления на экране карточка справа и чуть меньше */
-.benefit {
-  opacity: 0;
-  transform: translateX(56px) scale(0.96);
-  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+/* каждая карточка выезжает справа, когда сама попала на экран (класс is-visible ставит Reveal) */
+.benefits .benefit.rv {
+  transition: opacity 1s var(--ease), transform 1s var(--ease), box-shadow 0.4s var(--ease);
+  transition-delay: calc(var(--i) * 0.12s);
 }
 
-.is-in .benefit {
+.benefits .benefit.rv:not(.is-visible) {
+  opacity: 0;
+  transform: translateX(110px) scale(0.93);
+}
+
+.benefits .benefit.rv.is-visible {
   opacity: 1;
   transform: none;
-  animation: benefitCardIn 0.95s var(--ease) calc(0.4s + var(--i) * 0.22s) backwards;
 }
 
-@keyframes benefitCardIn {
-  from {
-    opacity: 0;
-    transform: translateX(56px) scale(0.96);
-  }
-}
-
-/* при наведении карточка чуть приподнимается */
-.is-in .benefit:hover {
+/* при наведении карточка чуть приподнимается (без задержки) */
+.benefits .benefit.rv.is-visible:hover {
   transform: translateY(-4px);
   box-shadow: 0 2px 4px rgba(43, 33, 27, 0.08), 0 30px 50px -30px rgba(43, 33, 27, 0.5);
+  transition-delay: 0s;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .benefit {
+  .benefits .benefit.rv:not(.is-visible) {
     opacity: 1;
     transform: none;
-    animation: none;
   }
 }

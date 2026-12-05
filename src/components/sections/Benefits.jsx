@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Reveal from '../Reveal.jsx';
 import { useInView } from '../../hooks/useInView.js';
 import { home, settings, typo } from '../../content/index.js';
 import './Benefits.css';
@@ -41,11 +42,11 @@ export default function Benefits() {
 
         <ol className="benefits__list" role="list">
           {b.items.map((item, i) => (
-            <li className="benefit" key={item.title} style={{ '--i': i, '--row': i + 2 }}>
+            <Reveal as="li" className="benefit" key={item.title} style={{ '--i': i, '--row': i + 2 }}>
               <span className="benefit__num">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="h3 benefit__title">{item.title}</h3>
               <p className="benefit__text">{item.text}</p>
-            </li>
+            </Reveal>
           ))}
 
           {/* финал списка: где нас найти и главное действие */}

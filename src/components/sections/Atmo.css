@@ -36,7 +36,7 @@
 
 .atmo .wrap {
   width: 100%;
-  padding-bottom: var(--section);
+  padding-bottom: clamp(40px, 6vw, 88px);
 }
 
 /* надпись над цитатой: светлое золото + мягкая тень, чтобы не сливалась с фото */
@@ -47,7 +47,7 @@
 }
 
 .atmo__quote {
-  max-width: 15ch;
+  max-width: 17ch;
   font: 500 var(--fs-h2) / var(--lh-tight) var(--font-serif);
   letter-spacing: -0.01em;
   text-shadow: 0 2px 20px rgba(0, 0, 0, 0.45);
@@ -57,95 +57,6 @@
 .atmo__quote em {
   font-style: italic;
   color: var(--c-caramel);
-}
-
-/* планшет и компьютер: слева текст на однотонном тёмном фоне, справа фото целиком.
-   Так ни одна надпись не оказывается поверх лиц гостей */
-@media (min-width: 601px) {
-  .atmo {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: stretch;
-    min-height: clamp(440px, 46vw, 640px);
-  }
-
-  .atmo__bg {
-    position: relative;
-    inset: auto;
-    z-index: 0;
-    order: 2;
-    min-height: 100%;
-  }
-
-  .atmo__bg img {
-    position: absolute;
-    inset: 0;
-  }
-
-  .atmo::before {
-    display: none;
-  }
-
-  .atmo .wrap {
-    order: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start; /* текст по левому краю панели, по вертикали по центру */
-    justify-content: center;
-    width: auto;
-    max-width: none;
-    margin: 0;
-    padding: clamp(48px, 7vw, 96px) clamp(32px, 5vw, 80px);
-    text-align: left;
-  }
-
-  .atmo__quote {
-    max-width: none;
-    text-shadow: none;
-    text-wrap: balance;
-  }
-
-  .atmo__eyebrow {
-    text-shadow: none;
-  }
-}
-
-@media (max-width: 600px) {
-  /* телефон: фото целиком сверху, цитата под ним на однотонном тёмном фоне, ничего не лежит на людях */
-  .atmo {
-    display: block;
-    min-height: 0;
-  }
-
-  .atmo__bg {
-    position: relative;
-    inset: auto;
-    z-index: 0;
-    height: min(100vw, 460px);
-  }
-
-  .atmo__bg img {
-    object-position: 56% 30%;
-  }
-
-  .atmo::before {
-    display: none;
-  }
-
-  .atmo .wrap {
-    padding-block: 56px;
-  }
-
-  .atmo__eyebrow {
-    text-shadow: none;
-  }
-
-  .atmo__quote {
-    max-width: none;
-    font-size: clamp(34px, 9.6vw, 46px);
-    text-shadow: none;
-    text-wrap: balance;
-  }
 }
 
 /* ---------- появление по порядку: фото → адрес → цитата ---------- */
@@ -160,11 +71,20 @@
   transform: none;
 }
 
-.atmo__eyebrow,
-.atmo__quote {
+.atmo__eyebrow {
   opacity: 0;
   transform: translateY(28px);
   transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+}
+
+/* слова цитаты выходят на фото по очереди, одно за другим */
+.atmo__w {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.7em);
+  filter: blur(6px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease), filter 0.9s var(--ease);
+  transition-delay: calc(1.7s + var(--i) * 0.16s);
 }
 
 .atmo__eyebrow {
@@ -172,21 +92,24 @@
   transition-delay: 1.2s; /* после того, как фото проявилось */
 }
 
-.atmo__quote {
-  transition-delay: 1.55s;
-}
 
-.atmo.is-in .atmo__eyebrow,
-.atmo.is-in .atmo__quote {
+.atmo.is-in .atmo__eyebrow {
   opacity: 1;
   transform: none;
+}
+
+.atmo.is-in .atmo__w {
+  opacity: 1;
+  transform: none;
+  filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .atmo__bg img,
   .atmo__eyebrow,
-  .atmo__quote {
+  .atmo__w {
     opacity: 1;
     transform: none;
+    filter: none;
   }
 }

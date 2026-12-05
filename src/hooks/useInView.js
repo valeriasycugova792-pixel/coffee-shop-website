@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 // Сообщает, появился ли элемент на экране (для анимаций появления)
-export function useInView({ threshold = 0.12, once = true } = {}) {
+export function useInView({ threshold = 0.12, once = true, rootMargin = '0px 0px -12% 0px' } = {}) {
   const ref = useRef(null);
   const [inView, setInView] = useState(false);
 
@@ -21,11 +21,11 @@ export function useInView({ threshold = 0.12, once = true } = {}) {
           setInView(false);
         }
       },
-      { threshold }
+      { threshold, rootMargin }
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [threshold, once]);
+  }, [threshold, once, rootMargin]);
 
   return [ref, inView];
 }
