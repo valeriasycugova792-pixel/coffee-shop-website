@@ -6,7 +6,8 @@
   display: flex;
   align-items: flex-end;
   min-height: clamp(480px, 62vw, 760px);
-  margin-block: 110px; /* воздух сверху и снизу, чтобы фото не прилипало к соседним блокам */
+  margin-top: 110px; /* сверху чёрный воздух, он сливается с чёрным блоком «О кофейне» */
+  margin-bottom: 0; /* снизу сразу бежевый блок, без чёрной полосы */
   background: var(--c-espresso);
   color: var(--c-cream);
 }
