@@ -6,6 +6,7 @@
   display: flex;
   align-items: flex-end;
   min-height: clamp(480px, 62vw, 760px);
+  margin-block: 20px; /* воздух сверху и снизу, чтобы фото не прилипало к соседним блокам */
   background: var(--c-espresso);
   color: var(--c-cream);
 }
