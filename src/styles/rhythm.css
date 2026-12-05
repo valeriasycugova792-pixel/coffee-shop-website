@@ -1,0 +1,52 @@
+/* =========================================================
+   Единые вертикальные отступы между блоками сайта.
+
+   Правило: между содержимым двух соседних блоков ровно 100px.
+   У каждого блока сверху и снизу по 50px (половина), вместе получается 100px.
+   Чтобы поменять отступ везде сразу, достаточно изменить --gap.
+
+   Файл подключается последним (в main.jsx) и переопределяет отступы отдельных блоков.
+   ========================================================= */
+:root {
+  --gap: 100px;
+  --half: calc(var(--gap) / 2);
+  --sec: var(--half); /* остальные стили сайта берут отступ из этой переменной */
+}
+
+/* обычные блоки главной, «О кофейне» и «Меню» */
+body main > :is(.section, .benefits, .gallery, .reviews, .menu-page, .contacts, .about, .values-section, .favorites, .cta-band):is(.section, .benefits, .gallery, .reviews, .menu-page, .contacts, .about, .values-section, .favorites, .cta-band):is(.section, .benefits, .gallery, .reviews, .menu-page, .contacts, .about, .values-section, .favorites, .cta-band) {
+  padding-block: var(--half);
+}
+
+/* блок сразу после шапки страницы («О кофейне»): шапка уже даёт воздух снизу */
+body main > .page-hero.page-hero + :is(.about, .section):is(.about, .section):is(.about, .section) {
+  padding-top: var(--half);
+}
+
+/* галерея: под лентой уже есть 36px запаса для теней фото, он входит в нижний отступ */
+body main > .gallery.gallery.gallery {
+  padding-bottom: calc(var(--half) - 36px);
+}
+
+/* отзывы и кешбэк: свой верхний отступ и отступ над заголовком «Отзывы» не больше общего */
+body .reviews.reviews {
+  padding-top: var(--half);
+}
+
+body .reviews__head {
+  margin-top: var(--half);
+}
+
+/* «Меню»: категории идут одна за другой, между ними 100px */
+body .menu-page .category.category {
+  padding-block: var(--half);
+}
+
+/* первая категория оставляет место под капли кофе в шапке: этот отступ не трогаем */
+body .menu-page .category.category:first-child {
+  padding-top: clamp(110px, 9vw, 140px);
+}
+
+body .menu-page__cashback {
+  padding-bottom: 0;
+}

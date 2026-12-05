@@ -147,3 +147,46 @@
     text-wrap: balance;
   }
 }
+
+/* ---------- появление по порядку: фото → адрес → цитата ---------- */
+.atmo__bg img {
+  opacity: 0;
+  transform: scale(1.12);
+  transition: opacity 1.4s var(--ease), transform 2.8s var(--ease);
+}
+
+.atmo.is-in .atmo__bg img {
+  opacity: 1;
+  transform: none;
+}
+
+.atmo__eyebrow,
+.atmo__quote {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+}
+
+.atmo__eyebrow {
+  display: inline-block;
+  transition-delay: 1.2s; /* после того, как фото проявилось */
+}
+
+.atmo__quote {
+  transition-delay: 1.55s;
+}
+
+.atmo.is-in .atmo__eyebrow,
+.atmo.is-in .atmo__quote {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atmo__bg img,
+  .atmo__eyebrow,
+  .atmo__quote {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -545,3 +545,80 @@
 .benefits__frame {
   box-shadow: var(--shadow-photo);
 }
+
+/* ---------- «Повод остаться подольше»: три карточки ----------
+   Качество, уютная атмосфера, особенное меню. Карточки по очереди выезжают справа */
+.benefits__grid {
+  row-gap: 20px;
+}
+
+.benefits__head {
+  margin-bottom: clamp(24px, 3vw, 44px);
+}
+
+.benefit {
+  grid-template-columns: clamp(36px, 3.6vw, 48px) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: clamp(14px, 1.6vw, 22px);
+  row-gap: 10px;
+  align-content: center;
+  padding: clamp(22px, 2.4vw, 32px) clamp(22px, 2.8vw, 38px);
+  border-radius: 22px; /* как у карточек меню и «Наших фаворитов» */
+  background: var(--paper);
+  box-shadow: var(--shadow-photo);
+}
+
+/* линия над блоком больше не нужна: теперь это карточка */
+.benefit::before {
+  display: none;
+}
+
+.benefit__num {
+  grid-row: 1;
+  grid-column: 1;
+}
+
+.benefit__title {
+  grid-row: 1;
+  grid-column: 2;
+}
+
+.benefit__text {
+  grid-row: 2;
+  grid-column: 2;
+  max-width: 44ch;
+}
+
+/* до появления на экране карточка справа и чуть меньше */
+.benefit {
+  opacity: 0;
+  transform: translateX(56px) scale(0.96);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+.is-in .benefit {
+  opacity: 1;
+  transform: none;
+  animation: benefitCardIn 0.95s var(--ease) calc(0.4s + var(--i) * 0.22s) backwards;
+}
+
+@keyframes benefitCardIn {
+  from {
+    opacity: 0;
+    transform: translateX(56px) scale(0.96);
+  }
+}
+
+/* при наведении карточка чуть приподнимается */
+.is-in .benefit:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 2px 4px rgba(43, 33, 27, 0.08), 0 30px 50px -30px rgba(43, 33, 27, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .benefit {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}

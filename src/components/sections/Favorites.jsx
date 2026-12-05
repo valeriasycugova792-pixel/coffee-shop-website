@@ -17,9 +17,10 @@ export default function Favorites() {
           <p className="text-soft">{f.text}</p>
         </Reveal>
 
+        {/* карточки выезжают слева направо по порядку: первая, вторая, третья */}
         <div className="fav-grid">
           {favorites.map((item, i) => (
-            <Reveal as={Link} to="/menu" className="fav" key={item.title} delay={i * 0.12}>
+            <Reveal as={Link} to="/menu" variant="left" className="fav" key={item.title} delay={i * 0.22}>
               <div className="photo fav__photo">
                 <img src={item.image} alt={item.imageAlt} loading="lazy" />
               </div>
