@@ -1,0 +1,84 @@
+/* Единая типографика карточек: заголовок позиции 22px, наборный текст 16px, между ними воздух.
+   Крупные заголовки блоков («Наши фавориты», «Во что мы верим» и т.п.) не затрагиваются. */
+:is(.fav__title, .benefit__title, .menu-item__name, .value h3, .mi-modal__head .h3) {
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+:is(.fav__title, .benefit__title, .value h3) {
+  margin-bottom: 12px;
+}
+
+.menu-item__desc {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+:is(.fav__text, .benefit__text, .value p, .category__desc, .menu-panel__head p) {
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.menu-item__name {
+  line-height: 1.3;
+}
+
+/* названия карточек набраны тем же шрифтом, что и названия в меню: 22px выглядят как 22px, а не мельче текста */
+:is(.fav__title, .benefit__title, .value h3, .mi-modal__head .h3) {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* отзывы: текст и подписи на 2px крупнее основного (18px), больше воздуха внутри карточки и между ними */
+.review {
+  padding: clamp(26px, 3vw, 36px);
+  row-gap: 6px;
+  column-gap: 20px;
+  grid-template-columns: 68px 1fr;
+}
+
+.review__avatar {
+  width: 68px;
+  height: 68px;
+}
+
+.review__name {
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.review__note {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.review__stars {
+  margin-top: 4px;
+  font-size: 16px;
+}
+
+.review__text {
+  margin-top: 24px;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.reviews__track {
+  gap: 28px;
+}
+
+.reviews__slot {
+  flex-basis: min(470px, 84%);
+}
+
+@media (max-width: 680px) {
+  .reviews__track {
+    gap: 16px;
+  }
+
+  .review {
+    padding: 24px;
+  }
+}

@@ -3,6 +3,11 @@
 // Если Supabase недоступен или не настроен, возвращается null, и сайт остаётся на данных из файлов src/content/*.json.
 import { supabase, supabaseReady, publicImageUrl } from '../lib/supabase.js';
 
+// фраза «уточните у бариста» на сайте не показывается
+const cleanBarista = (v) => (v && /бариста/i.test(v) ? '' : v);
+// у «Десерта дня» нет своего описания, поэтому подставляем подпись
+const descFor = (name, v) => cleanBarista(v) || (/десерт дня/i.test(name) ? 'Каждый день новый десерт от нашего кондитера' : '');
+
 export async function fetchRemoteContent() {
   if (!supabaseReady) return null;
   try {
@@ -27,11 +32,11 @@ export async function fetchRemoteContent() {
           .filter((i) => i.category_id === c.id)
           .map((i) => ({
             name: i.name,
-            description: i.description,
+            description: descFor(i.name, i.description),
             price: i.price,
             allergens: i.allergens,
             diet: i.diet,
-            origin: i.origin,
+            origin: cleanBarista(i.origin),
           })),
       }))
       .filter((c) => c.items.length > 0);

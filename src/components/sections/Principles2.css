@@ -181,7 +181,7 @@ button.value:focus-visible::before {
 }
 
 .pr-flavor__tab em {
-  font-size: 15px;
+  font-size: 16px;
   font-style: normal;
   color: #f1d9b8;
 }
@@ -256,7 +256,7 @@ button.value:focus-visible::before {
   margin: 22px 0 0;
   padding: 0;
   list-style: none;
-  font-size: 14px;
+  font-size: 16px;
   color: rgba(246, 241, 230, 0.85);
 }
 
@@ -284,7 +284,7 @@ button.value:focus-visible::before {
   padding: 7px 14px;
   border: 1px solid rgba(255, 236, 208, 0.3);
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 500;
   color: #fbf3e6;
 }
@@ -332,7 +332,7 @@ button.value:focus-visible::before {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.07);
   color: #fbf3e6;
-  font: 500 14px/1 var(--sans);
+  font: 500 16px/1 var(--sans);
   cursor: pointer;
   box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.2), 5px 8px 14px -8px rgba(10, 3, 0, 0.7);
   transition: background 0.5s var(--ease), color 0.4s, transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.4s;
@@ -443,7 +443,7 @@ button.value:focus-visible::before {
   height: 84px;
   border: 2px solid rgba(121, 83, 61, 0.5);
   border-radius: 50%;
-  font: 600 15px/1 var(--serif);
+  font: 600 16px/1 var(--serif);
   letter-spacing: 0.12em;
   color: rgba(121, 83, 61, 0.65);
   transform: rotate(-12deg);

@@ -43,7 +43,6 @@ export default function Benefits() {
         <ol className="benefits__list" role="list">
           {b.items.map((item, i) => (
             <Reveal as="li" className="benefit" key={item.title} style={{ '--i': i, '--row': i + 2 }}>
-              <span className="benefit__num">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="h3 benefit__title">{item.title}</h3>
               <p className="benefit__text">{item.text}</p>
             </Reveal>

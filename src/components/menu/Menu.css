@@ -14,7 +14,7 @@
 
 .menu-head .lnk {
   margin-top: 10px;
-  font-size: 15px;
+  font-size: 16px;
   letter-spacing: 0.03em;
 }
 
@@ -62,7 +62,7 @@
   border-radius: 999px;
   background: transparent;
   color: var(--ink2);
-  font: 500 15px/1.2 var(--sans);
+  font: 500 16px/1.2 var(--sans);
   letter-spacing: 0.03em;
   white-space: nowrap;
   cursor: pointer;
@@ -217,7 +217,7 @@
 
 .menu-item__price {
   min-width: 4.5em;
-  font-size: 17px;
+  font-size: 22px;
   font-weight: 600;
   color: var(--cof);
   text-align: right;
@@ -323,7 +323,7 @@
 
 .mi-modal__price {
   flex: none;
-  font-size: 18px;
+  font-size: 24px;
   font-weight: 600;
   color: var(--cof);
   white-space: nowrap;
@@ -340,8 +340,6 @@
 
 .mi-block + .mi-block {
   margin-top: 22px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(36, 35, 33, 0.1);
 }
 
 .mi-block dt {
@@ -375,7 +373,7 @@
   min-height: 34px;
   padding: 0 14px;
   border-radius: 999px;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
 }
 

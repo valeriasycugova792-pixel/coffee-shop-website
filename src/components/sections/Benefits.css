@@ -618,3 +618,20 @@
     transform: none;
   }
 }
+
+
+/* без номеров и линий: карточка — только заголовок и текст */
+.benefits .benefit {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.benefits .benefit .benefit__title,
+.benefits .benefit .benefit__text {
+  grid-column: 1;
+}
+
+.benefits .benefit::before,
+.benefits .benefits__cta::before,
+.benefits .benefits__caption::before {
+  display: none;
+}

@@ -34,7 +34,7 @@ button.value:focus-visible {
   align-items: center;
   gap: 10px;
   margin-top: 26px;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: 0.04em;
   color: #f1d9b8;
@@ -95,7 +95,7 @@ button.value:focus-visible {
 }
 
 .pr-overlay__count {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -313,7 +313,7 @@ button.value:focus-visible {
 }
 
 .pr-people__item small {
-  font-size: 14px;
+  font-size: 16px;
   color: #e6c9a2;
 }
 
@@ -543,7 +543,7 @@ button.value:hover h3 {
 .pr-step small {
   display: block;
   margin-top: 10px;
-  font-size: 14px;
+  font-size: 16px;
   color: #e6c9a2;
 }
 
@@ -874,7 +874,7 @@ button.value:hover h3 {
 }
 
 .pr-card__who small {
-  font-size: 14px;
+  font-size: 16px;
   color: #79533d;
 }
 
@@ -1291,7 +1291,7 @@ button.value:focus-visible::before {
   border: 1px solid rgba(255, 236, 208, 0.35);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.07);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   color: #fbf3e6;
   animation: prBodyIn 0.6s var(--ease) calc(0.15s + var(--i) * 0.08s) both;
@@ -1588,7 +1588,7 @@ button.value {
 }
 
 .pr-stack__count {
-  font: 500 15px/1 var(--sans);
+  font: 500 16px/1 var(--sans);
   letter-spacing: 0.12em;
   color: rgba(246, 241, 230, 0.7);
 }
@@ -1600,7 +1600,7 @@ button.value {
 }
 
 .pr-stack__hint {
-  font-size: 13px;
+  font-size: 16px;
   color: rgba(246, 241, 230, 0.6);
 }
 

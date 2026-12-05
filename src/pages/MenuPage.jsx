@@ -72,9 +72,6 @@ export default function MenuPage() {
               </Reveal>
 
               <Reveal className="category__body">
-                <span className="category__num">
-                  {String(i + 1).padStart(2, '0')} / {String(categories.length).padStart(2, '0')}
-                </span>
                 <h2 className="h2" id={`cat-title-${cat.id}`}>
                   {cat.name}
                 </h2>

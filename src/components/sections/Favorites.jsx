@@ -11,7 +11,7 @@ export default function Favorites() {
       <div className="wrap">
         <Reveal className="section-head">
           <div>
-            <span className="eyebrow">{f.eyebrow}</span>
+            {f.eyebrow && <span className="eyebrow">{f.eyebrow}</span>}
             <h2 className="h2">{f.title}</h2>
           </div>
           <p className="text-soft">{f.text}</p>
@@ -27,7 +27,6 @@ export default function Favorites() {
               <h3 className="h3 fav__title">{item.title}</h3>
               <p className="text-soft fav__text">{item.text}</p>
               <div className="fav__meta">
-                <span className="fav__num">{String(i + 1).padStart(2, '0')}</span>
                 <span className="fav__price">{formatPrice(item.price)}</span>
               </div>
             </Reveal>

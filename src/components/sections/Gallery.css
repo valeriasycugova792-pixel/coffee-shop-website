@@ -14,7 +14,8 @@
 .strip {
   display: flex;
   gap: 20px;
-  padding: var(--hg) var(--pad) 36px;
+  /* левый и правый края одинаковые и совпадают с полями остального сайта */
+  padding: var(--hg) max(var(--pad), calc((100vw - var(--maxw)) / 2 + var(--pad))) 36px;
   overflow-x: auto;
   scrollbar-width: none;
   cursor: grab;

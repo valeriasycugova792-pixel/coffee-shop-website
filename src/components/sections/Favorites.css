@@ -33,24 +33,23 @@
   margin-bottom: var(--space-5);
 }
 
-/* номер и цена — нижняя строка через тонкую линию, на одном уровне во всех трёх */
+/* цена — нижняя строка, на одном уровне во всех трёх карточках */
 .fav__meta {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: baseline;
   margin-top: auto;
   padding-top: var(--space-3);
-  border-top: 1px solid var(--c-line);
 }
 
 .fav__num {
-  font: 600 14px / 1 var(--font-sans);
+  font: 600 16px / 1 var(--font-sans);
   letter-spacing: 0.12em;
   color: var(--c-ink-soft);
 }
 
 .fav__price {
-  font: 600 16px / 1 var(--font-sans);
+  font: 600 26px / 1 var(--font-sans);
   color: var(--c-accent);
 }
 

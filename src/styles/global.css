@@ -29,8 +29,8 @@
 
   /* единая шкала размеров текста (плавно от телефона 360px до экрана 1900px) */
   --fs-body: 16px; /* основной (наборный) текст — на всех экранах */
-  --fs-small: 15px; /* подписи под названиями */
-  --fs-label: 13px; /* надзаголовки КАПСОМ */
+  --fs-small: 16px; /* подписи под названиями */
+  --fs-label: 16px; /* надзаголовки КАПСОМ */
   --fs-h1: clamp(46px, 33px + 3.4vw, 96px); /* первый экран */
   --fs-display: clamp(36px, 29px + 1.9vw, 64px); /* крупные цитаты и заголовки страниц */
   --fs-h2: clamp(36px, 29px + 1.9vw, 64px); /* заголовки блоков: 36 → 64 */
@@ -198,7 +198,7 @@ h3 {
 
 .lnk {
   display: inline-block;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: 0.12em;
   transition: color 0.3s;
@@ -229,7 +229,7 @@ h3 {
   padding: 13px 28px;
   border: 1px solid transparent;
   border-radius: 999px;
-  font: 500 15px/1.2 var(--sans);
+  font: 500 16px/1.2 var(--sans);
   letter-spacing: 0.02em;
   text-align: center;
   cursor: pointer;
@@ -277,7 +277,7 @@ h3 {
   padding: 14px 30px;
   background: var(--olive);
   color: #fff;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .btn--olive:hover {
@@ -288,8 +288,8 @@ h3 {
 /* телефон: наборный текст чуть крупнее — читается без приближения */
 @media (max-width: 600px) {
   :root {
-    --fs-body: 17px;
-    --fs-small: 15.5px;
+    --fs-body: 16px;
+    --fs-small: 16px;
   }
 }
 
