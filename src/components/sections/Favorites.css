@@ -129,10 +129,10 @@
 
 /* карточки выезжают слева направо по очереди (задержку по порядку задаёт Favorites.jsx) */
 .fav.rv {
-  transition: opacity 1s var(--ease), transform 1s var(--ease);
+  transition: opacity 1.5s var(--ease), transform 1.5s var(--ease);
 }
 
 .fav.rv.rv--left:not(.is-visible) {
   opacity: 0;
-  transform: translateX(-110px);
+  transform: translateX(-60px);
 }
