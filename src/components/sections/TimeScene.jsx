@@ -274,33 +274,11 @@ export default function TimeScene() {
           <div className="pr-day__copy">
             <h3 className="h3">{typo(COPY.title)}</h3>
             <p>{COPY.text}</p>
-            <ul className="pr-day__chips">
-              {CHIPS.map((c, i) => (
-                <li key={c.id} style={{ '--i': i }}>
-                  <button
-                    type="button"
-                    className={`pr-chip pr-chip--${c.tone}${hl === c.id ? ' is-on' : ''}`}
-                    aria-pressed={hl === c.id}
-                    onClick={() => setHl(hl === c.id ? null : c.id)}
-                    onMouseEnter={() => setHl(c.id)}
-                    onMouseLeave={() => setHl((h) => (h === c.id ? null : h))}
-                  >
-                    {c.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
 
         <div className="pr-day__stage">
-          <Scene hl={hl} />
-          {CHIPS.filter((c) => c.id === hl).map((c) => (
-            <span key={c.id} className={`ts-callout ts-callout--${c.tone}`} style={{ left: `${c.x}%`, top: `${c.y}%` }}>
-              <i aria-hidden="true" />
-              {c.label}
-            </span>
-          ))}
+          <img className="pr-day__photo" src="/images/interior.jpg" alt="Уютный зал кофейни MERÀ" loading="lazy" />
         </div>
       </div>
 

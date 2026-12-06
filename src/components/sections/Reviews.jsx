@@ -33,7 +33,7 @@ export default function Reviews() {
           <p className="sub">{home.reviews.text}</p>
         </Reveal>
 
-        <div className="reviews__nav">
+        <div className="reviews__nav reviews__nav--mobile">
           <button type="button" onClick={() => scroll(-1)} aria-label="Предыдущие отзывы">
             ←
           </button>

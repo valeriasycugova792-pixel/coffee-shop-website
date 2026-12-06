@@ -94,3 +94,8 @@
     border-radius: 18px;
   }
 }
+
+/* лента едет сама туда и обратно без остановок: окно обрезает, внутри едет дорожка */
+.strip { overflow: hidden; padding: var(--hg) 0 36px; cursor: default; }
+.strip__track { display: flex; gap: 20px; width: max-content; padding: 0 max(var(--pad), calc((100vw - var(--maxw)) / 2 + var(--pad))); will-change: transform; }
+@media (max-width: 600px) { .strip__track { gap: 14px; padding: 0 20px; } }
