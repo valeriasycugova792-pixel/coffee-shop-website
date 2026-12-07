@@ -94,3 +94,11 @@
     border-radius: 18px;
   }
 }
+
+/* лента едет по кругу без остановок; поля слева и справа одинаковые */
+.strip { overflow: hidden; padding: var(--hg) 0 36px; cursor: default; }
+.strip__track { display: flex; width: max-content; animation: stripLoop calc(var(--n) * 7s) linear infinite; will-change: transform; }
+.strip__track .strip__item { margin-right: 20px; }
+@keyframes stripLoop { to { transform: translate3d(-50%, 0, 0); } }
+@media (max-width: 600px) { .strip__track .strip__item { margin-right: 14px; } }
+@media (prefers-reduced-motion: reduce) { .strip__track { animation: none; } }

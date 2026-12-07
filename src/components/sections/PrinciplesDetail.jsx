@@ -92,6 +92,21 @@ function Glass({ kind }) {
           <stop offset="0" stopColor="#000" stopOpacity="0" />
           <stop offset="1" stopColor="#000" stopOpacity="0.28" />
         </linearGradient>
+        <linearGradient id="lidDome" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity="0.85" />
+          <stop offset="0.55" stopColor="#f1e6d6" stopOpacity="0.5" />
+          <stop offset="1" stopColor="#bda27f" stopOpacity="0.55" />
+        </linearGradient>
+        <linearGradient id="lidTop" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="0.6" stopColor="#efe4d2" />
+          <stop offset="1" stopColor="#cdb48f" />
+        </linearGradient>
+        <linearGradient id="lidRim" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#fffaf0" />
+          <stop offset="0.6" stopColor="#e8dac4" />
+          <stop offset="1" stopColor="#b69a76" />
+        </linearGradient>
         <filter id="glBlur" x="-40%" y="-60%" width="180%" height="220%">
           <feGaussianBlur stdDeviation="5" />
         </filter>
@@ -126,7 +141,31 @@ function Glass({ kind }) {
       </g>
 
       {/* поверхность напитка и кромка */}
-      <ellipse cx="116" cy={top} rx={short ? 39 : 51} ry="7" fill="rgba(255,244,228,0.35)" stroke="#fff" strokeOpacity="0.75" strokeWidth="1.6" />
+      {/* крышка: юбка с ободком, приподнятая середина, кольцевые канавки, отверстие для питья и блики */}
+      {(() => {
+        const cx = 116;
+        const rx = short ? 39 : 51;
+        const R = rx + 6;
+        return (
+          <g className="pr-lid">
+            {/* боковая юбка, охватывающая стакан */}
+            <path d={`M${cx - R} ${top - 2}V${top + 8}Q${cx} ${top + 22} ${cx + R} ${top + 8}V${top - 2}Z`} fill="url(#lidRim)" stroke="rgba(255,255,255,0.9)" strokeWidth="1.3" />
+            <path d={`M${cx - R + 3} ${top + 5}Q${cx} ${top + 17} ${cx + R - 3} ${top + 5}`} fill="none" stroke="rgba(120,80,50,0.4)" strokeWidth="1.2" />
+            {/* верхняя плоскость ободка */}
+            <ellipse cx={cx} cy={top - 2} rx={R} ry="9" fill="url(#lidTop)" stroke="rgba(255,255,255,0.95)" strokeWidth="1.4" />
+            <ellipse cx={cx} cy={top - 2} rx={R - 6} ry="6.4" fill="none" stroke="rgba(120,80,50,0.38)" strokeWidth="1.2" />
+            {/* приподнятая середина */}
+            <path d={`M${cx - rx + 7} ${top - 3}L${cx - rx + 11} ${top - 12}Q${cx} ${top - 18} ${cx + rx - 11} ${top - 12}L${cx + rx - 7} ${top - 3}Q${cx} ${top + 4} ${cx - rx + 7} ${top - 3}Z`} fill="url(#lidRim)" stroke="rgba(255,255,255,0.85)" strokeWidth="1.1" />
+            <ellipse cx={cx} cy={top - 12} rx={rx - 11} ry="5.6" fill="url(#lidTop)" stroke="rgba(255,255,255,0.9)" strokeWidth="1.1" />
+            {/* отверстие для питья с приподнятым краем */}
+            <ellipse cx={cx + rx * 0.34} cy={top - 11.5} rx="10" ry="3.4" fill="#f6efe3" stroke="rgba(120,80,50,0.5)" strokeWidth="1" />
+            <ellipse cx={cx + rx * 0.34} cy={top - 11.2} rx="7" ry="2.2" fill="#2b170c" />
+            {/* блики */}
+            <path d={`M${cx - rx + 4} ${top + 4}Q${cx - rx + 14} ${top + 14} ${cx - rx + 30} ${top + 15}`} fill="none" stroke="#fff" strokeOpacity="0.85" strokeWidth="2.4" strokeLinecap="round" />
+            <path d={`M${cx - rx + 20} ${top - 13}Q${cx - 10} ${top - 17} ${cx} ${top - 17}`} fill="none" stroke="#fff" strokeOpacity="0.8" strokeWidth="2" strokeLinecap="round" />
+          </g>
+        );
+      })()}
       {/* толщина стекла */}
       <path d={outline} fill="url(#glRound)" stroke="rgba(255,255,255,0.7)" strokeWidth="2.2" />
       <path d={outline} fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="1" transform="translate(5 3) scale(0.94)" />
@@ -273,7 +312,6 @@ export default function Detail({ index }) {
                 <div className="pr-step__art">
                   <Icon />
                 </div>
-                <span className="pr-step__n">{String(i + 1).padStart(2, '0')}</span>
               </div>
               <h4 className="h3">{title}</h4>
               <p>{typo(text)}</p>

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import PageHero from '../components/PageHero.jsx';
 import Reveal from '../components/Reveal.jsx';
 import MenuTabs from '../components/menu/MenuTabs.jsx';
-import MenuList from '../components/menu/MenuList.jsx';
+import MenuShowcase from '../components/menu/MenuShowcase.jsx';
 import Cashback from '../components/sections/Cashback.jsx';
 import { menu, settings } from '../content/index.js';
 import { usePageMeta } from '../hooks/usePageMeta.js';
@@ -67,17 +67,18 @@ export default function MenuPage() {
               className={`category${i % 2 ? ' category--reverse' : ''}`}
               aria-labelledby={`cat-title-${cat.id}`}
             >
-              <Reveal variant={i % 2 ? 'right' : 'left'} className="category__media">
-                <img src={cat.image} alt={cat.imageAlt} loading={i === 0 ? 'eager' : 'lazy'} style={cat.imagePosition ? { objectPosition: cat.imagePosition } : undefined} />
-              </Reveal>
-
               <Reveal className="category__body">
                 <h2 className="h2" id={`cat-title-${cat.id}`}>
                   {cat.name}
                 </h2>
                 {cat.description && <p className="category__desc">{cat.description}</p>}
-                <div className="category__card">
-                  <MenuList items={cat.items} category={cat.name} />
+                <div className="category__card category__card--split">
+                  <div className="category__media">
+                    <img src={cat.image} alt={cat.imageAlt} loading={i === 0 ? 'eager' : 'lazy'} style={cat.imagePosition ? { objectPosition: cat.imagePosition } : undefined} />
+                  </div>
+                  <div className="category__list">
+                    <MenuShowcase items={cat.items} category={cat.name} />
+                  </div>
                 </div>
               </Reveal>
             </section>

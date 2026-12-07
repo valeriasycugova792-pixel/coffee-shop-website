@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { typo } from '../../content/index.js';
 
 /*
@@ -264,52 +263,30 @@ function Scene({ hl }) {
   );
 }
 
+const CARDS = [
+  { t: 'Тёплое дерево', p: 'Деревянные столы и стойка, приятные на ощупь', d: 'M12 21v-6M12 15c-3.5 0-6-2.5-6-6s2.5-6 6-6 6 2.5 6 6-2.5 6-6 6ZM9 21h6' },
+  { t: 'Мягкий свет', p: 'Мягкие лампы без резкого блеска, глазам спокойно', d: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z' },
+  { t: 'Удобные кресла', p: 'Можно просидеть весь вечер с чашкой кофе', d: 'M6 11V8a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3v-5ZM6 18v2M18 18v2' },
+];
+
 export default function TimeScene() {
-  const [hl, setHl] = useState(null);
-
   return (
-    <div className="pr-day">
-      <div className="pr-day__grid">
-        <div className="pr-day__side">
-          <div className="pr-day__copy">
-            <h3 className="h3">{typo(COPY.title)}</h3>
-            <p>{COPY.text}</p>
-            <ul className="pr-day__chips">
-              {CHIPS.map((c, i) => (
-                <li key={c.id} style={{ '--i': i }}>
-                  <button
-                    type="button"
-                    className={`pr-chip pr-chip--${c.tone}${hl === c.id ? ' is-on' : ''}`}
-                    aria-pressed={hl === c.id}
-                    onClick={() => setHl(hl === c.id ? null : c.id)}
-                    onMouseEnter={() => setHl(c.id)}
-                    onMouseLeave={() => setHl((h) => (h === c.id ? null : h))}
-                  >
-                    {c.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div className="pr-day__stage">
-          <Scene hl={hl} />
-          {CHIPS.filter((c) => c.id === hl).map((c) => (
-            <span key={c.id} className={`ts-callout ts-callout--${c.tone}`} style={{ left: `${c.x}%`, top: `${c.y}%` }}>
-              <i aria-hidden="true" />
-              {c.label}
-            </span>
+    <div className="pr-day pr-day--simple">
+      <div className="pr-day__row">
+        <img className="pr-day__photo" src="/images/interior.jpg" width="736" height="736" alt="Уютный зал кофейни MERÀ" loading="lazy" />
+        <ul className="pr-warm">
+          {CARDS.map((x, i) => (
+            <li className="pr-warm__card" key={x.t} style={{ '--i': i }}>
+              <span className="pr-warm__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={x.d} /></svg>
+              </span>
+              <span>
+                <b>{x.t}</b>
+                <small>{typo(x.p)}</small>
+              </span>
+            </li>
           ))}
-        </div>
-      </div>
-
-      <div className="pr-float">
-        {PHOTOS.map((g, i) => (
-          <figure className="pr-float__item" key={g.src} style={{ '--i': i }}>
-            <img src={g.src} alt={g.alt} width={g.w} height={g.h} loading="lazy" />
-          </figure>
-        ))}
+        </ul>
       </div>
     </div>
   );

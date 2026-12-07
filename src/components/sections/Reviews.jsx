@@ -33,7 +33,7 @@ export default function Reviews() {
           <p className="sub">{home.reviews.text}</p>
         </Reveal>
 
-        <div className="reviews__nav">
+        <div className="reviews__nav reviews__nav--mobile">
           <button type="button" onClick={() => scroll(-1)} aria-label="Предыдущие отзывы">
             ←
           </button>
@@ -48,15 +48,19 @@ export default function Reviews() {
             return (
               <Reveal key={r.name + i} className="reviews__slot" variant={i % 2 ? 'right' : 'left'} delay={Math.min(i, 3) * 0.14}>
                 <article className="review">
-                  <img className="review__avatar" src={r.avatar} alt={r.name} width="60" height="60" loading="lazy" />
-                  <b className="review__name">{r.name}</b>
-                  <small className="review__note">{r.note}</small>
+                  <header className="review__who">
+                    <img className="review__avatar" src={r.avatar} alt={r.name} width="56" height="56" loading="lazy" />
+                    <span className="review__meta">
+                      <b className="review__name">{r.name}</b>
+                      <small className="review__note">{r.note}</small>
+                    </span>
+                  </header>
+                  {/* кавычки «» вокруг текста убираются, даже если их впишут в админке */}
+                  <p className="review__text">{r.text.replace(/^[s«"„“]+|[s»"“”]+$/g, '')}</p>
                   <div className="review__stars" aria-label={`Оценка ${rating} из 5`}>
                     {'★'.repeat(rating)}
                     {'☆'.repeat(5 - rating)}
                   </div>
-                  {/* кавычки «» вокруг текста убираются, даже если их впишут в админке */}
-                  <p className="review__text">{r.text.replace(/^[\s«"„“]+|[\s»"“”]+$/g, '')}</p>
                 </article>
               </Reveal>
             );
