@@ -7,7 +7,6 @@ import App from './App.jsx';
 // единые отступы между блоками: подключаются ПОСЛЕДНИМИ, чтобы переопределить отступы отдельных блоков
 import './styles/rhythm.css';
 import './styles/typography.css';
-import './styles/fixes.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

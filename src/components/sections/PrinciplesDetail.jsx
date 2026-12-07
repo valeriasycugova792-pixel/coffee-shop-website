@@ -92,16 +92,6 @@ function Glass({ kind }) {
           <stop offset="0" stopColor="#000" stopOpacity="0" />
           <stop offset="1" stopColor="#000" stopOpacity="0.28" />
         </linearGradient>
-        <linearGradient id="lidDome" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#fff" stopOpacity="0.85" />
-          <stop offset="0.55" stopColor="#f1e6d6" stopOpacity="0.5" />
-          <stop offset="1" stopColor="#bda27f" stopOpacity="0.55" />
-        </linearGradient>
-        <linearGradient id="lidRim" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#fffaf0" />
-          <stop offset="0.6" stopColor="#e8dac4" />
-          <stop offset="1" stopColor="#b69a76" />
-        </linearGradient>
         <filter id="glBlur" x="-40%" y="-60%" width="180%" height="220%">
           <feGaussianBlur stdDeviation="5" />
         </filter>
@@ -136,21 +126,7 @@ function Glass({ kind }) {
       </g>
 
       {/* поверхность напитка и кромка */}
-      {/* крышка: ободок, купол, углубление под соломинку и блики */}
-      {(() => {
-        const rx = short ? 39 : 51;
-        return (
-          <g className="pr-lid">
-            <path d={`M${116 - rx - 4} ${top} Q116 ${top - 30} ${116 + rx + 4} ${top} Z`} fill="url(#lidDome)" stroke="rgba(255,255,255,0.85)" strokeWidth="1.4" />
-            <ellipse cx="116" cy={top} rx={rx + 5} ry="8" fill="url(#lidRim)" stroke="rgba(255,255,255,0.9)" strokeWidth="1.4" />
-            <ellipse cx="116" cy={top - 1.5} rx={rx - 4} ry="5" fill="rgba(90,58,36,0.18)" />
-            <ellipse cx="128" cy={top - 14} rx="8" ry="2.6" fill="#3a2316" />
-            <ellipse cx="128" cy={top - 14.8} rx="8" ry="2.6" fill="none" stroke="rgba(255,255,255,0.8)" strokeWidth="1" />
-            <path d={`M${116 - rx + 10} ${top - 6}Q${116 - rx + 22} ${top - 18} 100 ${top - 20}`} fill="none" stroke="#fff" strokeOpacity="0.8" strokeWidth="2.4" strokeLinecap="round" />
-            <path d={`M${116 - rx - 2} ${top + 3}Q116 ${top + 12} ${116 + rx + 2} ${top + 3}`} fill="none" stroke="rgba(120,80,50,0.35)" strokeWidth="1.4" />
-          </g>
-        );
-      })()}
+      <ellipse cx="116" cy={top} rx={short ? 39 : 51} ry="7" fill="rgba(255,244,228,0.35)" stroke="#fff" strokeOpacity="0.75" strokeWidth="1.6" />
       {/* толщина стекла */}
       <path d={outline} fill="url(#glRound)" stroke="rgba(255,255,255,0.7)" strokeWidth="2.2" />
       <path d={outline} fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="1" transform="translate(5 3) scale(0.94)" />
@@ -297,6 +273,7 @@ export default function Detail({ index }) {
                 <div className="pr-step__art">
                   <Icon />
                 </div>
+                <span className="pr-step__n">{String(i + 1).padStart(2, '0')}</span>
               </div>
               <h4 className="h3">{title}</h4>
               <p>{typo(text)}</p>

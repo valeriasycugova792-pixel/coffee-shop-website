@@ -4,17 +4,13 @@ import MenuItemModal from './MenuItemModal.jsx';
 
 // Список позиций: название, описание и цена. По нажатию на позицию открывается окно
 // с подробностями: аллергены, происхождение зёрен, диетические варианты.
-export default function MenuList({ items, category, className = '', pageSize = 0 }) {
+export default function MenuList({ items, category, className = '' }) {
   const [selected, setSelected] = useState(null);
-  const [page, setPage] = useState(0);
-  const pages = pageSize > 0 ? Math.ceil(items.length / pageSize) : 1;
-  const shown = pages > 1 ? items.slice(page * pageSize, page * pageSize + pageSize) : items;
-  const go = (p) => setPage((p + pages) % pages);
 
   return (
     <>
       <ul className={`menu-list ${className}`}>
-        {shown.map((item) => (
+        {items.map((item) => (
           <li className="menu-item" key={item.name}>
             <button
               type="button"
@@ -32,18 +28,6 @@ export default function MenuList({ items, category, className = '', pageSize = 0
           </li>
         ))}
       </ul>
-
-      {pages > 1 && (
-        <div className="menu-pager" aria-label="Листать меню">
-          <button type="button" className="menu-pager__btn" onClick={() => go(page - 1)} aria-label="Предыдущие позиции">←</button>
-          <span className="menu-pager__dots" role="tablist">
-            {Array.from({ length: pages }, (_, i) => (
-              <button type="button" key={i} role="tab" aria-selected={i === page} aria-label={`Страница ${i + 1}`} className={`menu-pager__dot${i === page ? ' is-active' : ''}`} onClick={() => go(i)} />
-            ))}
-          </span>
-          <button type="button" className="menu-pager__btn" onClick={() => go(page + 1)} aria-label="Следующие позиции">→</button>
-        </div>
-      )}
 
       {selected && <MenuItemModal item={selected} category={category} onClose={() => setSelected(null)} />}
     </>
