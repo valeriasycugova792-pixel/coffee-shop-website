@@ -173,3 +173,9 @@
   .benefits__caption, .benefits__cta { margin-top: 24px; }
   .benefits__cta { gap: 18px; padding-top: 0; }
 }
+@media (max-width: 760px) {
+  /* фото ближе к вводному тексту: нормальный, не огромный отступ */
+  .benefits__head { margin-bottom: 0; }
+  .benefits__intro { margin-bottom: 0; }
+  .benefits__frame { margin-top: 12px; }
+}
