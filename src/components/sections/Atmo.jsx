@@ -18,13 +18,16 @@ export default function Atmo({ data, id }) {
     <section className={`atmo${inView ? ' is-in' : ''}`} id={id} ref={ref} aria-label={data.imageAlt}>
       <div className="atmo__bg" aria-hidden="true">
         {/* imagePosition — какую часть фото держать в кадре (по умолчанию из CSS) */}
-        <img
-          src={data.image}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          style={data.imagePosition ? { objectPosition: data.imagePosition } : undefined}
-        />
+        <picture>
+          {data.imageMobile && <source media="(max-width: 700px)" srcSet={data.imageMobile} />}
+          <img
+            src={data.image}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            style={data.imagePosition ? { objectPosition: data.imagePosition } : undefined}
+          />
+        </picture>
       </div>
       <div className="wrap">
         <span className="eyebrow atmo__eyebrow">{data.eyebrow}</span>

@@ -159,3 +159,17 @@
 
 /* «Вкус 1 из 6»: одна плашка, один шрифт и размер */
 .pr-flavor .pr-flavor__no { display: inline-flex; align-items: center; align-self: flex-start; padding: 7px 16px; border-radius: 999px; background: rgba(255, 236, 208, 0.12); border: 1px solid rgba(255, 236, 208, 0.28); font: 600 14px/1 var(--sans); letter-spacing: 0.04em; text-transform: none; color: #f2dcc0; }
+
+/* ---- телефон ---- */
+@media (max-width: 700px) {
+  /* фото с девушками: обе в кадре (на телефоне берётся вертикальный кадр того же фото) */
+  .atmo { min-height: 500px; }
+  .atmo__bg img { object-position: 50% 40% !important; }
+  /* карточки «Качество…»: заголовки на 2px меньше, поля слева и справа одинаковые */
+  .benefits .benefit .benefit__title { font-size: 24px; }
+  .benefits .benefit { padding: 24px 24px; }
+  .benefits .benefit .benefit__text { text-align: left; padding: 0; }
+  /* адрес и кнопка: чуть ближе к карточкам */
+  .benefits__caption, .benefits__cta { margin-top: 24px; }
+  .benefits__cta { gap: 18px; padding-top: 0; }
+}

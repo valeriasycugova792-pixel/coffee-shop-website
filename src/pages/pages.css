@@ -878,3 +878,12 @@
 .mshow__tags li:not(:last-child), .mshow__more { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 16px; border-width: 1px; border-style: solid; border-radius: 999px; font: 600 14px/1 var(--sans, inherit); }
 .mshow__tags li:not(:last-child) { border-color: rgba(122, 79, 49, 0.28); color: #6b4630; }
 .mshow__more { border-color: #6b4630; }
+
+/* меню: счётчик и стрелки ниже кнопки «Состав и аллергены», ровный воздух до края плашки (везде) */
+.mshow { gap: 18px; }
+.mshow__foot { margin-top: 12px; align-items: center; }
+@media (max-width: 860px) {
+  .category__card--split .category__list { padding: 26px 24px 30px; }
+  .mshow { gap: 20px; }
+  .mshow__foot { margin-top: 18px; }
+}
