@@ -143,3 +143,19 @@
 @media (max-width: 860px) { .pr-warm { grid-template-rows: none; } .pr-warm__card { padding: 20px 22px; } }
 .pr-warm__icon svg { width: 34px; height: 34px; stroke-width: 1.7; }
 .pr-warm__icon { width: 64px; height: 64px; }
+
+/* карточки «Качество / Уютная атмосфера / Особенное меню»: одинаковые поля слева и справа, текст по всей ширине */
+.benefits .benefit { padding-inline: clamp(24px, 3vw, 44px); }
+.benefits .benefit .benefit__title { max-width: none; }
+.benefits .benefit .benefit__text { max-width: none; width: 100%; text-wrap: pretty; hyphens: none; }
+@media (min-width: 1101px) {
+  .benefit, .benefits__cta { grid-column: 6 / span 7; }
+  .benefits__caption { grid-column: 1 / span 5; }
+}
+/* текст в карточках выровнен по обоим краям: левое и правое поле внутри карточки одинаковые */
+.benefits .benefit { padding-inline: clamp(24px, 3vw, 44px); }
+.benefits .benefit .benefit__text { text-align: justify; text-align-last: left; text-wrap: wrap; }
+@media (max-width: 760px) { .benefits .benefit .benefit__text { text-align: left; } }
+
+/* «Вкус 1 из 6»: одна плашка, один шрифт и размер */
+.pr-flavor .pr-flavor__no { display: inline-flex; align-items: center; align-self: flex-start; padding: 7px 16px; border-radius: 999px; background: rgba(255, 236, 208, 0.12); border: 1px solid rgba(255, 236, 208, 0.28); font: 600 14px/1 var(--sans); letter-spacing: 0.04em; text-transform: none; color: #f2dcc0; }

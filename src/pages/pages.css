@@ -872,3 +872,9 @@
 .mshow__more:hover { background: #4f3322; border-color: #4f3322; }
 .mshow__count { padding: 0; background: none; font-size: 15px; color: #7a6a5a; }
 .mshow__nav button { width: 46px; height: 46px; font-size: 18px; }
+
+/* пометки и «Состав и аллергены»: одинаковая высота и шрифт у всех плашек */
+.mshow__tags li { display: flex; padding: 0; border: 0; }
+.mshow__tags li:not(:last-child), .mshow__more { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 16px; border-width: 1px; border-style: solid; border-radius: 999px; font: 600 14px/1 var(--sans, inherit); }
+.mshow__tags li:not(:last-child) { border-color: rgba(122, 79, 49, 0.28); color: #6b4630; }
+.mshow__more { border-color: #6b4630; }

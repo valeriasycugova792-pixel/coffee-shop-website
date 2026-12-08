@@ -262,9 +262,7 @@ function FlavorExplorer() {
         </div>
 
         <div className="pr-flavor__info">
-          <span className="pr-flavor__no">
-            Вкус <b>{String(sel + 1).padStart(2, '0')}</b> / {String(items.length).padStart(2, '0')}
-          </span>
+          <span className="pr-flavor__no">Вкус {sel + 1} из {items.length}</span>
           <div className="pr-flavor__head">
             <h3 className="h3">{it.name}</h3>
             <span className="pr-flavor__dots" aria-hidden="true" />

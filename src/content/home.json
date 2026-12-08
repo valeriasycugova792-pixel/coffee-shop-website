@@ -7,7 +7,7 @@
     "primaryButton": "Открыть меню",
     "secondaryButton": "Найти нас",
     "image": "/images/hero-mera.jpg",
-    "imageWindow": "/images/pause-hd.webp"
+    "imageWindow": "/images/pause-girls-hd2000.webp"
   },
   "about": {
     "eyebrow": "О кофейне",
@@ -22,11 +22,11 @@
   },
   "atmo": {
     "eyebrow": "MERÀ · Пушкина 45",
-    "quoteStart": "Небольшая",
-    "quoteAccent": "пауза",
-    "quoteEnd": "среди большого города",
-    "image": "/images/pause-hd.webp",
-    "imagePosition": "50% 46%",
+    "quoteStart": "Комфортное место, где можно посидеть",
+    "quoteAccent": "в тишине",
+    "quoteEnd": "",
+    "image": "/images/pause-girls-hd2000.webp",
+    "imagePosition": "50% 30%",
     "imageAlt": "Гости за столиком у окна в кофейне MERÀ"
   },
   "menu": {
@@ -49,7 +49,7 @@
       {
         "icon": "star",
         "title": "Качество",
-        "text": "Берём хорошие зёрна и следим за каждой чашкой от помола до подачи. Вкус всегда такой, как вы любите"
+        "text": "Берём хорошие зёрна и следим за каждой чашкой от помола до подачи. Вкус всегда такой, как вы любите"
       },
       {
         "icon": "bulb",
